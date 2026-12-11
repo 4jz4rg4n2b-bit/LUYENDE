@@ -711,6 +711,8 @@ footer .credit a{font-weight:700;white-space:nowrap}
 .sol .gs li,.sol .gp li,.sol .gkn li{overflow-x:auto;overflow-y:hidden}
 .gess{margin-top:6px}
 
+.card.mh{margin:12px 0}.card.mh h2{margin:0 0 4px;font-size:1.08rem}
+
 </style>
 </head>
 <body>
@@ -19353,7 +19355,7 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
   }
 
   // ---------- điều hướng ----------
-  const TABS = [['home', 'Luyện đề'], ['kienthuc', 'Kiến thức'], ['practice', 'Ôn theo bài'], ['dangmoi', 'Dạng câu mới'], ['life', 'Liên hệ thực tế'], ['thpt', 'Luyện thi tốt nghiệp'], ['review', 'Câu sai · Yêu thích'], ['stats', 'Tiến độ'], ['bank', 'Ngân hàng']];
+  const TABS = [['home', 'Luyện đề'], ['kienthuc', 'Kiến thức'], ['mohinh', 'Mô hình 3D'], ['practice', 'Ôn theo bài'], ['dangmoi', 'Dạng câu mới'], ['life', 'Liên hệ thực tế'], ['thpt', 'Luyện thi tốt nghiệp'], ['review', 'Câu sai · Yêu thích'], ['stats', 'Tiến độ'], ['bank', 'Ngân hàng']];
   function route() { return (location.hash || '#home').slice(1).split('?')[0] || 'home'; }
   function go(r) { if (location.hash === '#' + r) render(); else location.hash = r; }
   window.addEventListener('hashchange', render);
@@ -20109,15 +20111,28 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
     }
     shell(`${phead('practice', 'Kiến thức trọng tâm', 'Tóm tắt theo từng bài, tổng hợp ôn tập cuối mỗi chương kèm câu tự kiểm tra. Chọn kì để xem đúng phạm vi ôn tập giữa kì, cuối kì.')}
       <div class="card"><div class="label">Lớp</div><div class="chips">${grades}</div><div class="label">Môn</div><div class="chips subjs">${subs}</div>
-      <div class="label">Phạm vi</div><div class="chips">${pers}</div>${K ? `<div class="ktbar"><button class="btn ghost sm" data-act="ktopen">Mở tất cả chương</button><button class="btn ghost sm" data-act="ktprint">In hoặc lưu PDF</button></div>` : ''}</div>
+      <div class="label">Phạm vi</div><div class="chips">${pers}</div>${K ? `<div class="ktbar"><button class="btn ghost sm" data-act="ktopen">Mở tất cả chương</button><button class="btn ghost sm" data-act="ktprint">In hoặc lưu PDF</button>${p.subj === 'hoa' || p.subj === 'khtn' ? '<a class="btn sm" href="#mohinh">Xem mô hình 3D</a>' : ''}</div>` : ''}</div>
       <div class="ktwrap">${body}</div>`);
     if (st.ktFocus) { const el = document.getElementById('kt-' + st.ktFocus); delete st.ktFocus; if (el) { const d = el.closest('details'); if (d) d.open = true; setTimeout(() => el.scrollIntoView({ block: 'start' }), 40); } }
+  }
+  // ---------- MÔ HÌNH 3D & HÌNH LIÊN KẾT (assets/hinh.js) ----------
+  function viewMoHinh() {
+    const H = LD.hinh; if (!H) { shell('<div class="card"><p class="muted">Chưa tải được phần hình minh hoạ.</p></div>'); return; }
+    const go1 = (b, n, t) => `<button type="button" class="btn ghost sm" data-act="ktgo" data-b="${b}" data-n="${n}">${t}</button>`;
+    const sec = (title, note, ids, links) => `<section class="card mh"><h2>${title}</h2>${note ? `<p class="small muted">${note}</p>` : ''}<div class="ktg kth">${ids.map(H.one).join('')}</div>${links ? `<div class="ktbar">${links}</div>` : ''}</section>`;
+    shell(`${phead('practice', 'Mô hình 3D và hình liên kết hoá học', 'Bấm tên phân tử để đổi hình. Đặt ngón tay (hoặc chuột) lên hình rồi kéo để xoay; bấm “Tự xoay” để hình tự quay.')}
+      ${sec('Mô hình phân tử 3D', 'Có ghi góc liên kết; vùng mờ là cặp electron không liên kết.', ['mol:h2o,nh3,ch4,co2,c2h4,c2h2,c6h6,c2h6,n2,hcl,h2'], go1('hoa-10', 12, 'Xem trong Hoá 10 – Bài 12') + go1('hoa-11', 15, 'Hoá 11 – Alkane') + go1('hoa-11', 16, 'Hoá 11 – Hydrocarbon không no'))}
+      ${sec('Tinh thể 3D', 'Tinh thể ion NaCl và ba kiểu mạng tinh thể kim loại.', ['tt:nacl,bcc,fcc,hcp'], go1('hoa-10', 11, 'Hoá 10 – Liên kết ion') + go1('hoa-12', 18, 'Hoá 12 – Liên kết kim loại'))}
+      ${sec('Liên kết ion', '', ['ion-nacl', 'ion-mgo'])}
+      ${sec('Liên kết cộng hoá trị', '', ['dc:h2,cl2,hcl,h2o,nh3,ch4,o2,n2,co2', 'lw:h2,cl2,hcl,h2o,nh3,ch4,co2,o2,n2,c2h4,c2h2', 'xenphu', 'phancuc'])}
+      ${sec('Liên kết hydrogen, van der Waals, liên kết kim loại', '', ['hbond', 'vdw', 'kimloai'])}
+      ${sec('Quy tắc octet, công thức cấu tạo hữu cơ', '', ['khihiem', 'lewisnt', 'ct:c2h5oh,ch3och3', 'benzen'])}`);
   }
   function render() {
     const r = route(); if (r !== 'exam') clearInterval(timerId);
     if (r === 'thpt' && st.level !== 'thpt') { st.level = 'thpt'; fixLevel(); save(); }
     if (r === 'exam') viewExam(); else if (r === 'results') viewResults(); else if (r === 'practice') viewPractice();
-    else if (r === 'thpt') viewTHPT(); else if (r === 'stats') viewStats(); else if (r === 'review') viewReview(); else if (r === 'life') viewLife(); else if (r === 'dangmoi') viewDM(); else if (r === 'bank') viewBank(); else if (r === 'kienthuc') viewKT(); else viewHome();
+    else if (r === 'thpt') viewTHPT(); else if (r === 'stats') viewStats(); else if (r === 'review') viewReview(); else if (r === 'life') viewLife(); else if (r === 'dangmoi') viewDM(); else if (r === 'bank') viewBank(); else if (r === 'kienthuc') viewKT(); else if (r === 'mohinh') viewMoHinh(); else viewHome();
   }
   LD.ui = { render, st, startExam, specOf, submit, get prac() { return prac; } };
   render();
