@@ -346,20 +346,20 @@ nav.tabs a:hover{color:var(--ink)}
    Giao diện 09/12/2026 – "Bàn học sáng": vở ô li, mực tím, hình minh hoạ theo môn
    ===================================================================== */
 :root{
-  --paper:#F4F5F7; --paper2:#E9ECF0; --card:#fff; --ink:#1B2230; --muted:#596273; --line:#E0E4EA; --line2:#CCD2DB;
-  --tim:#2F3F57; --tim-d:#1B2638; --tim-soft:#E6EAF0; --hl:#FFD84D; --hl-soft:#FFF5CC;
+  --paper:#F3F6FC; --paper2:#E6ECF8; --card:#fff; --ink:#172036; --muted:#56607A; --line:#DEE5F2; --line2:#C9D3E8;
+  --tim:#1E3A8A; --tim-d:#172C6B; --tim-soft:#E4EAFB; --hl:#FFD84D; --hl-soft:#FFF5CC;
   --red:#E0434B; --ok:#0F9B66; --ok-soft:#E1F5EC; --bad:#E0434B; --bad-soft:#FDE8E9; --rule:#F5A9A9;
-  --accent:#2F3F57; --accent-soft:#E6EAF0; --pencil:#1B2230;
+  --accent:#1E3A8A; --accent-soft:#E4EAFB; --pencil:#172036;
   --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 20px -14px rgba(16,24,40,.22);
   --display:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
   --c-toan:#2F6BFF; --c-li:#0A9CBD; --c-hoa:#10A06A; --c-sinh:#F0663A; --c-khtn:#E39A00;
   --a-line:#1B2230; --a-page:#fff; --a-ruled:#D3D9E3; --a-margin:#F08A8A; --a-yel:#FFD84D; --a-blob:#E7EBF1; --a-blob2:#FFEFB0; --a-shade:#CCD2DB;
 }
 [data-theme=dark]{
-  --paper:#12151B; --paper2:#191D25; --card:#1C2029; --ink:#E7EAF0; --muted:#A0A8B6; --line:#2B313C; --line2:#38404D;
-  --tim:#C9D3E1; --tim-d:#94A3B8; --tim-soft:#283041; --hl:#F0C94A; --hl-soft:#3A3421;
+  --paper:#0F1424; --paper2:#161C30; --card:#1A2138; --ink:#E6EAF5; --muted:#A1AAC4; --line:#28304A; --line2:#353F5E;
+  --tim:#A9BCF7; --tim-d:#7F95DB; --tim-soft:#26304F; --hl:#F0C94A; --hl-soft:#3A3421;
   --red:#FF7A80; --ok:#4FD6A0; --ok-soft:#163327; --bad:#FF7A80; --bad-soft:#3D1F25; --rule:#6E3540;
-  --accent:#C9D3E1; --accent-soft:#283041; --pencil:#E7EAF0;
+  --accent:#A9BCF7; --accent-soft:#26304F; --pencil:#E6EAF5;
   --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 20px -14px rgba(0,0,0,.6);
   --c-toan:#7FA2FF; --c-li:#4FCDE8; --c-hoa:#4FD6A0; --c-sinh:#FF9B76; --c-khtn:#F5C04A;
   --a-line:#E3E7EE; --a-page:#232834; --a-ruled:#363D4B; --a-margin:#B85A66; --a-yel:#E8C33A; --a-blob:#222833; --a-blob2:#3A3421; --a-shade:#0D1016;
@@ -729,13 +729,133 @@ table.stbl tfoot td{border-top:2px solid var(--line2)}
 .wrongjump .chip.bad{border-color:var(--bad);color:var(--bad)}
 .wrongjump .chip.mid{border-color:#C98A00;color:#8A5D00}
 [data-theme=dark] .wrongjump .chip.mid{color:#F0C94A}
+
+/* =====================================================================
+   16/12/2026 – Trung tâm học tập: Tổng quan, Trung tâm KHTN, trang bài học, tìm kiếm
+   KHTN: xanh dương – cyan – xanh lá · KHXH: cam – vàng – tím · Ngữ văn: lavender – hồng · Tổng quan: navy
+   ===================================================================== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.88rem;font-weight:600;margin:0 0 10px;color:var(--muted)}
+.crumbs a{color:inherit;text-decoration:none}.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.crumbs [aria-current]{color:var(--ink)}
+.card.empty{text-align:center;padding:28px 20px}.card.empty .row{justify-content:center}
+@keyframes tqfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.tq-float1{animation:tqfloat 5s ease-in-out infinite}.tq-float2{animation:tqfloat 6s ease-in-out infinite .8s}
+/* Tổng quan */
+.tq-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:center;padding:30px;border-radius:30px;color:#fff;
+  background:linear-gradient(135deg,#1B2A6B 0%,#24388F 50%,#2F55C8 100%);box-shadow:0 24px 48px -28px rgba(30,58,138,.75)}
+.tq-tag{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.02em;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#DDE6FF;margin-bottom:12px}
+.tq-hero h1{color:#fff;font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.08;margin:0 0 10px}
+.tq-hero p{color:#D6E0FF;margin:0 0 16px;font-size:1.06rem}
+.tq-lv,.kh-lv{display:inline-flex;gap:6px;padding:4px;border-radius:999px;background:rgba(255,255,255,.12);margin-bottom:18px}
+.tq-lv button,.kh-lv button{border:0;border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer;background:transparent;color:#E6ECFF;font-family:var(--display)}
+.tq-lv button small{font-weight:500;opacity:.75;margin-left:4px}
+.tq-lv button.on,.kh-lv button.on{background:#fff;color:#1E3A8A}
+.tq-btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn.light{background:#fff;color:#1E3A8A!important;box-shadow:0 3px 0 rgba(0,0,0,.18);text-decoration:none}
+.btn.glass{background:rgba(255,255,255,.1);color:#fff!important;border:1.5px solid rgba(255,255,255,.55);box-shadow:none;text-decoration:none}
+.btn.light:hover,.btn.glass:hover{transform:translateY(-1px)}
+.tq-art{border-radius:24px;background:linear-gradient(160deg,#EADFFC,#D9C8F8 60%,#CDB9F4);padding:10px 12px 0;overflow:hidden}
+.tq-svg{display:block;width:100%;height:auto}
+.tq-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 0}
+.tq-cont,.tq-tools a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+.tq-cont span,.tq-tools a span{color:var(--muted);font-size:.9rem}
+.tq-cont:hover,.tq-tools a:hover{transform:translateY(-2px)}
+.tq-h2{margin:28px 0 14px;font-size:1.55rem}
+.hubgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hub{--hc:#1D4ED8;display:flex;gap:16px;align-items:center;padding:20px;border-radius:24px;border:1px solid color-mix(in srgb,var(--hc) 18%,transparent);transition:transform .18s,box-shadow .18s}
+.hub:hover{transform:translateY(-3px);box-shadow:0 18px 32px -20px color-mix(in srgb,var(--hc) 60%,transparent)}
+.hub.khtn{--hc:#1D4ED8;background:linear-gradient(135deg,#E3EEFF 0%,#DDF6F7 100%)}
+.hub.khxh{--hc:#C2410C;background:linear-gradient(135deg,#FFF3DB 0%,#FFE6D3 70%,#F3E8FF 100%)}
+.hub.nv{--hc:#7C3AED;grid-column:1/-1;background:linear-gradient(135deg,#F1E8FF 0%,#FCE7F3 100%)}
+[data-theme=dark] .hub.khtn{--hc:#93B4FF;background:linear-gradient(135deg,#1A2A4D,#173540)}
+[data-theme=dark] .hub.khxh{--hc:#FDBA74;background:linear-gradient(135deg,#3A2A16,#3B2119 70%,#2E2142)}
+[data-theme=dark] .hub.nv{--hc:#C4B5FD;background:linear-gradient(135deg,#2C2248,#3A2238)}
+.hub-art{flex:none;width:150px}.hub-svg{display:block;width:100%;height:auto}
+.hub-b{min-width:0}.hub h3{margin:0 0 4px;font-size:1.3rem;color:var(--ink)}
+.hub-sub{margin:0 0 4px;color:var(--hc);font-weight:600}
+.hub-meta{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+.hub-act{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.95rem;color:var(--hc);background:color-mix(in srgb,var(--hc) 13%,var(--card));border:1px solid color-mix(in srgb,var(--hc) 28%,transparent);transition:background .15s}
+.pill:hover{background:var(--hc);color:#fff}
+[data-theme=dark] .pill:hover{color:#111}
+.tq-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 0}
+/* Trung tâm KHTN */
+.kh-hero{padding:24px 26px;border-radius:26px;color:#fff;background:linear-gradient(120deg,#1D4ED8 0%,#0E7490 55%,#047857 100%);box-shadow:0 20px 40px -26px rgba(14,116,144,.8)}
+.kh-hero h1{color:#fff;margin:0 0 6px}.kh-hero p{color:#DCF3FF;margin:0 0 14px}
+.kh-hero .crumbs,.kh-hero .crumbs [aria-current]{color:#E6F6FF}
+.kh-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.kh-row .kh-lv{margin:0}
+.kh-hero .chip{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+.kh-hero .chip.on{background:#fff;color:#0E4F79!important;border-color:#fff}
+.kh-search input{width:100%;margin-top:14px;padding:12px 16px;border-radius:14px;border:0;font-size:1rem;background:#fff;color:#172036;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:18px 0}
+.subcard{display:flex;flex-direction:column;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;transition:transform .18s,box-shadow .18s}
+.subcard:hover{transform:translateY(-3px)}
+.subcard.on{border-color:var(--sc);box-shadow:0 0 0 2px var(--sc),var(--shadow)}
+.sc-art{background:linear-gradient(135deg,var(--sct),color-mix(in srgb,var(--sct) 60%,var(--card)));display:grid;place-items:center;padding:10px}
+.sc-art .sart{width:150px;height:auto}
+.sc-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.sc-b h3{margin:0;display:flex;align-items:center;color:var(--scd)}[data-theme=dark] .sc-b h3{color:var(--sc)}
+.sc-b p{margin:0}.sc-meta{font-size:.88rem;font-weight:600;color:var(--ink)}
+.sc-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.khtree .kt-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin:10px 0 12px}
+.khtree h2{margin:0}.kt-links{display:flex;flex-wrap:wrap;gap:8px}
+.card.bands{margin-bottom:12px}
+.chap{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 0 10px;box-shadow:var(--shadow);overflow:hidden}
+.chap>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:14px 16px;cursor:pointer;font-weight:700;list-style:none}
+.chap>summary::-webkit-details-marker{display:none}
+.chap>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:auto;transition:transform .2s}
+.chap[open]>summary::after{transform:rotate(-135deg)}
+.ch-n{font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--tim-soft);color:var(--tim)}
+.ch-t{flex:1;min-width:0}
+.lslist{list-style:none;margin:0;padding:0 8px 8px}
+.ls a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;padding:10px 10px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.ls a:hover{background:var(--paper)}
+.ls-t{font-weight:600;min-width:0}
+.ls-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tg{font-style:normal;font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.tg.kt{background:#E0F2FE;color:#075985}.tg.q{background:#DCFCE7;color:#166534}.tg.none{background:var(--paper2);color:var(--muted)}.tg.pr{background:#FEF3C7;color:#92400E}
+[data-theme=dark] .tg.kt{background:#0C3550;color:#BAE6FD}[data-theme=dark] .tg.q{background:#123A24;color:#BBF7D0}[data-theme=dark] .tg.pr{background:#3B2E10;color:#FDE68A}
+.chip.dis{opacity:.5;cursor:default}
+/* trang bài học */
+.bai-head{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(200px,280px);gap:14px;align-items:center}
+.bai-head h1{margin:2px 0 0;font-size:1.7rem}
+.bh-prog{display:flex;flex-direction:column;gap:6px}
+.pbar{height:9px;border-radius:999px;background:var(--paper2);overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--sc,var(--ok)),var(--ok))}
+.bai-nav{position:sticky;top:calc(var(--hh,62px) + 6px);z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px 0;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.bai-nav::-webkit-scrollbar{display:none}
+.bai-nav a{white-space:nowrap;text-decoration:none;font-weight:600;font-size:.9rem;color:var(--muted);padding:6px 12px;border-radius:999px}
+.bai-nav a:hover{background:var(--tim-soft);color:var(--ink)}
+.bai-sec{margin:0 0 14px;scroll-margin-top:calc(var(--hh,62px) + 64px)}.bai-sec h2{margin-top:0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.fcard{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--paper)}
+.fcard.off{opacity:.6}.fc-n{font-weight:700}.fcard .btn{align-self:flex-start}
+.bai-pn{display:flex;justify-content:space-between;gap:10px;margin:6px 0 12px}
+/* tìm kiếm */
+.tk-form{display:flex;gap:8px;margin:6px 0 16px}
+.tk-form input{flex:1;min-width:0;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line2);background:var(--card);font-size:1.02rem}
+.tkg{margin-bottom:14px}.tkg h2{margin-top:0}
+.tklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.tklist a{display:flex;flex-direction:column;padding:10px 12px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--paper)}
+.tklist a:hover{border-color:var(--tim)}.tklist a span{font-size:.85rem;color:var(--muted)}
+header.top #searchbtn{display:inline-grid;place-items:center;color:var(--ink)}
+@media (max-width:900px){header.top #searchbtn{margin-left:auto}header.top #themebtn{margin-left:0}}
+@media (max-width:980px){.tq-hero{grid-template-columns:1fr}.tq-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.bai-head{grid-template-columns:1fr}.bai-back{justify-self:start}}
+@media (max-width:640px){
+  .tq-hero,.kh-hero{padding:20px 18px;border-radius:22px}
+  .hubgrid{grid-template-columns:1fr}.hub{flex-direction:column;align-items:flex-start}.hub-art{width:120px}
+  .tq-tools{grid-template-columns:1fr 1fr}
+  header.top #searchbtn{order:3;margin-left:0}header.top #themebtn{order:4}
+  header.top nav.tabs{flex-basis:calc(100% - 96px)}
+}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#home"><img class="logo" src="data:image/jpeg;base64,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" alt="Logo Thầy Tê" width="38" height="38">Luyện đề 6 – 12</a>
+  <a class="brand" href="#tongquan"><img class="logo" src="data:image/jpeg;base64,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" alt="Logo Thầy Tê" width="38" height="38">Luyện đề 6 – 12</a>
   <div class="seg" id="lvl" role="group" aria-label="Cấp học"></div>
   <nav class="tabs" id="nav" aria-label="Chức năng chính"></nav>
+  <a class="iconbtn" id="searchbtn" href="#timkiem" title="Tìm kiếm" aria-label="Tìm kiếm"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
   <button class="iconbtn" id="themebtn" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
 </div><nav class="subtabs wrap" id="subnav" aria-label="Mục trong nhóm" hidden></nav></header>
 <main class="wrap" id="app"><p>Đang tải…</p></main>
@@ -19295,7 +19415,7 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
 .kx .kxnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .kx .kxnav a{padding:6px 11px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.9rem}
 .kx .kxnav a.on{background:var(--ink);color:var(--paper)}
-.kx-hero{position:relative;overflow:hidden;border-radius:18px;padding:26px 24px;margin:0 0 18px;color:#fff;background:#8A3B1C;min-height:210px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center}
+.kx-hero{position:relative;overflow:hidden;border-radius:18px;padding:26px 24px;margin:0 0 18px;color:#fff;background:linear-gradient(125deg,#9A3412 0%,#C2410C 48%,#B45309 78%,#7E22CE 128%);min-height:210px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center}
 .kx-hero h1{color:#fff;font-size:1.75rem;margin:0 0 .3em;letter-spacing:.01em}
 .kx-hero .sub{opacity:.92;max-width:560px;margin:0 0 12px}
 .kx-hero .tag{display:inline-block;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.85;margin-bottom:6px}
@@ -22389,18 +22509,22 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
 <!-- NGUVAN:BEGIN (sinh bởi tools/inject_khxh.py – sửa trong thư mục nguvan/) -->
 <style>
 /* ===== NGỮ VĂN – trung tâm học viết văn (mọi lớp có tiền tố nv- để không ảnh hưởng phần khác) ===== */
-.nv{--nvc:#c26411;--nvs:#fbeedd}
-[data-theme=dark] .nv{--nvc:#f0a35a;--nvs:color-mix(in srgb,#c26411 22%,var(--card))}
+.nv{--nvc:#7C3AED;--nvs:#F1E8FF}
+[data-theme=dark] .nv{--nvc:#C4B5FD;--nvs:color-mix(in srgb,#7C3AED 22%,var(--card))}
 .nv .nvnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .nv .nvnav a{padding:6px 11px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.9rem}
 .nv .nvnav a.on{background:var(--nvc);color:#fff}
-[data-theme=dark] .nv .nvnav a.on{color:#1d1206}
-.nv-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center;border-radius:18px;padding:24px;margin:0 0 18px;color:#fff;background:#5A4633}
-.nv-hero h1{color:#fff;margin:0 0 .3em;font-size:1.75rem}
+[data-theme=dark] .nv .nvnav a.on{color:#1E1036}
+.nv-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center;border-radius:18px;padding:24px;margin:0 0 18px;color:#2E1B57;background:linear-gradient(120deg,#EDE4FF 0%,#F6E3F7 55%,#FCE7F3 100%);border:1px solid #E4D4FB}
+.nv-hero h1{color:#2E1B57;margin:0 0 .3em;font-size:1.75rem}
 .nv-hero p{margin:0 0 14px;opacity:.95;max-width:520px}
 .nv-hero .tag{display:inline-block;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.85;margin-bottom:6px}
-.nv-hero .btn{background:#fff;color:#3A2B1E;border-color:#fff}
-.nv-hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.nv-hero .btn{background:#6D28D9;color:#fff;border-color:#6D28D9}
+.nv-hero .btn.ghost{background:rgba(255,255,255,.6);color:#5B21B6;border-color:rgba(109,40,217,.45)}
+[data-theme=dark] .nv-hero{color:#F3E8FF;background:linear-gradient(120deg,#2C2248 0%,#3A2238 100%);border-color:#4A3870}
+[data-theme=dark] .nv-hero h1{color:#F3E8FF}
+[data-theme=dark] .nv-hero .btn{background:#C4B5FD;color:#1E1036;border-color:#C4B5FD}
+[data-theme=dark] .nv-hero .btn.ghost{background:transparent;color:#E9D5FF;border-color:rgba(233,213,255,.5)}
 .nv-art{width:100%;height:auto;max-height:190px}
 .nv .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .nv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0 0 16px}
@@ -23336,7 +23460,7 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
   const sec = (t, inner, id) => `<section class="card nv-sec"${id ? ` id="${id}"` : ''}><h2>${t}</h2>${inner}</section>`;
   const ul = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const ol = a => `<ol>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
-  const ART = `<svg class="nv-art" viewBox="0 0 220 150" aria-hidden="true"><path d="M20 120 Q110 95 200 120 L200 40 Q110 15 20 40 Z" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.7)" stroke-width="2"/><path d="M110 28 L110 108" stroke="rgba(255,255,255,.7)" stroke-width="2"/>${[0, 1, 2, 3, 4].map(i => `<path d="M32 ${52 + i * 12} Q70 ${45 + i * 12} 100 ${50 + i * 12}" stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none"/><path d="M120 ${50 + i * 12} Q150 ${45 + i * 12} 188 ${52 + i * 12}" stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none"/>`).join('')}<g transform="rotate(35 170 40)"><rect x="160" y="0" width="16" height="70" rx="3" fill="#ffe3b3"/><path d="M160 70 L168 86 L176 70 Z" fill="#fff"/><rect x="160" y="0" width="16" height="10" rx="3" fill="#c26411"/></g></svg>`;
+  const ART = `<svg class="nv-art" viewBox="0 0 220 150" aria-hidden="true"><path d="M20 120 Q110 95 200 120 L200 40 Q110 15 20 40 Z" fill="rgba(139,92,246,.12)" stroke="rgba(139,92,246,.7)" stroke-width="2"/><path d="M110 28 L110 108" stroke="rgba(139,92,246,.7)" stroke-width="2"/>${[0, 1, 2, 3, 4].map(i => `<path d="M32 ${52 + i * 12} Q70 ${45 + i * 12} 100 ${50 + i * 12}" stroke="rgba(139,92,246,.45)" stroke-width="2" fill="none"/><path d="M120 ${50 + i * 12} Q150 ${45 + i * 12} 188 ${52 + i * 12}" stroke="rgba(139,92,246,.45)" stroke-width="2" fill="none"/>`).join('')}<g transform="rotate(35 170 40)"><rect x="160" y="0" width="16" height="70" rx="3" fill="#FBCFE8"/><path d="M160 70 L168 86 L176 70 Z" fill="#F9A8D4"/><rect x="160" y="0" width="16" height="10" rx="3" fill="#DB2777"/></g></svg>`;
 
   // ---------- Trang tổng quan ----------
   function vHome() {
@@ -23732,23 +23856,24 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
   // ---------- điều hướng ----------
   // Thanh điều hướng theo nhóm. Mọi route cũ giữ nguyên; nhóm đang mở hiện thêm hàng mục con (#subnav).
   // trang #bank (giáo viên) vẫn mở được qua liên kết ở cuối trang Tiến độ; #mohinh mở từ trang Kiến thức.
+  // mỗi mục: [route, nhãn, các route con được tính là mục này]
   const NAVG = [
-    { t: 'Luyện đề', items: [['home', 'Đề kiểm tra'], ['thpt', 'Luyện thi tốt nghiệp']], also: ['exam', 'results'] },
-    { t: 'Học tập', items: [['practice', 'Ôn theo bài'], ['kienthuc', 'Kiến thức'], ['dangmoi', 'Dạng câu mới']] },
-    { t: 'Thư viện', items: [['thuvien3d', 'Thư viện 3D'], ['life', 'Liên hệ thực tế']], also: ['mohinh'] },
+    { t: 'Tổng quan', items: [['tongquan', 'Tổng quan']] },
+    { t: 'Khoa học tự nhiên', items: [['khtn', 'Ôn theo bài', ['practice', 'bai']], ['home', 'Luyện đề', ['exam', 'results']], ['kienthuc', 'Kiến thức'], ['dangmoi', 'Dạng câu mới'], ['thpt', 'Luyện thi tốt nghiệp']] },
     { t: 'Khoa học xã hội', items: [['khxh', 'Khoa học xã hội']] },
     { t: 'Ngữ văn', items: [['nguvan', 'Ngữ văn']] },
-    { t: 'Theo dõi học tập', items: [['review', 'Câu sai · Yêu thích'], ['stats', 'Tiến độ']], also: ['bank'] }];
+    { t: 'Tiện ích học tập', items: [['review', 'Câu sai · Yêu thích'], ['stats', 'Tiến độ'], ['thuvien3d', 'Thư viện 3D', ['mohinh']], ['life', 'Liên hệ thực tế'], ['timkiem', 'Tìm kiếm']], also: ['bank'] }];
   const navItems = g => g.items.filter(t => t[0] !== 'thpt' || st.level === 'thpt');
-  function route() { return (location.hash || '#home').slice(1).split('?')[0] || 'home'; }
+  const navOn = (t, r) => r === t[0] || (t[2] || []).includes(r);
+  function route() { return (location.hash || '#tongquan').slice(1).split('?')[0] || 'tongquan'; }
   function go(r) { if (location.hash === '#' + r) render(); else location.hash = r; }
   window.addEventListener('hashchange', render);
   function shell(inner) {
     const r = route();
-    const gOn = NAVG.find(g => g.items.some(t => t[0] === r) || (g.also || []).includes(r));
+    const gOn = NAVG.find(g => g.items.some(t => navOn(t, r)) || (g.also || []).includes(r));
     document.getElementById('nav').innerHTML = NAVG.map(g => `<a href="#${navItems(g)[0][0]}" class="${g === gOn ? 'on' : ''}"${g === gOn ? ' aria-current="page"' : ''}>${g.t}</a>`).join('');
     const sub = document.getElementById('subnav'), its = gOn ? navItems(gOn) : [];
-    sub.hidden = its.length < 2; sub.innerHTML = its.length < 2 ? '' : its.map(t => `<a href="#${t[0]}" class="${r === t[0] || (t[0] === 'home' && (gOn.also || []).includes(r)) ? 'on' : ''}">${t[1]}</a>`).join('');
+    sub.hidden = its.length < 2; sub.innerHTML = its.length < 2 ? '' : its.map(t => `<a href="#${t[0]}" class="${navOn(t, r) ? 'on' : ''}"${navOn(t, r) ? ' aria-current="page"' : ''}>${t[1]}</a>`).join('');
     document.getElementById('lvl').innerHTML = Object.keys(LEVELS).map(k => `<button class="${st.level === k ? 'on' : ''}" data-lv="${k}" aria-pressed="${st.level === k}">${LEVELS[k].name}</button>`).join('');
     app.innerHTML = inner; syncTop();
     app.classList.remove('vin'); void app.offsetWidth; app.classList.add('vin');
@@ -23895,6 +24020,8 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
   const keepQ = q => (q.variant ? q : { id: q.id, ref: true });
   const realQ = o => (o && o.ref ? bankById().get(o.id) : o);
   function logAnswer(q, ok, src, redo) {
+    // tiến độ theo bài (trường mới, tuỳ chọn trong luyende.v1; bản lưu cũ không có thì bắt đầu từ rỗng)
+    if (q.book && q.lesson && q.unit !== 'c') { const L = st.lessonLog || (st.lessonLog = {}); const o = L[q.book + ':' + q.lesson] || (L[q.book + ':' + q.lesson] = { r: 0, t: 0 }); o.t++; if (ok) o.r++; o.last = Date.now(); }
     const w = st.wrong[q.id];
     if (!ok) { st.wrong[q.id] = { q: keepQ(q), n: (w ? w.n : 0) + 1, last: Date.now(), src }; const ks = Object.keys(st.wrong); if (ks.length > 400) { ks.sort((a, b) => st.wrong[a].last - st.wrong[b].last).slice(0, ks.length - 400).forEach(k => delete st.wrong[k]); } }
     else if (w && redo) delete st.wrong[q.id];
@@ -24039,6 +24166,7 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
   function viewPractice() {
     const p = st.prac; if (!C.grades[p.grade].includes(p.subj)) p.subj = C.grades[p.grade][0];
     if (prac) return viewPracticeSession();
+    location.replace('#khtn'); return; // danh sách bài và luyện theo mức điểm nay ở Trung tâm KHTN
     const book = E.bookKey(p.grade, p.subj); const bk = C.books[book];
     const grades = gradesOf(st.level).map(g => `<button class="chip ${+g === +p.grade ? 'on' : ''}" data-act="psel" data-k="grade" data-v="${g}">Lớp ${g}</button>`).join('');
     const subs = C.grades[p.grade].map(x => `<button class="chip subj s-${x} ${x === p.subj ? 'on' : ''}" data-act="psel" data-k="subj" data-v="${x}" aria-pressed="${x === p.subj}">${ART.subj(x)}<span class="nm">${icon(x)}${subjName(p.grade, x)}</span></button>`).join('');
@@ -24056,12 +24184,14 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
       <div class="card" style="margin-top:14px"><div class="label">Luyện theo mức điểm mục tiêu</div><div class="chips">${BANDS.map((B, i) => `<button class="chip" data-act="tstart" data-b="${i}" title="${esc(B.goal)}">${esc(B.name)}</button>`).join('')}</div></div>
       <div class="card scroll" style="margin-top:14px"><table class="t"><tr><th>Bài học</th><th></th></tr>${list}</table></div>`);
   }
-  function startPractice(kind, n) {
+  function startPractice(kind, n, opt) {
+    opt = opt || {}; // opt.form: chỉ một dạng câu; opt.lv: chỉ một mức độ (B/H/V); opt.back: địa chỉ quay về khi thoát
     const p = st.prac; const book = E.bookKey(p.grade, p.subj);
-    const items = kind === 'b' ? LD.bank.concat(st.useDrafts ? st.drafts : []).filter(q => q.book === book && q.lesson === n) : [];
-    const gens = LD.generators.filter(g => { const r = E.refLesson(g.ref); return r.book === book && r.n === n && r.kind === kind; });
+    const items = kind === 'b' ? LD.bank.concat(st.useDrafts ? st.drafts : []).filter(q => q.book === book && q.lesson === n && (!opt.form || q.form === opt.form) && (!opt.lv || q.level === opt.lv)) : [];
+    let gens = LD.generators.filter(g => { const r = E.refLesson(g.ref); return r.book === book && r.n === n && r.kind === kind && (!opt.lv || g.level === opt.lv); });
+    if (opt.form && opt.form !== 'mcq' && opt.form !== 'short') gens = []; // dạng sinh số liệu chỉ tạo câu nhiều phương án hoặc trả lời ngắn
     const r = U.mulberry32((Date.now() >>> 0));
-    prac = { book, kind, n, items: U.shuffle(r, items), gens, i: 0, right: 0, total: 0, r };
+    prac = { book, kind, n, items: U.shuffle(r, items), gens, i: 0, right: 0, total: 0, r, form: opt.form, back: opt.back, label: opt.label };
     nextPractice();
   }
   const BANDS = [
@@ -24095,7 +24225,7 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
       P.items = U.shuffle(P.r, it); P.gens = gs; P.i = 0;
     }
     const useGen = P.gens.length && (!P.items.length || P.i >= P.items.length || P.r() < 0.35);
-    if (useGen) { const g = P.gens[Math.floor(P.r() * P.gens.length)]; q = LD.genInstance(g.id, (P.r() * 4294967296) >>> 0, P.r() < 0.5 ? 'mcq' : 'short'); const rl = E.refLesson(g.ref); q.lesson = rl.n; q.unit = rl.kind; }
+    if (useGen) { const g = P.gens[Math.floor(P.r() * P.gens.length)]; q = LD.genInstance(g.id, (P.r() * 4294967296) >>> 0, P.form === 'mcq' || P.form === 'short' ? P.form : (P.r() < 0.5 ? 'mcq' : 'short')); const rl = E.refLesson(g.ref); q.lesson = rl.n; q.unit = rl.kind; }
     else if (P.items.length) { q = E.present(P.items[P.i % P.items.length], P.r); P.i++; }
     P.q = q; P.resp = {}; P.checked = {}; P.counted = false;
     render();
@@ -24356,7 +24486,8 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
 
   // ---------- sự kiện ----------
   app.addEventListener('click', e => {
-    const lvb = e.target.closest('[data-lv]'); if (lvb) { setLevel(lvb.dataset.lv); return; } // nút cấp học ở bước 1 trang Luyện đề
+    const lvb = e.target.closest('[data-lv]'); if (lvb) { setLevel(lvb.dataset.lv); return; } // nút cấp học trong trang (Luyện đề, Tổng quan, KHTN)
+    const glv = e.target.closest('a[data-golv]'); if (glv && LEVELS[glv.dataset.golv]) { st.level = glv.dataset.golv; fixLevel(); save(); return; } // kết quả tìm kiếm ở cấp học khác: đổi cấp rồi mở liên kết
     const b = e.target.closest('[data-act]'); if (!b) return;
     const a = b.dataset.act; const cur = st.cur;
     if (a === 'sel') { const v = b.dataset.v; st.sel[b.dataset.k] = (b.dataset.k === 'grade') ? +v : v; save(); render(); }
@@ -24425,7 +24556,11 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
     else if (a === 'ktopen') document.querySelectorAll('details.ktc, details.kq').forEach(d => { d.open = true; });
     else if (a === 'ktprint') { document.querySelectorAll('details.ktc, details.kq').forEach(d => { d.open = true; }); setTimeout(() => window.print(), 60); }
     else if (a === 'pnext') { if (prac && !prac.counted) countPractice(); nextPractice(); window.scrollTo(0, 0); }
-    else if (a === 'pexit') { prac = null; render(); }
+    else if (a === 'pexit') { const bk = prac && prac.back; prac = null; if (bk) location.hash = bk; else render(); }
+    else if (a === 'khexam') { st.sel.grade = +st.prac.grade; st.sel.subj = b.dataset.s; save(); go('home'); window.scrollTo(0, 0); }
+    else if (a === 'bpr') { const P = hparams(), n = +P.get('n'), f = b.dataset.f, l = b.dataset.l; startPractice('b', n, { form: f, lv: l, back: location.hash, label: E.unitLabel(E.bookKey(st.prac.grade, st.prac.subj) + ':' + n) + (f ? ' · ' + LD.FORM[f] : '') + (l ? ' · ' + LD.LV[l] : '') }); go('practice'); window.scrollTo(0, 0); }
+    else if (a === 'bwrong') { const P = hparams(), bk = P.get('b'), n = +P.get('n'), back = location.hash; startList(Object.keys(st.wrong).map(k => st.wrong[k].q).filter(q => q && q.book === bk && q.lesson === n), 'Làm lại câu sai · Bài ' + n, true); if (prac) prac.back = back; window.scrollTo(0, 0); }
+    else if (a === 'baijump') { e.preventDefault(); const el = document.getElementById(b.dataset.to); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     else if (a === 'tnstart') { st.tn.subj = b.dataset.s; startExam(E.tnSpec(b.dataset.s), 1 + Math.floor(Math.random() * 1000), 'thi'); }
     else if (a === 'tnprac') { st.prac.grade = 12; st.prac.subj = b.dataset.s; prac = null; save(); go('practice'); }
     else if (a === 'askClear') { document.getElementById('confirm').innerHTML = `<div class="note warn">Xoá toàn bộ lịch sử làm bài trên thiết bị này? <span class="row" style="margin-top:8px"><button class="btn sm" data-act="clear">Xoá</button><button class="btn ghost sm" data-act="cancel">Huỷ</button></span></div>`; }
@@ -24542,6 +24677,201 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
       ${sec('Liên kết hydrogen, van der Waals, liên kết kim loại', '', ['hbond', 'vdw', 'kimloai'])}
       ${sec('Quy tắc octet, công thức cấu tạo hữu cơ', '', ['khihiem', 'lewisnt', 'ct:c2h5oh,ch3och3', 'benzen'])}`);
   }
+  // =====================================================================
+  // 16/12/2026 – Trung tâm học tập: Tổng quan (#tongquan), Trung tâm KHTN (#khtn), trang ôn luyện từng bài (#bai), tìm kiếm (#timkiem).
+  // Chỉ đọc dữ liệu sẵn có (C.books, LD.kt, LD.bank, LD.generators, LD.khxh, LD.nguvan); không tạo câu hỏi hay kiến thức mới.
+  // =====================================================================
+  const HUBART = {
+    hero: `<svg class="tq-svg" viewBox="0 0 520 300" role="img" aria-label="Minh hoạ: bóng đèn, ống nghiệm, bài kiểm tra điểm A+, bút chì và mũ tốt nghiệp">
+      <defs><radialGradient id="tqBulb" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFF4B8"/><stop offset=".55" stop-color="#FCD34D"/><stop offset="1" stop-color="#F59E0B"/></radialGradient>
+      <linearGradient id="tqPaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF7F0"/><stop offset="1" stop-color="#F6DCCB"/></linearGradient>
+      <linearGradient id="tqA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9A8D4"/><stop offset="1" stop-color="#EC4899"/></linearGradient>
+      <linearGradient id="tqTube" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#818CF8"/><stop offset="1" stop-color="#A5B4FC"/></linearGradient></defs>
+      <ellipse cx="270" cy="292" rx="230" ry="10" fill="#7C5CC4" opacity=".18"/>
+      <g class="tq-float1"><circle cx="178" cy="96" r="13" fill="#fff" opacity=".9"/><circle cx="158" cy="128" r="9" fill="#fff" opacity=".8"/><circle cx="170" cy="160" r="6" fill="#fff" opacity=".75"/></g>
+      <rect x="150" y="176" width="34" height="112" rx="15" fill="url(#tqTube)"/><rect x="146" y="172" width="42" height="12" rx="6" fill="#6366F1"/><rect x="154" y="226" width="26" height="58" rx="12" fill="#6366F1" opacity=".55"/>
+      <g class="tq-float2"><circle cx="98" cy="206" r="44" fill="url(#tqBulb)"/><path d="M80 246 h36 v10 h-36z M82 258 h32 v8 h-32z M86 268 h24 v8 h-24z" fill="#9CA3AF"/><path d="M90 214 q8 -14 16 0" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/><ellipse cx="84" cy="190" rx="9" ry="13" fill="#fff" opacity=".55"/></g>
+      <path d="M214 92 q0 -26 26 -26 h96 v222 h-122z" fill="url(#tqPaper)"/><path d="M214 92 q0 -26 26 -26 q-20 8 -12 34 q-6 -10 -14 -8z" fill="#EBC3AE"/>
+      <g fill="#8B7CF6"><rect x="236" y="168" width="84" height="12" rx="6"/><rect x="236" y="198" width="84" height="12" rx="6"/><rect x="236" y="228" width="84" height="12" rx="6"/><rect x="236" y="258" width="60" height="12" rx="6" opacity=".7"/></g>
+      <g class="tq-float1"><text x="300" y="150" font-family="Be Vietnam Pro,system-ui,sans-serif" font-size="104" font-weight="900" fill="url(#tqA)" stroke="#DB2777" stroke-width="2">A</text>
+      <path d="M392 64 h20 v24 h24 v20 h-24 v24 h-20 v-24 h-24 v-20 h24z" fill="#FBBF24" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round"/></g>
+      <g transform="rotate(-38 420 170)"><rect x="372" y="160" width="86" height="20" rx="4" fill="#FB923C"/><rect x="452" y="160" width="16" height="20" rx="3" fill="#F9A8D4"/><path d="M372 160 l-20 10 l20 10z" fill="#FDE68A"/><path d="M356 168 l-4 2 l4 2z" fill="#1F2937"/></g>
+      <g><path d="M330 236 l84 -34 l84 34 l-84 34z" fill="#1E1B4B"/><path d="M362 250 v26 q52 26 104 0 v-26 l-52 20z" fill="#312E81"/><path d="M414 236 l60 10 v30" fill="none" stroke="#F472B6" stroke-width="3"/><circle cx="474" cy="280" r="5" fill="#F472B6"/></g>
+    </svg>`,
+    khtn: `<svg class="hub-svg" viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="104" cy="44" rx="42" ry="15" fill="none" stroke="#38BDF8" stroke-width="3"/><ellipse cx="104" cy="44" rx="42" ry="15" transform="rotate(60 104 44)" fill="none" stroke="#22D3EE" stroke-width="3"/><ellipse cx="104" cy="44" rx="42" ry="15" transform="rotate(-60 104 44)" fill="none" stroke="#60A5FA" stroke-width="3"/><circle cx="104" cy="44" r="8" fill="#2563EB"/><path d="M38 20 h26 v10 h-4 v20 l24 40 q4 10 -8 10 h-50 q-12 0 -8 -10 l24 -40 v-20 h-4z" fill="#fff" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round"/><path d="M28 86 l15 -25 h36 l15 25 q3 8 -7 8 h-52 q-10 0 -7 -8z" fill="#34D399"/><circle cx="50" cy="78" r="4" fill="#fff" opacity=".8"/><circle cx="62" cy="70" r="3" fill="#fff" opacity=".8"/></svg>`,
+    khxh: `<svg class="hub-svg" viewBox="0 0 160 110" aria-hidden="true"><circle cx="58" cy="54" r="38" fill="#FDBA74"/><path d="M58 16 a38 38 0 0 1 0 76 a20 38 0 0 1 0 -76z M20 54 h76 M26 34 h64 M26 74 h64" fill="none" stroke="#C2410C" stroke-width="2.6"/><path d="M38 40 q10 -8 18 2 q6 8 -4 14 q-8 4 -14 -2z M66 62 q10 -4 14 6 q-6 10 -14 4z" fill="#F59E0B"/><path d="M108 30 v58" stroke="#7C3AED" stroke-width="3"/><circle cx="108" cy="36" r="6" fill="#A78BFA"/><circle cx="108" cy="58" r="6" fill="#FBBF24"/><circle cx="108" cy="80" r="6" fill="#FB923C"/><rect x="120" y="31" width="28" height="9" rx="4" fill="#C4B5FD"/><rect x="120" y="53" width="22" height="9" rx="4" fill="#FDE68A"/><rect x="120" y="75" width="26" height="9" rx="4" fill="#FED7AA"/></svg>`,
+    nv: `<svg class="hub-svg" viewBox="0 0 160 110" aria-hidden="true"><path d="M18 30 q30 -10 60 6 v60 q-30 -14 -60 -6z" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"/><path d="M138 30 q-30 -10 -60 6 v60 q30 -14 60 -6z" fill="#FCE7F3" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"/><g stroke="#A78BFA" stroke-width="2.4" stroke-linecap="round"><path d="M30 46 q20 -4 38 4 M30 58 q20 -4 38 4 M30 70 q20 -4 38 4"/></g><g stroke="#F9A8D4" stroke-width="2.4" stroke-linecap="round"><path d="M90 50 q20 -8 38 -4 M90 62 q20 -8 38 -4"/></g><path d="M122 8 q22 10 6 40 l-22 26 l-4 -2 l14 -30 q6 -22 6 -34z" fill="#F472B6"/><path d="M106 74 l-6 12" stroke="#BE185D" stroke-width="2.6" stroke-linecap="round"/></svg>`
+  };
+  const BAND_VN = ['Mất gốc', 'Cơ bản', 'Trung bình', 'Khá', 'Giỏi', 'Nâng cao']; // nhãn hiển thị cho 6 mức điểm mục tiêu sẵn có (BANDS)
+  const crumbs = list => `<nav class="crumbs" aria-label="Vị trí">${list.map((x, i) => i < list.length - 1 ? `<a href="${x[1]}">${esc(x[0])}</a><span aria-hidden="true">›</span>` : `<span aria-current="page">${esc(x[0])}</span>`).join('')}</nav>`;
+  const hparams = () => { const h = location.hash, i = h.indexOf('?'); return new URLSearchParams(i >= 0 ? h.slice(i + 1) : ''); };
+  // Thống kê câu theo bài của một sách: { n: { items:[...], gens:[...] } }
+  function khCount(book) {
+    const m = {}; const get = n => m[n] || (m[n] = { items: [], gens: [] });
+    LD.bank.concat(st.useDrafts ? st.drafts : []).forEach(q => { if (q.book === book) get(q.lesson).items.push(q); });
+    LD.generators.forEach(g => { const r = E.refLesson(g.ref); if (r.book === book && r.kind === 'b') get(r.n).gens.push(g); });
+    return m;
+  }
+  const lessonStat = (book, n) => (st.lessonLog || {})[book + ':' + n];
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  // ---------- TỔNG QUAN ----------
+  function viewTQ() {
+    const lv = st.level, thcs = lv === 'thcs';
+    const khtnSub = thcs ? 'Toán · Khoa học tự nhiên (Vật lí, Hoá học, Sinh học)' : 'Toán · Vật lí · Hoá học · Sinh học';
+    const khxhSub = thcs ? 'Lịch sử và Địa lí' : 'Lịch sử · Địa lí · Giáo dục kinh tế và pháp luật';
+    const nlessons = gradesOf(lv).reduce((a, g) => a + C.grades[g].reduce((b, s) => { const bk = C.books[E.bookKey(g, s)]; return b + (bk ? bk.chapters.reduce((c, ch) => c + ch.lessons.length, 0) : 0); }, 0), 0);
+    const K = LD.khxh, nTopics = K && K.TOPICS ? Object.keys(K.TOPICS).filter(k => !/^nv-/.test(k) && gradesOf(lv).includes(k.split('-')[1])).reduce((a, k) => a + K.TOPICS[k].length, 0) : 0;
+    const NV = LD.nguvan && LD.nguvan.data; const nDe = NV ? NV.DE.filter(d => !d.cap || d.cap === lv || d.cap === 'ca').length : 0;
+    const resume = st.cur && !st.cur.submitted ? `<a class="tq-cont" href="#exam"><b>Tiếp tục bài đang làm</b><span>${esc(titleOf(st.cur.exam))}</span></a>` : '';
+    const L = st.lessonLog || {}; const lastK = Object.keys(L).sort((a, b) => (L[b].last || 0) - (L[a].last || 0))[0];
+    let lastL = ''; if (lastK) { const [bk, n] = lastK.split(':'); const li = E.lessonInfo(bk, +n); if (li && C.books[bk]) lastL = `<a class="tq-cont" href="#bai?b=${bk}&n=${n}"><b>Học tiếp bài gần nhất</b><span>${esc(E.bookName(bk))} · Bài ${li.n}. ${esc(li.t)}</span></a>`; }
+    const nWrong = Object.keys(st.wrong).length;
+    const card = (cls, art, title, sub, meta, btns) => `<article class="hub ${cls}"><div class="hub-art">${art}</div><div class="hub-b"><h3>${title}</h3><p class="hub-sub">${sub}</p>${meta ? `<p class="hub-meta">${meta}</p>` : ''}<div class="hub-act">${btns}</div></div></article>`;
+    shell(`
+    <section class="tq-hero">
+      <div class="tq-txt"><span class="tq-tag">Học tập thông minh · Lớp 6 – 12</span>
+        <h1>Chinh phục tri thức – Bứt phá điểm số</h1>
+        <p>Học theo bài · Luyện theo dạng · Làm đề có lời giải chi tiết.</p>
+        <div class="tq-lv" role="group" aria-label="Cấp học">${Object.keys(LEVELS).map(k => `<button data-lv="${k}" class="${lv === k ? 'on' : ''}" aria-pressed="${lv === k}">${LEVELS[k].name} <small>${LEVELS[k].range}</small></button>`).join('')}</div>
+        <div class="tq-btns"><a class="btn light" href="#khtn">Bắt đầu học</a><a class="btn glass" href="#home">Luyện đề ngay</a></div></div>
+      <div class="tq-art">${HUBART.hero}</div>
+    </section>
+    ${resume || lastL || nWrong ? `<div class="tq-strip">${resume}${lastL}${nWrong ? `<a class="tq-cont" href="#review"><b>Ôn lại câu sai</b><span>${nWrong} câu trong sổ</span></a>` : ''}</div>` : ''}
+    <h2 class="tq-h2">Khám phá các không gian học tập</h2>
+    <div class="hubgrid">
+      ${card('khtn', HUBART.khtn, 'Khoa học tự nhiên', khtnSub, `${nlessons} bài học có danh mục · ôn theo bài và luyện đề`, '<a class="pill" href="#khtn">Ôn theo bài</a><a class="pill" href="#home">Luyện đề</a>')}
+      ${card('khxh', HUBART.khxh, 'Khoa học xã hội', khxhSub, nTopics ? `${nTopics} chủ đề · dòng thời gian, bản đồ, tình huống` : '', '<a class="pill" href="#khxh?v=learn">Ôn theo bài</a><a class="pill" href="#khxh?v=build">Luyện đề</a>')}
+      ${card('nv', HUBART.nv, 'Ngữ văn', 'Đọc hiểu · Tác giả – tác phẩm · Nghị luận xã hội · Nghị luận văn học · Luyện viết', NV ? `${NV.HD.length} dạng bài viết · ${NV.BM.length} bài tham khảo · ${nDe} đề tự luận` : '', '<a class="pill" href="#nguvan">Vào không gian học văn</a><a class="pill" href="#nguvan?v=viet&tao=1">Luyện viết</a>')}
+    </div>
+    <div class="tq-tools">
+      <a href="#timkiem"><b>Tìm bài học</b><span>Tìm nhanh bài, chủ đề, tác phẩm</span></a>
+      <a href="#review"><b>Câu sai · Yêu thích</b><span>Sổ câu sai tự động lưu</span></a>
+      <a href="#stats"><b>Tiến độ</b><span>Kết quả các bài đã làm</span></a>
+      <a href="#thuvien3d"><b>Thư viện 3D</b><span>Mô hình xoay được</span></a>
+    </div>`);
+  }
+  // ---------- TRUNG TÂM KHTN: thẻ môn + cây chương – bài ----------
+  const SUBJ_DESC = { toan: 'Số và đại số, hình học và đo lường, thống kê và xác suất.', li: 'Chuyển động, lực, năng lượng, điện, sóng, nhiệt.', hoa: 'Cấu tạo chất, phản ứng hoá học, hoá vô cơ và hữu cơ.', sinh: 'Tế bào, cơ thể sinh vật, di truyền, tiến hoá, sinh thái.', khtn: 'Môn tích hợp: chất và sự biến đổi, năng lượng, vật sống, Trái Đất.' };
+  function viewKHTN() {
+    const p = st.prac; if (!C.grades[p.grade].includes(p.subj)) p.subj = C.grades[p.grade][0];
+    const grades = gradesOf(st.level).map(g => `<button class="chip ${+g === +p.grade ? 'on' : ''}" data-act="psel" data-k="grade" data-v="${g}" aria-pressed="${+g === +p.grade}">Lớp ${g}</button>`).join('');
+    const cards = C.grades[p.grade].map(s => {
+      const book = E.bookKey(p.grade, s), bk = C.books[book]; const nch = bk ? bk.chapters.length : 0, nl = bk ? bk.chapters.reduce((a, c) => a + c.lessons.length, 0) : 0;
+      const cnt = khCount(book); const nq = Object.values(cnt).reduce((a, x) => a + x.items.length, 0), ng = Object.values(cnt).reduce((a, x) => a + x.gens.length, 0);
+      const on = s === p.subj;
+      return `<article class="subcard s-${s} ${on ? 'on' : ''}"><div class="sc-art">${ART.subj(s)}</div><div class="sc-b"><h3>${icon(s)}${esc(subjName(p.grade, s))} ${p.grade}</h3><p class="small muted">${esc(SUBJ_DESC[s] || '')}</p>
+        <p class="sc-meta">${nl ? `${nch} chương · ${nl} bài` : 'Chưa có danh mục bài'}${nq + ng ? ` · ${nq} câu gốc${ng ? ` + ${ng} dạng sinh số liệu` : ''}` : ''}</p>
+        <div class="sc-act"><button class="btn sm${on ? '' : ' ghost'}" data-act="psel" data-k="subj" data-v="${s}" aria-pressed="${on}">${on ? 'Đang xem các bài' : 'Ôn theo bài'}</button><button class="btn sm ghost" data-act="khexam" data-s="${s}">Luyện đề</button></div></div></article>`;
+    }).join('');
+    const book = E.bookKey(p.grade, p.subj), bk = C.books[book], K = (LD.kt || {})[book], cnt = khCount(book);
+    let tree;
+    if (!bk || !bk.chapters.length) tree = '<div class="card empty"><p>Chưa có danh mục bài học cho môn – lớp này.</p></div>';
+    else tree = bk.chapters.map((c, ci) => {
+      const rows = c.lessons.map(l => {
+        const x = cnt[l.n] || { items: [], gens: [] }, nq = x.items.length + x.gens.length, kt = K && K.bai && K.bai[l.n], s0 = lessonStat(book, l.n);
+        return `<li class="ls" data-q="${esc(normVN('bài ' + l.n + ' ' + l.t + ' ' + c.t))}"><a href="#bai?b=${book}&n=${l.n}"><span class="ls-t">Bài ${l.n}. ${esc(l.t)}</span>
+          <span class="ls-tags">${kt ? '<i class="tg kt">Tóm tắt</i>' : ''}${nq ? `<i class="tg q">${nq} câu, dạng</i>` : '<i class="tg none">chưa có câu</i>'}${s0 ? `<i class="tg pr" title="Đã làm ${s0.t} câu, đúng ${s0.r}">${pct(s0.r, s0.t)}% đúng</i>` : ''}</span></a></li>`;
+      }).join('');
+      const chGen = c.lessons.length ? 0 : LD.generators.filter(g => { const r = E.refLesson(g.ref); return r.book === book && r.n === c.n && r.kind === 'c'; }).length;
+      return `<details class="chap" ${ci === 0 ? 'open' : ''}><summary><span class="ch-n">Chương ${c.n}</span><span class="ch-t">${esc(c.t)}</span><span class="small muted">${c.lessons.length ? c.lessons.length + ' bài' : 'chủ đề'}</span></summary>
+        ${c.lessons.length ? `<ul class="lslist">${rows}</ul>` : `<p class="small muted" style="margin:8px 14px">${chGen ? `<button class="btn sm" data-act="pstart" data-kind="c" data-n="${c.n}">Luyện chủ đề (${chGen} dạng)</button>` : 'Chưa có câu cho chủ đề này.'}</p>`}</details>`;
+    }).join('');
+    shell(`
+    <section class="kh-hero">
+      ${crumbs([['Tổng quan', '#tongquan'], ['Khoa học tự nhiên', '#khtn']])}
+      <h1>Khoa học tự nhiên</h1><p>Ôn luyện theo từng bài: kiến thức trọng tâm, bài tập theo dạng và mức độ, lời giải từng bước.</p>
+      <div class="kh-row"><div class="kh-lv" role="group" aria-label="Cấp học">${Object.keys(LEVELS).map(k => `<button data-lv="${k}" class="${st.level === k ? 'on' : ''}" aria-pressed="${st.level === k}">${LEVELS[k].name}</button>`).join('')}</div><div class="chips">${grades}</div></div>
+      <label class="kh-search"><span class="sr">Tìm bài học trong môn đang chọn</span><input id="khq" type="search" placeholder="Tìm bài, chương trong ${esc(subjName(p.grade, p.subj))} ${p.grade}… (Enter để tìm mọi môn)" autocomplete="off"></label>
+    </section>
+    <div class="subgrid">${cards}</div>
+    <section class="khtree">
+      <div class="kt-head"><div>${crumbs([['Khoa học tự nhiên', '#khtn'], ['Lớp ' + p.grade, '#khtn'], [subjName(p.grade, p.subj), '#khtn']])}<h2>Ôn luyện theo bài · ${esc(subjName(p.grade, p.subj))} ${p.grade}</h2>${bk && bk.source ? `<p class="small muted">${esc(bk.source)}.</p>` : ''}</div>
+        <div class="kt-links"><a class="btn sm ghost" href="#kienthuc">Kiến thức cả năm</a><button class="btn sm ghost" data-act="khexam" data-s="${p.subj}">Luyện đề môn này</button></div></div>
+      <div class="card bands"><div class="label" style="margin-top:0">Luyện theo trình độ (cả môn, theo mức điểm mục tiêu)</div><div class="chips">${BANDS.map((B, i) => `<button class="chip" data-act="tstart" data-b="${i}" title="${esc(B.goal)}"><b>${BAND_VN[i]}</b>&nbsp;<small>${esc(B.name)}</small></button>`).join('')}</div></div>
+      <p id="khnone" class="card empty" hidden>Không có bài nào khớp từ khoá.</p>
+      ${tree}
+    </section>`);
+    const inp = document.getElementById('khq');
+    if (inp) {
+      inp.addEventListener('input', () => { const q = normVN(inp.value.trim()); let any = false; app.querySelectorAll('.khtree details.chap').forEach(d => { let vis = 0; d.querySelectorAll('li.ls').forEach(li => { const ok = !q || li.dataset.q.includes(q); li.hidden = !ok; if (ok) vis++; }); d.hidden = q && !vis; if (q && vis) d.open = true; if (vis || !q) any = true; }); document.getElementById('khnone').hidden = any; });
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter' && inp.value.trim()) location.hash = '#timkiem?q=' + encodeURIComponent(inp.value.trim()); });
+    }
+  }
+  // ---------- TRANG ÔN LUYỆN MỘT BÀI ----------
+  function viewBai() {
+    const P = hparams(), book = P.get('b'), n = +P.get('n'), bk = C.books[book];
+    const ch = bk && bk.chapters.find(c => c.lessons.some(l => l.n === n)); const li = ch && ch.lessons.find(l => l.n === n);
+    if (!li) { shell(`${crumbs([['Tổng quan', '#tongquan'], ['Khoa học tự nhiên', '#khtn']])}<div class="card empty"><h2>Không tìm thấy bài học</h2><p>Địa chỉ bài không đúng hoặc bài không còn trong danh mục.</p><a class="btn" href="#khtn">Về danh sách bài</a></div>`); return; }
+    const [s, g] = book.split('-'); const lvNeed = +g <= 9 ? 'thcs' : 'thpt';
+    if (st.level !== lvNeed) { st.level = lvNeed; fixLevel(); }
+    if (+st.prac.grade !== +g || st.prac.subj !== s) { st.prac.grade = +g; st.prac.subj = s; } save();
+    const K = (LD.kt || {})[book], d = K && K.bai && K.bai[n], x = khCount(book)[n] || { items: [], gens: [] };
+    const sname = subjName(g, s) + ' ' + g, back = `#bai?b=${book}&n=${n}`;
+    const byForm = f => x.items.filter(q => q.form === f).length + ((f === 'mcq' || f === 'short') ? x.gens.length : 0);
+    const byLv = l => x.items.filter(q => q.level === l).length + x.gens.filter(q => q.level === l).length;
+    const FORMS = [['mcq', 'Chọn một đáp án đúng trong bốn phương án.'], ['tf', 'Mỗi câu có bốn ý, xét đúng hay sai từng ý.'], ['short', 'Tính và ghi đáp số.'], ['essay', 'Trình bày lời giải, tự đối chiếu với đáp án.']];
+    const formCards = FORMS.map(([f, t]) => { const k = byForm(f); return `<div class="fcard ${k ? '' : 'off'}"><b>${LD.FORM[f]}</b><span class="small muted">${t}</span><span class="fc-n">${k ? ((f === 'mcq' || f === 'short') && x.gens.length ? k + ' câu, dạng' : k + ' câu') : 'Chưa có câu'}</span>${k ? `<button class="btn sm" data-act="bpr" data-f="${f}">Luyện</button>` : ''}</div>`; }).join('');
+    const lvChips = ['B', 'H', 'V'].map(l => { const k = byLv(l); return k ? `<button class="chip" data-act="bpr" data-l="${l}">${LD.LV[l]} <small>${k}</small></button>` : `<span class="chip dis" aria-disabled="true">${LD.LV[l]} <small>0</small></span>`; }).join('');
+    const s0 = lessonStat(book, n); const wr = Object.keys(st.wrong).filter(id => { const q = st.wrong[id].q; return q && q.book === book && q.lesson === n; });
+    const total = x.items.length + x.gens.length;
+    const sec = [];
+    if (d) {
+      sec.push(['kt', 'Kiến thức trọng tâm', ktList(d.y)]);
+      if (d.ct && d.ct.length) sec.push(['ct', s === 'hoa' || s === 'sinh' ? 'Công thức, phương trình' : 'Công thức cần nhớ', ktList(d.ct)]);
+      if (d.l && d.l.length) sec.push(['lu', 'Lưu ý, lỗi hay gặp', ktList(d.l)]);
+    }
+    const fig = (LD.hinh ? LD.hinh.forLesson(book, n) : '') + (LD.lib3d && LD.lib3d.forLesson ? LD.lib3d.forLesson(book, n) : '');
+    if (fig) sec.push(['hinh', 'Hình minh hoạ, mô hình', fig]);
+    sec.push(['luyen', 'Luyện tập theo dạng câu', total ? `<div class="fgrid">${formCards}</div><div class="label">Theo mức độ</div><div class="chips">${lvChips}</div><p class="small muted">Lời giải từng bước hiện ngay sau khi kiểm tra mỗi câu.</p><div class="row" style="margin-top:10px"><button class="btn" data-act="bpr">Luyện tổng hợp cả bài</button></div>` : '<p class="muted">Bài này chưa có câu hỏi trong ngân hàng.</p>']);
+    const o = K && K.chuong && K.chuong[ch.n];
+    if (o && o.hoi && o.hoi.length) sec.push(['on', `Tự kiểm tra cuối chương ${ch.n}`, `${o.on ? ktList(o.on) : ''}<div class="ktl">Bấm vào câu hỏi để xem đáp án</div>${o.hoi.map(([q, a]) => `<details class="kq"><summary>${mt(q)}</summary><div>${mt(a)}</div></details>`).join('')}`]);
+    const lessons = bk.chapters.reduce((a, c) => a.concat(c.lessons), []); const i = lessons.findIndex(l => l.n === n); const prev = lessons[i - 1], next = lessons[i + 1];
+    shell(`${crumbs([['Tổng quan', '#tongquan'], ['Khoa học tự nhiên', '#khtn'], [sname, '#khtn'], ['Chương ' + ch.n, '#khtn'], ['Bài ' + n, back]])}
+    <header class="bai-head card s-${s}"><a class="btn ghost sm bai-back" href="#khtn">← Danh sách bài</a>
+      <div class="bh-t"><div class="ec-sub">${esc(sname)} · Chương ${ch.n}. ${esc(ch.t)}</div><h1>Bài ${n}. ${esc(li.t)}</h1></div>
+      <div class="bh-prog">${s0 ? `<div class="small"><b>${s0.r}/${s0.t}</b> câu đúng (${pct(s0.r, s0.t)}%)</div><div class="pbar" role="progressbar" aria-valuenow="${pct(s0.r, s0.t)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct(s0.r, s0.t)}%"></i></div>` : '<div class="small muted">Chưa làm câu nào của bài này.</div>'}
+        ${wr.length ? `<button class="btn sm hl" data-act="bwrong">Làm lại ${wr.length} câu sai của bài</button>` : ''}</div></header>
+    <nav class="bai-nav" aria-label="Mục trong bài">${sec.map(z => `<a href="#" data-act="baijump" data-to="bs-${z[0]}">${z[1]}</a>`).join('')}</nav>
+    ${d ? '' : '<div class="note">Phần tóm tắt kiến thức của bài này đang được soạn; dưới đây là phần luyện tập đã có.</div>'}
+    ${sec.map(z => `<section class="card bai-sec" id="bs-${z[0]}"><h2>${z[1]}</h2>${z[2]}</section>`).join('')}
+    <div class="bai-pn">${prev ? `<a class="btn ghost" href="#bai?b=${book}&n=${prev.n}">← Bài ${prev.n}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="#bai?b=${book}&n=${next.n}">Bài ${next.n} →</a>` : ''}</div>
+    ${K ? `<p class="small muted ktsrc">${esc(K.src || 'Tóm tắt do người soạn tự viết theo Chương trình GDPT 2018, không chép nguyên văn sách giáo khoa.')}</p>` : ''}`);
+  }
+  // ---------- TÌM KIẾM ----------
+  function normVN(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/\s+/g, ' '); }
+  let searchIdx = null;
+  function buildIndex() {
+    const out = [];
+    Object.keys(C.books).forEach(b => { const bk = C.books[b]; const [s, g] = b.split('-'); if (!C.grades[g]) return; bk.chapters.forEach(c => c.lessons.forEach(l => out.push({ grp: 'Khoa học tự nhiên', t: `Bài ${l.n}. ${l.t}`, sub: `${subjName(g, s)} ${g} · Chương ${c.n}. ${c.t}`, h: `#bai?b=${b}&n=${l.n}`, lv: +g <= 9 ? 'thcs' : 'thpt' }))); });
+    const K = LD.khxh; if (K && K.TOPICS && K.SUBJ) Object.keys(K.TOPICS).forEach(k => { const [s, g] = k.split('-'); if (s === 'nv' || !K.SUBJ[s]) return; K.TOPICS[k].forEach(t => out.push({ grp: 'Khoa học xã hội', t: t.t, sub: `${K.SUBJ[s].name} ${g}`, h: `#khxh?v=topic&s=${s}&g=${g}&t=${encodeURIComponent(t.id)}`, lv: +g <= 9 ? 'thcs' : 'thpt' })); });
+    const NV = LD.nguvan && LD.nguvan.data;
+    if (NV) {
+      NV.HD.forEach(x => out.push({ grp: 'Ngữ văn', t: x.ten, sub: 'Hướng dẫn viết · ' + (x.nhom || ''), h: '#nguvan?v=hd&id=' + x.id }));
+      NV.TG.forEach(a => { out.push({ grp: 'Ngữ văn', t: a.ten, sub: 'Tác giả', h: '#nguvan?v=tg&id=' + a.id }); (a.tp || []).forEach(w => out.push({ grp: 'Ngữ văn', t: w.ten, sub: 'Tác phẩm · ' + a.ten, h: '#nguvan?v=tp&id=' + w.id })); });
+      NV.BM.forEach(x => out.push({ grp: 'Ngữ văn', t: x.ten, sub: 'Bài văn tham khảo', h: '#nguvan?v=bm&id=' + x.id }));
+    }
+    out.forEach(o => { o.k = normVN(o.t + ' ' + o.sub); });
+    return out;
+  }
+  function viewTK() {
+    const q = (hparams().get('q') || '').trim(), nq = normVN(q), words = nq.split(' ').filter(Boolean);
+    let body = '';
+    if (!q) body = '<div class="card empty"><p>Gõ tên bài, chủ đề, tác giả hoặc tác phẩm. Ví dụ: <i>liên kết hoá học</i>, <i>động lượng</i>, <i>Nam Cao</i>, <i>Cách mạng tháng Tám</i>.</p></div>';
+    else {
+      searchIdx = searchIdx || buildIndex();
+      const hits = searchIdx.filter(o => words.every(w => o.k.includes(w)));
+      if (!hits.length) body = `<div class="card empty"><p>Không tìm thấy kết quả cho “${esc(q)}”. Thử từ khoá ngắn hơn hoặc bỏ dấu.</p></div>`;
+      else body = ['Khoa học tự nhiên', 'Khoa học xã hội', 'Ngữ văn'].map(gname => { const L = hits.filter(o => o.grp === gname); if (!L.length) return ''; const mine = L.filter(o => !o.lv || o.lv === st.level), other = L.filter(o => o.lv && o.lv !== st.level); const row = o => `<li><a href="${o.h}"${o.lv && o.lv !== st.level ? ` data-golv="${o.lv}"` : ''}><b>${esc(o.t)}</b><span>${esc(o.sub)}</span></a></li>`;
+        return `<section class="card tkg"><h2>${gname} <small class="muted">${L.length}</small></h2><ul class="tklist">${mine.slice(0, 40).map(row).join('')}</ul>${other.length ? `<details><summary class="small">${other.length} kết quả ở cấp ${other[0].lv === 'thcs' ? 'THCS' : 'THPT'}</summary><ul class="tklist">${other.slice(0, 40).map(row).join('')}</ul></details>` : ''}</section>`; }).join('');
+    }
+    shell(`${crumbs([['Tổng quan', '#tongquan'], ['Tìm kiếm', '#timkiem']])}
+      <h1>Tìm bài học</h1>
+      <form class="tk-form" id="tkform" role="search"><input id="tkq" type="search" value="${esc(q)}" placeholder="Tên bài, chủ đề, tác giả, tác phẩm…" aria-label="Từ khoá" autocomplete="off"><button class="btn" type="submit">Tìm</button></form>
+      ${body}`);
+    const f = document.getElementById('tkform'), inp = document.getElementById('tkq');
+    f.addEventListener('submit', e => { e.preventDefault(); location.hash = '#timkiem?q=' + encodeURIComponent(inp.value.trim()); });
+    if (!q) inp.focus();
+  }
   // Ngữ cảnh cho module Khoa học xã hội (khxh/30-app.js): dùng chung khung trang, chủ đề sáng/tối và cấp học.
   const khxhCtx = { app, shell, phead, esc, mt, toast, setTheme, setLevel, get level() { return st.level; } };
   // Thư viện 3D (lib3d/): mở luyện câu hỏi của một bài từ trang mô hình.
@@ -24552,8 +24882,14 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
   function render() {
     const r = route(); if (r !== 'exam') clearInterval(timerId);
     if (r === 'thpt' && st.level !== 'thpt') { st.level = 'thpt'; fixLevel(); save(); }
-    if (r === 'exam') viewExam(); else if (r === 'results') viewResults(); else if (r === 'practice') viewPractice();
+    try {
+    if (r === 'tongquan') viewTQ(); else if (r === 'khtn') viewKHTN(); else if (r === 'bai') viewBai(); else if (r === 'timkiem') viewTK();
+    else if (r === 'exam') viewExam(); else if (r === 'results') viewResults(); else if (r === 'practice') viewPractice();
     else if (r === 'thpt') viewTHPT(); else if (r === 'stats') viewStats(); else if (r === 'review') viewReview(); else if (r === 'life') viewLife(); else if (r === 'dangmoi') viewDM(); else if (r === 'bank') viewBank(); else if (r === 'kienthuc') viewKT(); else if (r === 'mohinh') viewMoHinh(); else if (r === 'khxh' && LD.khxh && LD.khxh.render) LD.khxh.render(khxhCtx); else if (r === 'thuvien3d' && LD.lib3d && LD.lib3d.render) LD.lib3d.render(lib3dCtx); else if (r === 'nguvan' && LD.nguvan && LD.nguvan.render) LD.nguvan.render(nguvanCtx); else viewHome();
+    } catch (err) { // trạng thái lỗi: không để trang trắng; dữ liệu đã lưu không bị đụng tới
+      console.error(err);
+      try { shell(`<div class="card empty errbox"><h2>Trang này gặp lỗi khi hiển thị</h2><p class="small muted">${esc(err && err.message || String(err))}</p><p>Tiến độ và bài làm đã lưu vẫn còn nguyên.</p><div class="row"><button class="btn" onclick="location.reload()">Tải lại trang</button><a class="btn ghost" href="#tongquan">Về Tổng quan</a></div></div>`); } catch (e2) { app.textContent = 'Trang gặp lỗi khi hiển thị. Hãy tải lại trang.'; }
+    }
   }
   LD.ui = { render, st, startExam, specOf, submit, get prac() { return prac; } };
   render();
