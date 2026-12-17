@@ -19461,7 +19461,7 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
 .kx-side{position:sticky;top:calc(var(--hh,56px) + 10px);display:flex;flex-direction:column;gap:10px}
 .kx-pal{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
 .kx-pal button{border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:6px 0;font-weight:700;font-size:.85rem;cursor:pointer;position:relative}
-.kx-pal button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.kx-pal button.ans{background:var(--accent-soft);border-color:var(--accent);position:relative;top:auto} /* .ans của trang chính là khung phiếu trả lời dính (sticky, có top) – không áp vào ô câu KHXH */
 .kx-pal button.cur{outline:2.5px solid var(--kxc);outline-offset:1px}
 .kx-pal button.flag::after{content:'';position:absolute;top:2px;right:3px;width:7px;height:7px;border-radius:50%;background:#e0a100}
 .kx-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
@@ -20470,6 +20470,110 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
     make(r, at) { const L = evAt(at); if (!L.length) return null; const e = pick(r, L); const c = Math.ceil(e.y / 100);
       return { stem: `Sự kiện “${e.e}” (năm ${e.y}) thuộc thế kỉ nào? (ghi bằng chữ số La Mã, ví dụ: XV)`, ans: [ROMAN(c), 'thế kỉ ' + ROMAN(c), 'TK ' + ROMAN(c)], ex: steps(['Thế kỉ thứ n gồm các năm từ (n − 1) × 100 + 1 đến n × 100.', 'Năm ' + e.y + ' → thế kỉ ' + c + ' (vì ' + ((c - 1) * 100 + 1) + ' ≤ ' + e.y + ' ≤ ' + c * 100 + ').', 'Viết bằng chữ số La Mã: ' + ROMAN(c) + '.', 'Lỗi hay gặp: lấy hai chữ số đầu của năm (năm ' + e.y + ' → ' + Math.floor(e.y / 100) + ') nên thiếu 1 thế kỉ.']), data: { y: e.y } }; },
     check: q => q.ans[0] === ROMAN(Math.ceil(q.data.y / 100)) });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* KHXH – Bộ sinh bổ sung (17/12/2026). Dạng KĨ NĂNG, không phụ thuộc sự kiện hay số liệu thống kê thật.
+   – Địa lí, GDKT&PL: SỐ LIỆU GIẢ ĐỊNH, ghi rõ trong đề (đúng quy định “dùng số liệu mô phỏng phải ghi rõ là dữ liệu giả định”).
+     Thuế suất, tỉ lệ đóng bảo hiểm, lãi suất trong đề đều là giả định để luyện cách tính, KHÔNG phải mức quy định hiện hành.
+   – Lịch sử: chỉ quy ước tính thời gian (thế kỉ, thiên niên kỉ, trước/sau Công nguyên) – không nêu sự kiện.
+   Câu sinh ra là BIẾN THỂ (kind = 'bien_the'), không tính vào câu gốc. Mỗi dạng có check() tính lại độc lập; tools/test_khxh.html chạy 500 bộ số/dạng. */
+(function (root) {
+  const K = root.LD && root.LD.khxh; if (!K || !K.util) return;
+  const { rint, pick, shuffle, round, fmt, ROMAN } = K.util;
+  const G = K.GENS = K.GENS || [];
+  const def = o => { if (G.some(x => x.id === o.id)) return; o.ats = o.ats || (() => o.at); G.push(o); };
+  const GD = '(số liệu giả định)';
+  const numQ = (stem, value, dec, unit, ex, data) => ({ stem, num: { value, dec, unit }, ex, data });
+  const steps = a => a.map((x, i) => (i + 1) + '. ' + x).join('\n');
+  const mcq = (r, stem, right, wrongs, ex, data) => { const o = [right].concat(wrongs); if (new Set(o).size !== 4) return null; const idx = shuffle(r, [0, 1, 2, 3]); return { stem, opts: idx.map(i => o[i]), ans: idx.indexOf(0), ex, data: Object.assign({ right }, data) }; };
+
+  // ===================== ĐỊA LÍ – DÂN CƯ =====================
+  def({ id: 'dl-sinhtho', title: 'Tính tỉ suất sinh thô (‰)', type: 'short', lv: 1, at: ['dl-10:t6', 'dl-12:t2', 'lsdl-9:d1'],
+    make(r) { const P = rint(r, 400, 9000) * 10, b0 = rint(r, 90, 280) / 10, B = Math.round(P * b0 / 1000 * 10) / 10; const v = B / P * 1000;
+      return numQ(`Năm 2020, một tỉnh ${GD} có số dân trung bình ${fmt(P, 0)} nghìn người, số trẻ em sinh ra trong năm là ${fmt(B, 1)} nghìn trẻ. Tính tỉ suất sinh thô của tỉnh (đơn vị: ‰, làm tròn đến một chữ số thập phân).`, v, 1, '‰',
+        steps(['Tỉ suất sinh thô = Số trẻ sinh ra trong năm : Số dân trung bình × 1000 (‰).', 'Thay số: ' + fmt(B, 1) + ' : ' + fmt(P, 0) + ' × 1000 ≈ ' + fmt(v, 1) + '‰.', 'Lỗi hay gặp: nhân 100 (ra %) thay vì nhân 1000 (ra ‰).']), { P, B }); },
+    check: q => Math.abs(q.num.value - 1000 * q.data.B / q.data.P) < 1e-9 });
+
+  def({ id: 'dl-giatangtt', title: 'Tính tỉ suất gia tăng dân số (tự nhiên + cơ học)', type: 'short', lv: 3, at: ['dl-10:t6', 'dl-12:t2'],
+    make(r) { const b = rint(r, 80, 300) / 10, d = rint(r, 40, 120) / 10, im = rint(r, 0, 150) / 10, em = rint(r, 0, 150) / 10;
+      const tn = (b - d) / 10, ch = (im - em) / 10, v = round(tn + ch, 2);
+      return numQ(`Một vùng ${GD} trong năm có: tỉ suất sinh thô ${fmt(b, 1)}‰, tỉ suất tử thô ${fmt(d, 1)}‰, tỉ suất nhập cư ${fmt(im, 1)}‰, tỉ suất xuất cư ${fmt(em, 1)}‰. Tính tỉ suất gia tăng dân số của vùng (đơn vị: %, làm tròn đến hai chữ số thập phân).`, v, 2, '%',
+        steps(['Gia tăng tự nhiên = Sinh thô − Tử thô = ' + fmt(b, 1) + ' − ' + fmt(d, 1) + ' = ' + fmt(b - d, 1) + '‰ = ' + fmt(tn, 2) + '%.', 'Gia tăng cơ học = Nhập cư − Xuất cư = ' + fmt(im, 1) + ' − ' + fmt(em, 1) + ' = ' + fmt(im - em, 1) + '‰ = ' + fmt(ch, 2) + '%.', 'Gia tăng dân số = Gia tăng tự nhiên + Gia tăng cơ học = ' + fmt(tn, 2) + (ch < 0 ? ' + (' + fmt(ch, 2) + ')' : ' + ' + fmt(ch, 2)) + ' = ' + fmt(v, 2) + '%.', 'Lỗi hay gặp: quên đổi ‰ sang % (chia 10), hoặc chỉ tính gia tăng tự nhiên.']), { b, d, im, em }); },
+    check: q => { const D = q.data; const per1000 = D.b + D.im - D.d - D.em; return Math.abs(q.num.value - round(per1000 / 10, 2)) < 1e-9; } });
+
+  def({ id: 'dl-gioitinh', title: 'Tính tỉ số giới tính', type: 'short', lv: 1, at: ['dl-10:t6', 'dl-12:t2'],
+    make(r) { const F = rint(r, 300, 5000) * 10, M = Math.round(F * rint(r, 920, 1120) / 1000); const v = M / F * 100;
+      return numQ(`Dân số một tỉnh ${GD}: nam ${fmt(M, 0)} nghìn người, nữ ${fmt(F, 0)} nghìn người. Tính tỉ số giới tính (số nam so với 100 nữ, làm tròn đến một chữ số thập phân).`, v, 1, 'nam/100 nữ',
+        steps(['Tỉ số giới tính = Số nam : Số nữ × 100.', 'Thay số: ' + fmt(M, 0) + ' : ' + fmt(F, 0) + ' × 100 ≈ ' + fmt(v, 1) + ' (nam/100 nữ).', 'Lỗi hay gặp: nhầm với tỉ lệ nam trong tổng dân số (Nam : Tổng × 100%).']), { M, F }); },
+    check: q => Math.abs(q.num.value * q.data.F - 100 * q.data.M) < 1e-6 });
+
+  // ===================== ĐỊA LÍ – KHÍ HẬU =====================
+  const climate = r => { const base = rint(r, 120, 230) / 10, amp = rint(r, 20, 140) / 10, ph = rint(r, 5, 7); return Array.from({ length: 12 }, (_, i) => round(base + amp / 2 * Math.cos((i + 1 - ph) * Math.PI / 6) + (rint(r, -5, 5) / 10), 1)); };
+  def({ id: 'dl-nhietnam', title: 'Nhiệt độ trung bình năm, biên độ nhiệt năm', type: 'short', lv: 2, at: ['dl-10:t3', 'dl-12:t1', 'lsdl-6:d4'],
+    make(r) { const T = climate(r), ask = r() < 0.5 ? 'tb' : 'bd'; const s = T.reduce((a, b) => a + b, 0), mx = Math.max(...T), mn = Math.min(...T);
+      const v = ask === 'tb' ? s / 12 : mx - mn; const im = T.indexOf(mx) + 1, il = T.indexOf(mn) + 1;
+      return numQ(`Nhiệt độ trung bình các tháng (°C) tại một trạm khí tượng ${GD}, từ tháng 1 đến tháng 12: ${T.map(x => fmt(x, 1)).join('; ')}. Tính ${ask === 'tb' ? 'nhiệt độ trung bình năm' : 'biên độ nhiệt độ năm'} của trạm (đơn vị: °C, làm tròn đến một chữ số thập phân).`, v, 1, '°C',
+        ask === 'tb' ? steps(['Nhiệt độ trung bình năm = Tổng nhiệt độ 12 tháng : 12.', 'Tổng = ' + fmt(s, 1) + ' °C.', 'Nhiệt độ trung bình năm = ' + fmt(s, 1) + ' : 12 ≈ ' + fmt(v, 1) + ' °C.', 'Lỗi hay gặp: lấy trung bình của tháng cao nhất và thấp nhất.'])
+          : steps(['Biên độ nhiệt năm = Nhiệt độ tháng cao nhất − Nhiệt độ tháng thấp nhất.', 'Tháng cao nhất: tháng ' + im + ' (' + fmt(mx, 1) + ' °C); tháng thấp nhất: tháng ' + il + ' (' + fmt(mn, 1) + ' °C).', 'Biên độ = ' + fmt(mx, 1) + ' − ' + fmt(mn, 1) + ' = ' + fmt(v, 1) + ' °C.', 'Lỗi hay gặp: lấy hiệu của tháng 1 và tháng 12, hoặc nhầm với nhiệt độ trung bình.']), { T, ask }); },
+    check: q => { const T = q.data.T.slice().sort((a, b) => a - b); const v = q.data.ask === 'tb' ? T.reduce((a, b) => a + b, 0) / T.length : T[T.length - 1] - T[0]; return Math.abs(q.num.value - v) < 1e-9; } });
+
+  def({ id: 'dl-luongmua', title: 'Tổng lượng mưa năm và mùa mưa', type: 'short', lv: 2, at: ['dl-10:t3', 'dl-12:t1', 'lsdl-6:d4'],
+    make(r) { const peak = rint(r, 5, 10), top = rint(r, 180, 420); const M = Array.from({ length: 12 }, (_, i) => { const k = Math.min(Math.abs(i + 1 - peak), 12 - Math.abs(i + 1 - peak)); return Math.max(5, Math.round(top * Math.exp(-k * k / rint(r, 4, 10)) + rint(r, -15, 25))); });
+      const ask = r() < 0.5 ? 'tong' : 'thang'; const s = M.reduce((a, b) => a + b, 0), wet = M.map((x, i) => [x, i + 1]).filter(x => x[0] > 100);
+      if (ask === 'thang' && (!wet.length || M.some(x => x === 100))) return null;
+      const v = ask === 'tong' ? s : wet.length;
+      return numQ(`Lượng mưa trung bình các tháng (mm) tại một trạm ${GD}, từ tháng 1 đến tháng 12: ${M.join('; ')}. ${ask === 'tong' ? 'Tính tổng lượng mưa trung bình năm của trạm (đơn vị: mm).' : 'Theo quy ước mùa mưa gồm các tháng có lượng mưa trung bình trên 100 mm, mùa mưa ở trạm này kéo dài bao nhiêu tháng?'}`, v, 0, ask === 'tong' ? 'mm' : 'tháng',
+        ask === 'tong' ? steps(['Tổng lượng mưa năm = cộng lượng mưa của 12 tháng.', M.join(' + ') + ' = ' + fmt(s, 0) + ' mm.', 'Lỗi hay gặp: lấy trung bình 12 tháng (đề hỏi tổng), hoặc cộng sót tháng.'])
+          : steps(['Lọc các tháng có lượng mưa trên 100 mm: ' + wet.map(x => 'tháng ' + x[1] + ' (' + x[0] + ' mm)').join(', ') + '.', 'Số tháng mùa mưa: ' + v + ' tháng.', 'Lỗi hay gặp: tính cả tháng có đúng 100 mm hoặc dưới 100 mm.']), { M, ask }); },
+    check: q => q.data.ask === 'tong' ? q.num.value === q.data.M.reduce((a, b) => a + b, 0) : q.num.value === q.data.M.reduce((c, x) => c + (x > 100 ? 1 : 0), 0) });
+
+  // ===================== ĐỊA LÍ – TÀI NGUYÊN =====================
+  def({ id: 'dl-chephu', title: 'Tính tỉ lệ che phủ rừng (có đổi đơn vị ha – km²)', type: 'short', lv: 3, at: ['dl-12:t1', 'dl-10:t9'],
+    make(r) { const A = rint(r, 20, 160) / 10, p0 = rint(r, 150, 650) / 10, F = Math.round(A * 100 * p0 / 100 * 10) / 10; const v = F / (A * 100) * 100;
+      return numQ(`Một tỉnh ${GD} có diện tích tự nhiên ${fmt(A, 1)} nghìn km², diện tích rừng ${fmt(F, 1)} nghìn ha. Tính tỉ lệ che phủ rừng của tỉnh (đơn vị: %, làm tròn đến một chữ số thập phân). Biết 1 km² = 100 ha.`, v, 1, '%',
+        steps(['Đổi diện tích tự nhiên ra ha: ' + fmt(A, 1) + ' nghìn km² = ' + fmt(A * 100, 1) + ' nghìn ha.', 'Tỉ lệ che phủ rừng = Diện tích rừng : Diện tích tự nhiên × 100%.', 'Thay số: ' + fmt(F, 1) + ' : ' + fmt(A * 100, 1) + ' × 100% ≈ ' + fmt(v, 1) + '%.', 'Lỗi hay gặp: không đổi đơn vị (chia trực tiếp ha cho km² sẽ lớn gấp 100 lần).']), { A, F }); },
+    check: q => Math.abs(q.num.value - q.data.F / q.data.A) < 1e-9 }); // vì F (nghìn ha) / (A × 100 nghìn ha) × 100 = F / A
+
+  // ===================== GDKT&PL =====================
+  def({ id: 'gd-thue', title: 'Tính thuế gián thu trong giá bán (thuế suất giả định)', type: 'short', lv: 2, at: ['gd-10:t3'],
+    make(r) { const P = rint(r, 20, 900) * 10, t = pick(r, [5, 8, 10, 12]), ask = r() < 0.5 ? 'thue' : 'tong'; const tax = P * t / 100, v = ask === 'thue' ? tax : P + tax;
+      return numQ(`Tình huống giả định: Một món hàng có giá chưa thuế ${fmt(P, 0)} nghìn đồng, chịu thuế gián thu với thuế suất giả định ${t}% tính trên giá chưa thuế. ${ask === 'thue' ? 'Người mua phải trả bao nhiêu tiền thuế (nghìn đồng)?' : 'Người mua phải thanh toán tổng cộng bao nhiêu (nghìn đồng)?'} (làm tròn đến hai chữ số thập phân)`, round(v, 2), 2, 'nghìn đồng',
+        steps(['Tiền thuế = Giá chưa thuế × Thuế suất = ' + fmt(P, 0) + ' × ' + t + '% = ' + fmt(tax, 2) + ' nghìn đồng.', ask === 'tong' ? 'Giá thanh toán = Giá chưa thuế + Tiền thuế = ' + fmt(P, 0) + ' + ' + fmt(tax, 2) + ' = ' + fmt(v, 2) + ' nghìn đồng.' : 'Đây là khoản thuế cộng vào giá bán: người mua là người thực sự chịu thuế, doanh nghiệp nộp thay vào ngân sách nhà nước.', 'Lưu ý: thuế suất trong đề là giả định để luyện cách tính, không phải mức quy định hiện hành.']), { P, t, ask }); },
+    check: q => Math.abs(q.num.value - round(q.data.P * (q.data.ask === 'thue' ? q.data.t / 100 : 1 + q.data.t / 100), 2)) < 1e-9 });
+
+  def({ id: 'gd-tragop', title: 'So sánh mua trả góp với trả ngay', type: 'short', lv: 3, at: ['gd-10:t5', 'gd-10:t6'],
+    make(r) { const P = rint(r, 6, 40), pre = pick(r, [10, 20, 30, 40]), n = pick(r, [6, 9, 12, 18, 24]); const rest = P * (1 - pre / 100); const m = round(rest / n * (1 + rint(r, 3, 25) / 100), 2);
+      const paid = P * pre / 100 + n * m, v = round(paid - P, 2); if (v <= 0) return null;
+      return numQ(`Tình huống giả định: Một chiếc xe có giá trả ngay ${P} triệu đồng. Nếu mua trả góp, người mua trả trước ${pre}% giá xe, phần còn lại trả trong ${n} tháng, mỗi tháng ${fmt(m, 2)} triệu đồng. Mua trả góp thì tổng số tiền phải trả nhiều hơn mua trả ngay bao nhiêu triệu đồng? (làm tròn đến hai chữ số thập phân)`, v, 2, 'triệu đồng',
+        steps(['Tiền trả trước: ' + P + ' × ' + pre + '% = ' + fmt(P * pre / 100, 2) + ' triệu đồng.', 'Tiền trả góp: ' + n + ' × ' + fmt(m, 2) + ' = ' + fmt(n * m, 2) + ' triệu đồng.', 'Tổng khi trả góp: ' + fmt(paid, 2) + ' triệu đồng; chênh lệch so với trả ngay: ' + fmt(paid, 2) + ' − ' + P + ' = ' + fmt(v, 2) + ' triệu đồng.', 'Ý nghĩa: khoản chênh lệch là chi phí của việc sử dụng tín dụng (vay để tiêu dùng trước); cần cân nhắc trước khi mua trả góp.']), { P, pre, n, m }); },
+    check: q => { const D = q.data; let t = D.P * D.pre / 100; for (let i = 0; i < D.n; i++) t += D.m; return Math.abs(q.num.value - round(t - D.P, 2)) < 1e-6; } });
+
+  def({ id: 'gd-baohiem', title: 'Tính tiền đóng bảo hiểm theo tỉ lệ giả định', type: 'short', lv: 2, at: ['gd-12:t3'],
+    make(r) { const L = rint(r, 50, 300) / 10, p = pick(r, [4.5, 6, 8, 10.5]), k = pick(r, [1, 6, 12]); const v = round(L * p / 100 * k, 3);
+      return numQ(`Tình huống giả định: Anh B có mức tiền lương làm căn cứ đóng bảo hiểm là ${fmt(L, 1)} triệu đồng/tháng. Giả sử tỉ lệ người lao động phải đóng là ${fmt(p, 1)}% mức lương này. Tính số tiền anh B đóng trong ${k} tháng (triệu đồng, làm tròn đến ba chữ số thập phân).`, v, 3, 'triệu đồng',
+        steps(['Tiền đóng mỗi tháng = ' + fmt(L, 1) + ' × ' + fmt(p, 1) + '% = ' + fmt(L * p / 100, 3) + ' triệu đồng.', 'Trong ' + k + ' tháng: ' + fmt(L * p / 100, 3) + ' × ' + k + ' = ' + fmt(v, 3) + ' triệu đồng.', 'Lưu ý: tỉ lệ trong đề là giả định; tỉ lệ đóng thực tế do pháp luật về bảo hiểm quy định và có thể thay đổi.']), { L, p, k }); },
+    check: q => Math.abs(q.num.value - round(q.data.k * q.data.L * q.data.p / 100, 3)) < 1e-9 });
+
+  // ===================== LỊCH SỬ – QUY ƯỚC TÍNH THỜI GIAN (lớp 6) =====================
+  const NAM = (y, bc) => 'năm ' + y + (bc ? ' TCN' : '');
+  def({ id: 'ls-thoigian', title: 'Thế kỉ, thiên niên kỉ, trước – sau Công nguyên', type: 'mcq', lv: 2, src: 'ct_ls', st: 'auto', at: ['lsdl-6:s1'],
+    make(r) { const kind = rint(r, 0, 3);
+      if (kind === 0) { const c = rint(r, 2, 21); const f = n => 'Từ năm ' + n[0] + ' đến năm ' + n[1];
+        return mcq(r, `Theo cách tính thời gian của Công lịch, thế kỉ ${ROMAN(c)} (sau Công nguyên) gồm những năm nào?`, f([(c - 1) * 100 + 1, c * 100]), [f([(c - 1) * 100, c * 100 - 1]), f([c * 100 + 1, (c + 1) * 100]), f([c * 100, c * 100 + 99])],
+          steps(['Một thế kỉ là 100 năm; thế kỉ I bắt đầu từ năm 1 (không có năm 0).', 'Thế kỉ thứ n gồm các năm từ (n − 1) × 100 + 1 đến n × 100.', 'Thế kỉ ' + ROMAN(c) + ': từ năm ' + ((c - 1) * 100 + 1) + ' đến năm ' + c * 100 + '.']), { kind, c }); }
+      if (kind === 1) { const y = r() < 0.3 ? rint(r, 2, 30) * 100 : rint(r, 101, 2999); const c = Math.ceil(y / 100);
+        return mcq(r, `Năm ${y} (sau Công nguyên) thuộc thế kỉ nào?`, 'Thế kỉ ' + ROMAN(c), ['Thế kỉ ' + ROMAN(c + 1), 'Thế kỉ ' + ROMAN(c - 1), 'Thế kỉ ' + ROMAN(c) + ' TCN'],
+          steps(['Thế kỉ của năm y (sau Công nguyên) = y : 100, làm tròn LÊN.', y + ' : 100 = ' + fmt(y / 100, 2) + ' → thế kỉ ' + ROMAN(c) + '.', y % 100 === 0 ? 'Năm tròn trăm là năm CUỐI của thế kỉ: năm ' + y + ' là năm cuối thế kỉ ' + ROMAN(c) + '.' : 'Lỗi hay gặp: lấy hai chữ số đầu của năm (' + Math.floor(y / 100) + ') làm số thế kỉ.']), { kind, y, c }); }
+      if (kind === 2) { const y = r() < 0.3 ? rint(r, 2, 9) * 100 : rint(r, 101, 999); const c = Math.ceil(y / 100);
+        return mcq(r, `Năm ${y} TCN thuộc thế kỉ nào?`, 'Thế kỉ ' + ROMAN(c) + ' TCN', ['Thế kỉ ' + ROMAN(c + 1) + ' TCN', 'Thế kỉ ' + ROMAN(c - 1) + ' TCN', 'Thế kỉ ' + ROMAN(c)],
+          steps(['Trước Công nguyên, năm được đếm ngược về quá khứ: thế kỉ I TCN gồm các năm 100 TCN đến 1 TCN; thế kỉ n TCN gồm các năm n × 100 TCN đến (n − 1) × 100 + 1 TCN.', y + ' : 100 = ' + fmt(y / 100, 2) + ' → làm tròn lên được ' + c + ' → thế kỉ ' + ROMAN(c) + ' TCN.', 'Lỗi hay gặp: bỏ chữ TCN, hoặc làm tròn xuống.']), { kind, y, c }); }
+      const y = r() < 0.3 ? rint(r, 1, 2) * 1000 : rint(r, 1, 2999); const c = Math.ceil(y / 1000);
+      return mcq(r, `Năm ${y} (sau Công nguyên) thuộc thiên niên kỉ nào?`, 'Thiên niên kỉ ' + ROMAN(c), ['Thiên niên kỉ ' + ROMAN(c + 1), c > 1 ? 'Thiên niên kỉ ' + ROMAN(c - 1) : 'Thiên niên kỉ ' + ROMAN(c + 2), 'Thế kỉ ' + ROMAN(c)],
+        steps(['Một thiên niên kỉ là 1000 năm; thiên niên kỉ thứ n gồm các năm từ (n − 1) × 1000 + 1 đến n × 1000.', y + ' : 1000 = ' + fmt(y / 1000, 3) + ' → làm tròn lên được ' + c + ' → thiên niên kỉ ' + ROMAN(c) + '.', 'Lỗi hay gặp: nhầm thiên niên kỉ (1000 năm) với thế kỉ (100 năm).']), { kind, y, c }); },
+    check: q => { const D = q.data, ans = q.opts[q.ans];
+      if (D.kind === 0) { let cen = 1, cnt = 0, s = 0, e = 0; for (let y = 1; !e; y++) { cnt++; if (cen === D.c && !s) s = y; if (cnt === 100) { if (cen === D.c) e = y; cen++; cnt = 0; } } return ans === 'Từ năm ' + s + ' đến năm ' + e; } // đếm từng năm từ năm 1
+      if (D.kind === 3) { let n = 0, e = 0; while (e < D.y) { n++; e += 1000; } return ans === 'Thiên niên kỉ ' + ROMAN(n); }
+      let n = 0, e = 0; while (e < D.y) { n++; e += 100; } return ans === 'Thế kỉ ' + ROMAN(n) + (D.kind === 2 ? ' TCN' : ''); } });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* KHXH – Giao diện. Được giao diện chính gọi qua LD.khxh.render(ctx) khi địa chỉ là #khxh?v=…
@@ -22862,6 +22966,16 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
 @media (max-width:860px){.nv-ed{grid-template-columns:1fr}.nv-side{position:static}}
 @media (max-width:640px){.nv-hero{grid-template-columns:1fr;padding:18px}.nv-art{display:none}.nv-stepper button{font-size:.78rem;padding:5px 8px}.nv-rub td:last-child,.nv-rub th:last-child{display:none}}
 @media print{.nv .nvnav,.nv-stepper,.nv-side,.nv .btn{display:none!important}}
+
+/* Bổ sung 17/12/2026: bảng chủ đề, đoạn 4 mức, Viết từng phần, gợi ý đạt */
+.nv-tbl{overflow-x:auto}.nv-tbl table{border-collapse:collapse;width:100%;font-size:.92rem}.nv-tbl th,.nv-tbl td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}.nv-tbl th{background:var(--nvs)}
+.nv-level{margin:0 0 14px}.nv-level h3{margin:6px 0}
+.nv-formula{font-weight:600;background:var(--nvs);border-radius:10px;padding:10px 14px}
+.nv-cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nv-cmp h3{margin:0 0 6px}
+.nv-essay.nv-bad{border-left-color:#c0392b;background:color-mix(in srgb,#c0392b 7%,var(--card))}
+.nv-essay.nv-good{border-left-color:#1a7f37;background:color-mix(in srgb,#1a7f37 8%,var(--card))}
+.nv-hints .h-ok{border-color:#1a7f37;background:color-mix(in srgb,#1a7f37 9%,transparent)}
+@media (max-width:700px){.nv-cmp{grid-template-columns:1fr}}
 </style>
 <script>
 /* NGỮ VĂN – Trung tâm hướng dẫn viết văn.
@@ -23479,6 +23593,19 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
   D('baivan', 'vd', 'thcs', 'Viết bài văn kể lại một trải nghiệm đáng nhớ của em, trong đó có sử dụng yếu tố miêu tả và biểu cảm.', '400 – 500 chữ', ['Ngôi kể thứ nhất.', 'Diễn biến có mở đầu – cao trào – kết thúc.', 'Bài học rút ra.'], 'diendat');
   D('baivan', 'vdc', 'thpt', 'Viết bài văn nghị luận phân tích, đánh giá một tác phẩm văn học mà em yêu thích ngoài chương trình (ghi rõ tên tác giả, tác phẩm, nguồn văn bản em đọc).', '800 chữ', ['Giới thiệu tác phẩm, nêu nguồn.', 'Chủ đề, nhân vật/hình ảnh.', 'Nghệ thuật.', 'Đánh giá.'], 'nlvh');
 
+  // ---- Bổ sung 17/12/2026: đề về vấn đề đời sống, không gắn tác phẩm, không trích dẫn lời của ai. Định hướng ý là gợi ý mở, không phải đáp án duy nhất. ----
+  D('doanvan', 'cb', 'thcs', 'Viết đoạn văn (khoảng 150 chữ) giới thiệu một thói quen tốt mà em đang rèn luyện.', '150 chữ', ['Câu chủ đề nêu thói quen.', 'Em bắt đầu rèn luyện từ khi nào, như thế nào.', 'Lợi ích em nhận thấy.', 'Mong muốn duy trì.'], 'doanvan');
+  D('doanvan', 'nb', 'thcs', 'Viết đoạn văn theo cách tổng – phân – hợp (khoảng 150 – 200 chữ) về ý nghĩa của lời xin lỗi chân thành.', '150 – 200 chữ', ['Câu mở đoạn nêu ý khái quát.', 'Các câu phát triển: xin lỗi giúp hàn gắn quan hệ, thể hiện sự tôn trọng, giúp bản thân trưởng thành.', 'Phân biệt xin lỗi chân thành với xin lỗi cho qua chuyện.', 'Câu kết khẳng định lại ý chính.'], 'lienket');
+  D('doanvan', 'vd', 'thpt', 'Viết đoạn văn (khoảng 200 chữ) trình bày suy nghĩ về sự cần thiết của việc kiểm chứng thông tin trước khi chia sẻ trên mạng xã hội.', '200 chữ', ['Nêu vấn đề.', 'Thông tin chưa kiểm chứng có thể gây hiểu lầm, tổn hại uy tín người khác, gây hoang mang.', 'Cách kiểm chứng: xem nguồn, đối chiếu nhiều nguồn, chú ý thời điểm đăng.', 'Trách nhiệm của người dùng mạng.'], 'doanvan');
+  D('nlxh', 'cb', 'thcs', 'Viết bài văn trình bày ý kiến của em về việc giữ gìn vệ sinh và bảo vệ môi trường ở trường học.', '400 – 500 chữ', ['Nêu vấn đề.', 'Thực trạng ở trường em (quan sát thực tế, không bịa số liệu).', 'Vì sao cần giữ gìn: sức khoẻ, cảnh quan, ý thức cộng đồng.', 'Việc làm cụ thể của học sinh.', 'Liên hệ bản thân.'], 'nlxh');
+  D('nlxh', 'nb', 'thcs', 'Bàn về đức tính trung thực trong học tập và kiểm tra, thi cử.', '500 chữ', ['Giải thích trung thực trong học tập.', 'Biểu hiện: tự làm bài, không gian lận, nhận lỗi khi sai.', 'Ý nghĩa: đánh giá đúng năng lực, được tin tưởng, tự tin.', 'Phê phán gian lận; phân biệt với việc hỏi bài để hiểu.', 'Bài học.'], 'nlxh');
+  D('nlxh', 'vd', 'thcs', 'Viết bài văn nghị luận về hiện tượng bắt nạt học đường và cách ứng xử đúng đắn của học sinh.', '500 – 600 chữ', ['Giải thích bắt nạt học đường (cả trên mạng).', 'Biểu hiện, nguyên nhân.', 'Tác hại với người bị bắt nạt, người bắt nạt và tập thể.', 'Cách ứng xử: không im lặng, báo thầy cô, cha mẹ; không cổ vũ, không quay phim phát tán; hỗ trợ bạn bị bắt nạt.', 'Bài học.'], 'nlxh');
+  D('nlxh', 'vd', 'thpt', 'Viết bài văn nghị luận (khoảng 600 chữ) bàn về việc lựa chọn nghề nghiệp phù hợp với năng lực, sở thích và nhu cầu xã hội.', '600 chữ', ['Nêu vấn đề.', 'Giải thích ba yếu tố: năng lực, sở thích, nhu cầu xã hội.', 'Vì sao cần cân nhắc cả ba; hệ quả khi chọn theo trào lưu hoặc chỉ theo ý người khác.', 'Cách tìm hiểu bản thân và nghề nghiệp.', 'Liên hệ bản thân.'], 'nlxh');
+  D('nlxh', 'vdc', 'thpt', 'Công cụ trí tuệ nhân tạo hỗ trợ học tập: cơ hội hay thách thức đối với năng lực tự học của học sinh? Hãy viết bài văn trình bày quan điểm của em.', '600 – 800 chữ', ['Nêu vấn đề, nêu rõ quan điểm của mình.', 'Cơ hội: giải thích, gợi ý, luyện tập cá nhân hoá.', 'Thách thức: phụ thuộc, sao chép, thông tin có thể sai.', 'Điều kiện để công cụ trở thành trợ lực: tự suy nghĩ trước, kiểm tra lại, trung thực.', 'Bài học.'], 'nlxh');
+  D('nlxh', 'hsg', 'thpt', 'Bàn về ranh giới giữa sống tử tế và sống dễ dãi.', '800 – 1000 chữ', ['Giải thích hai khái niệm và chỗ dễ nhầm lẫn.', 'Tử tế cần có nguyên tắc; dễ dãi có thể dung túng cái sai.', 'Dẫn chứng tự chọn, có thật và phù hợp.', 'Phản đề: nguyên tắc không đồng nghĩa với khắt khe.', 'Bài học nhận thức và hành động.'], 'nlxh');
+  D('baivan', 'cb', 'thcs', 'Viết bài văn tả quang cảnh sân trường em vào giờ ra chơi.', '400 chữ', ['Trình tự miêu tả hợp lí (bao quát → cụ thể, hoặc theo không gian).', 'Chọn chi tiết tiêu biểu: âm thanh, màu sắc, hoạt động.', 'Có so sánh, nhân hoá phù hợp.', 'Cảm xúc của em.'], 'diendat');
+  D('baivan', 'vd', 'thpt', 'Viết bài văn nghị luận về một thói quen chưa tốt của học sinh hiện nay và đề xuất giải pháp khắc phục.', '600 chữ', ['Nêu thói quen cụ thể (tự chọn).', 'Biểu hiện, nguyên nhân.', 'Tác hại.', 'Giải pháp khả thi từ bản thân, gia đình, nhà trường.', 'Kết luận.'], 'nlxh');
+
   NV.deById = id => NV.DE.find(x => x.id === id);
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -23513,6 +23640,194 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
     { k: 'chinhta', ten: 'Chính tả, ngữ pháp', max: 0.5, mo: ['Nhiều lỗi.', 'Một vài lỗi.', 'Hầu như không có lỗi.'] }
   ];
   NV.NHAN_DIEM = 'Điểm tham khảo theo rubric, không phải kết quả chấm chính thức.';
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* NGỮ VĂN – Hướng dẫn bổ sung (17/12/2026) và dữ liệu "Viết từng phần".
+   – 2 kiểu nghị luận xã hội (tư tưởng, đạo lí, lối sống / hiện tượng đời sống) có bảng chủ đề thường gặp và đoạn mẫu 4 mức.
+   – 4 kiểu văn bản: kể lại trải nghiệm, miêu tả, biểu cảm, thuyết minh.
+   Cùng khung 8 mục với 01-huongdan.js. Nội dung là PHƯƠNG PHÁP do người soạn tự viết theo yêu cầu cần đạt kĩ năng Viết
+   (Chương trình GDPT 2018 môn Ngữ văn), chưa đối chiếu một bộ SGK cụ thể. Không trích tác phẩm, không nêu số liệu, không trích lời của ai. */
+(function (root) {
+  const NV = root.LD_NV = root.LD_NV || {};
+  NV.HD = NV.HD || [];
+  const G = (id, ten, nhom, o) => { if (!NV.HD.some(x => x.id === id)) NV.HD.push(Object.assign({ id, ten, nhom }, o)); };
+  const NL = 'Nghị luận xã hội theo kiểu đề', VB = 'Các kiểu văn bản khác';
+
+  G('nlxh-tutuong', 'Nghị luận về tư tưởng, đạo lí, lối sống', NL, {
+    khainiem: 'Đề bàn về một quan niệm, một phẩm chất hay một cách sống (lòng biết ơn, sự tự trọng, sống có trách nhiệm, dám nhận lỗi…). Người viết phải làm rõ quan niệm đó nghĩa là gì, vì sao đúng hoặc chưa đúng, nó được thể hiện ra sao, và ta nên sống thế nào.',
+    yeucau: ['Hiểu đúng và giải thích được từ khoá, kể cả nghĩa bóng nếu có.', 'Có quan điểm rõ ràng: đồng tình, không đồng tình hay đồng tình một phần.', 'Lí lẽ đi trước, dẫn chứng đi sau; dẫn chứng có thật, gần gũi.', 'Có phản đề (nhìn từ mặt khác) và bài học nhận thức – hành động cụ thể.'],
+    caucuc: ['Giải thích: nghĩa của từ khoá → ý nghĩa cả câu, cả vấn đề.', 'Bàn luận vì sao: vì sao quan niệm này đúng, có giá trị (2 – 3 lí lẽ).', 'Biểu hiện: người có phẩm chất này nói gì, làm gì trong học tập, gia đình, cộng đồng.', 'Dẫn chứng: một người, một việc cụ thể mà em biết chắc chắn.', 'Phản đề: phê phán lối sống ngược lại; hoặc chỉ ra giới hạn, tránh hiểu cực đoan.', 'Bài học: nhận thức (hiểu ra điều gì) và hành động (làm gì, bắt đầu từ việc nhỏ nào).'],
+    buoc: ['Phân tích đề – từ khoá: gạch chân các từ mang nội dung chính, tra nghĩa nếu chưa chắc.', 'Phân tích đề – vấn đề nghị luận: viết lại vấn đề thành một câu ngắn (ví dụ: “Vai trò của lòng tự trọng đối với mỗi người”).', 'Phân tích đề – phạm vi: tuổi trẻ, học sinh hay mọi người; đời sống thực hay cả không gian mạng.', 'Phân tích đề – đối tượng đọc: viết cho thầy cô, bạn bè hay cộng đồng để chọn giọng văn phù hợp.', 'Tìm ý theo khung giải thích – vì sao – biểu hiện – dẫn chứng – phản đề – bài học.', 'Lập dàn ý, mỗi ý lớn thành một đoạn thân bài.', 'Viết bài, sau đó soát lại từng đoạn: đã có câu chủ đề, lí lẽ, dẫn chứng, câu chốt chưa.'],
+    phuongphap: ['Mở bài trực tiếp: nêu ngay vấn đề và quan điểm của em trong 2 – 3 câu.', 'Mở bài gián tiếp: dẫn từ một hình ảnh, một trải nghiệm hay một câu hỏi gần gũi rồi mới nêu vấn đề.', 'Đoạn giải thích: “X là…” → “Nói cách khác…” → câu chốt nêu ý nghĩa khái quát.', 'Đoạn phân tích (vì sao): mỗi lí lẽ một câu, nối bằng “trước hết, bên cạnh đó, hơn thế”.', 'Đoạn chứng minh: dẫn chứng cụ thể (ai – làm gì – kết quả) rồi một câu cho biết dẫn chứng chứng minh điều gì.', 'Đoạn phản biện: “Tuy nhiên, cũng có người…” → chỉ ra chỗ chưa đúng → khẳng định lại quan điểm.', 'Đoạn liên hệ: nói thật về bản thân, có việc làm cụ thể, tránh hứa hẹn chung chung.'],
+    loi: [['Giải thích qua loa một câu rồi chuyển sang kể dẫn chứng.', 'Giải thích từng từ khoá, sau đó giải thích cả vấn đề; đoạn giải thích nên có 3 – 4 câu.'], ['Chỉ ca ngợi một chiều, không có phản đề.', 'Thêm một đoạn nhìn từ mặt khác: lối sống ngược lại, hoặc hiểu sai vấn đề dẫn đến cực đoan.'], ['Dẫn chứng là câu nói “nổi tiếng” không rõ ai nói.', 'Không gán lời cho người khác khi không chắc; dùng trải nghiệm thật của em hoặc việc em tận mắt chứng kiến.'], ['Bài học chung chung kiểu “em sẽ cố gắng”.', 'Nêu việc làm cụ thể, có thể bắt đầu ngay: ví dụ “nhận lỗi trước khi bị nhắc”.']],
+    mau: { de: 'Suy nghĩ của em về lòng tự trọng của học sinh.', bai: [
+      'Có những điều không ai nhìn thấy nhưng quyết định con người ta là ai: một bài kiểm tra tự làm khi thầy cô ra khỏi lớp, một lời xin lỗi khi không ai bắt buộc. Đằng sau những lựa chọn ấy là lòng tự trọng – phẩm chất mà mỗi học sinh cần giữ gìn.',
+      'Tự trọng là biết coi trọng giá trị, danh dự của chính mình, vì thế không cho phép bản thân làm điều sai trái hay hèn kém. Người tự trọng không cần ai canh chừng vẫn sống đúng, bởi chuẩn mực nằm ở bên trong họ chứ không ở ánh mắt người khác.',
+      'Lòng tự trọng cần thiết trước hết vì nó giữ cho ta trung thực. Một học sinh tự trọng sẽ thấy xấu hổ khi chép bài của bạn, dù việc đó có thể mang lại điểm cao. Bên cạnh đó, tự trọng giúp ta biết sửa mình: khi bị góp ý, người tự trọng không tìm cách chối bỏ mà nhìn thẳng vào lỗi để thay đổi. Hơn thế, người biết tự trọng thường cũng biết tôn trọng người khác, vì họ hiểu cảm giác bị xem thường là như thế nào.',
+      'Lớp em có một bạn từng được chấm nhầm điểm cao hơn bài làm thực tế. Bạn ấy đã chủ động mang bài lên nhờ cô chấm lại. Điểm số giảm, nhưng từ đó cả lớp tin tưởng bạn hơn. Việc làm nhỏ ấy cho thấy tự trọng không phải là giữ thể diện, mà là giữ sự trong sạch của chính mình.',
+      'Tuy nhiên, cần phân biệt tự trọng với sĩ diện. Người sĩ diện sợ mất mặt nên che giấu lỗi, cãi cố, không dám hỏi khi chưa hiểu. Người tự trọng thì ngược lại: dám nhận mình chưa biết để học cho biết. Đáng buồn là vẫn có học sinh coi gian lận là chuyện bình thường, coi lời hứa là chuyện có thể nuốt lời.',
+      'Từ đó, em hiểu rằng lòng tự trọng được vun đắp bằng những việc rất nhỏ: tự làm bài, giữ lời hứa, nhận lỗi trước khi bị nhắc. Em muốn bắt đầu từ việc không bao giờ nhìn bài bạn trong giờ kiểm tra, dù chỉ một lần.',
+      'Lòng tự trọng không làm ta nổi bật ngay lập tức, nhưng nó làm ta đáng tin. Và với một người học sinh, được người khác tin tưởng chính là nền móng vững chắc nhất cho mọi thành công về sau.'],
+      phantich: 'Bài có đủ khung: giải thích (đoạn 2), vì sao (đoạn 3, ba lí lẽ có từ nối), dẫn chứng có thật và có câu phân tích (đoạn 4), phản đề phân biệt tự trọng với sĩ diện (đoạn 5), bài học có việc làm cụ thể (đoạn 6). Mở bài gián tiếp bằng tình huống gần gũi.' },
+    mauMuc: [
+      { muc: 'Cơ bản', doan: 'Tự trọng là coi trọng bản thân mình. Người tự trọng không làm điều sai. Học sinh cần có lòng tự trọng.', nx: 'Đúng ý nhưng giải thích quá ngắn, chưa nói rõ “coi trọng” điều gì, chưa có câu chốt nêu ý nghĩa.' },
+      { muc: 'Khá', doan: 'Tự trọng là biết coi trọng danh dự, nhân cách của chính mình. Vì vậy, người tự trọng không làm những việc sai trái hay hèn kém, kể cả khi không ai nhìn thấy. Đây là phẩm chất cần thiết với mỗi học sinh.', nx: 'Đã giải thích đúng từ khoá và có ví dụ ngầm “khi không ai nhìn thấy”; câu chốt còn chung chung.' },
+      { muc: 'Giỏi', doan: 'Tự trọng là biết coi trọng giá trị và danh dự của chính mình, từ đó không cho phép bản thân làm điều sai trái. Điều đáng quý là người tự trọng giữ chuẩn mực ngay cả khi không ai canh chừng, bởi thước đo nằm ở bên trong họ. Nói cách khác, tự trọng là sự tự giám sát của lương tâm.', nx: 'Giải thích sâu: có nghĩa gốc, có điểm nhấn “không ai canh chừng”, có câu khái quát bằng cách diễn đạt khác.' },
+      { muc: 'Nâng cao', doan: 'Tự trọng là biết coi trọng giá trị, danh dự của chính mình nên không cho phép bản thân làm điều hèn kém. Nhưng tự trọng không đồng nghĩa với việc lúc nào cũng phải tỏ ra đúng: người tự trọng thật sự dám thừa nhận mình sai, vì với họ, giữ sự trung thực quan trọng hơn giữ thể diện. Chính ranh giới mong manh giữa tự trọng và sĩ diện khiến phẩm chất này đáng để mỗi người trẻ suy ngẫm.', nx: 'Ngoài giải thích còn mở ra một góc nhìn phản biện (tự trọng khác sĩ diện) ngay trong đoạn, tạo chiều sâu và dẫn sang luận điểm sau.' }],
+    chude: [
+      ['Phẩm chất cá nhân (trung thực, tự trọng, kiên trì, khiêm tốn…)', 'Giải thích → vì sao → biểu hiện → dẫn chứng → phản đề → bài học', 'Phản đề thường là lối sống ngược lại hoặc sự cực đoan của chính phẩm chất đó.'],
+      ['Quan hệ, tình cảm (biết ơn, yêu thương, sẻ chia, tình bạn…)', 'Như trên', 'Dẫn chứng nên lấy từ gia đình, trường lớp; tránh kể chuyện cảm động không rõ nguồn.'],
+      ['Trách nhiệm cá nhân (với bản thân, gia đình, cộng đồng)', 'Giải thích trách nhiệm → biểu hiện ở từng phạm vi → ý nghĩa → phê phán thái độ vô trách nhiệm → hành động', 'Chia luận điểm theo phạm vi: bản thân – gia đình – cộng đồng.'],
+      ['Tuổi trẻ và lí tưởng, ước mơ', 'Giải thích → vai trò với người trẻ → biểu hiện → phản đề (ước mơ viển vông, sống không mục tiêu) → hành động', 'Gắn với lứa tuổi học sinh: chọn nghề, học tập, rèn luyện.'],
+      ['Vấn đề xã hội đặt ra từ tác phẩm', 'Nêu ngắn gọn vấn đề trong tác phẩm (đúng văn bản) → bàn luận như đề tư tưởng → liên hệ đời sống', 'Chỉ tóm lược phần tác phẩm, trọng tâm vẫn là bàn luận xã hội; kiểm tra chi tiết tác phẩm với SGK.']]
+    ,
+    baitap: ['Phân tích đề: “Bàn về sự kiên trì trong học tập” – xác định từ khoá, vấn đề, phạm vi, đối tượng đọc.', 'Viết đoạn giải thích (khoảng 100 chữ) cho vấn đề “sống có trách nhiệm”.', 'Viết đoạn phản biện (khoảng 120 chữ) phân biệt khiêm tốn với tự ti.', 'Viết bài văn hoàn chỉnh: “Suy nghĩ về lòng biết ơn thầy cô của học sinh hôm nay”.']
+  });
+
+  G('nlxh-hientuong', 'Nghị luận về một hiện tượng đời sống', NL, {
+    khainiem: 'Đề bàn về một hiện tượng đang diễn ra trong đời sống (dùng điện thoại quá nhiều, xả rác nơi công cộng, phong trào thiện nguyện, học sinh tự học qua mạng…). Người viết mô tả hiện tượng, tìm nguyên nhân, đánh giá tác động tốt – xấu và đề xuất giải pháp khả thi.',
+    yeucau: ['Mô tả hiện tượng bằng quan sát thực tế; không bịa số liệu, không ghi “theo thống kê” khi không có nguồn.', 'Phân biệt nguyên nhân chủ quan (từ chính con người) và khách quan (hoàn cảnh, môi trường).', 'Đánh giá công bằng: hiện tượng có mặt tích cực không, tiêu cực ra sao.', 'Giải pháp cụ thể, đúng người thực hiện (bản thân, gia đình, nhà trường, xã hội).'],
+    caucuc: ['Nêu và mô tả hiện tượng: nó là gì, xảy ra ở đâu, với ai, biểu hiện thế nào.', 'Nguyên nhân: chủ quan trước, khách quan sau (hoặc ngược lại, nhưng phải tách rõ).', 'Tác động: hậu quả (nếu là hiện tượng tiêu cực) hoặc ý nghĩa (nếu tích cực), nên chia theo đối tượng chịu tác động.', 'Phản đề: mặt khác của hiện tượng, tránh nhìn một chiều.', 'Giải pháp: mỗi giải pháp gắn với một nguyên nhân đã nêu.', 'Liên hệ bản thân.'],
+    buoc: ['Phân tích đề – từ khoá: tên hiện tượng và thái độ đề yêu cầu (suy nghĩ, bàn luận, đề xuất giải pháp).', 'Phân tích đề – vấn đề: hiện tượng tích cực, tiêu cực hay có cả hai mặt.', 'Phân tích đề – phạm vi: trong trường học, trong gia đình, trên mạng xã hội hay ngoài xã hội.', 'Phân tích đề – đối tượng đọc: bạn cùng lứa, phụ huynh hay cộng đồng.', 'Lập bảng hai cột “nguyên nhân – giải pháp” để giải pháp không bị lạc khỏi nguyên nhân.', 'Chọn 1 – 2 dẫn chứng em quan sát được trực tiếp.', 'Viết và soát lại: mỗi đoạn một ý, có từ nối giữa các đoạn.'],
+    phuongphap: ['Mở bài: có thể mở bằng một cảnh em vừa chứng kiến rồi nêu hiện tượng.', 'Đoạn thực trạng: mô tả bằng hình ảnh cụ thể thay cho con số không có nguồn (“giờ ra chơi, nhiều nhóm bạn ngồi cạnh nhau nhưng mỗi người cúi vào một màn hình”).', 'Đoạn nguyên nhân: “Hiện tượng này bắt nguồn trước hết từ… Bên cạnh đó… Ngoài ra…”.', 'Đoạn tác động: chia theo đối tượng (bản thân – gia đình – tập thể) giúp ý không bị trùng.', 'Đoạn giải pháp: động từ hành động ở đầu mỗi ý (đặt giờ, tắt thông báo, tổ chức…).', 'Kết bài: khẳng định lại thái độ và một thông điệp ngắn.'],
+    loi: [['Viết “theo thống kê, 90% học sinh…” mà không có nguồn.', 'Bỏ con số; thay bằng mô tả điều em quan sát được, hoặc ghi rõ nguồn nếu có tài liệu.'], ['Giải pháp chung chung (“mọi người cần nâng cao ý thức”).', 'Viết giải pháp có người làm – việc làm – cách làm.'], ['Nguyên nhân và giải pháp không khớp nhau.', 'Mỗi nguyên nhân phải có ít nhất một giải pháp tương ứng.'], ['Chỉ phê phán, không thấy mặt tích cực của hiện tượng.', 'Thêm đoạn phản đề: hiện tượng có lợi ích gì nếu sử dụng đúng cách.']],
+    mau: { de: 'Bàn về hiện tượng nhiều học sinh thức khuya dùng điện thoại.', bai: [
+      'Mười một giờ đêm, đèn phòng đã tắt nhưng màn hình điện thoại vẫn sáng dưới lớp chăn. Cảnh ấy không còn xa lạ với nhiều gia đình có con đang tuổi đi học. Thức khuya dùng điện thoại đang trở thành một thói quen đáng lo ngại của không ít học sinh.',
+      'Hiện tượng này dễ nhận thấy: sau khi học xong, nhiều bạn lướt mạng xã hội, xem video ngắn hoặc chơi trò chơi đến khuya. Có bạn chỉ định xem “một chút” nhưng rồi quên cả giờ giấc. Sáng hôm sau, các bạn đến lớp với đôi mắt mệt mỏi, ngáp liên tục trong tiết đầu.',
+      'Nguyên nhân trước hết đến từ chính người học: các bạn chưa biết tự quản lí thời gian và khó cưỡng lại sức hút của nội dung giải trí. Bên cạnh đó, nhiều ứng dụng được thiết kế để người dùng xem mãi không dừng, video này nối tiếp video khác. Ngoài ra, một số gia đình chưa có quy ước rõ ràng về việc dùng điện thoại vào buổi tối.',
+      'Thói quen này để lại nhiều tác hại. Với bản thân, thiếu ngủ khiến sức khoẻ giảm sút, khó tập trung, kết quả học tập đi xuống. Với gia đình, thời gian trò chuyện bị thay bằng thời gian mỗi người một màn hình. Với tập thể lớp, một bạn mệt mỏi có thể làm chậm cả nhóm trong giờ hoạt động.',
+      'Tuy vậy, không nên nhìn chiếc điện thoại như một thứ có hại. Điện thoại giúp ta tra cứu tài liệu, học ngoại ngữ, liên lạc với thầy cô. Vấn đề không nằm ở thiết bị mà ở cách và thời điểm ta sử dụng nó.',
+      'Để thay đổi, mỗi học sinh có thể đặt giờ ngừng dùng điện thoại trước khi ngủ, tắt thông báo không cần thiết và để điện thoại ngoài phòng ngủ. Gia đình nên cùng con thống nhất quy ước buổi tối thay vì chỉ cấm đoán. Nhà trường có thể tổ chức các buổi trao đổi về kĩ năng dùng mạng an toàn và lành mạnh.',
+      'Riêng em, em đã thử để điện thoại ở phòng khách sau mười giờ tối. Những ngày đầu khá khó chịu, nhưng giờ em ngủ sâu hơn và tỉnh táo hơn trong giờ học. Làm chủ chiếc điện thoại, suy cho cùng, là làm chủ thời gian của chính mình.'],
+      phantich: 'Bài mô tả thực trạng bằng hình ảnh quan sát (không dùng số liệu không nguồn), tách nguyên nhân chủ quan – khách quan, chia tác động theo đối tượng, có phản đề công bằng, giải pháp khớp với từng nguyên nhân và liên hệ bản thân bằng việc làm cụ thể.' },
+    mauMuc: [
+      { muc: 'Cơ bản', doan: 'Hiện nay nhiều học sinh thức khuya dùng điện thoại. Việc này không tốt cho sức khoẻ. Các bạn nên ngủ sớm.', nx: 'Nêu đúng hiện tượng nhưng chưa mô tả, chưa có nguyên nhân hay tác động cụ thể.' },
+      { muc: 'Khá', doan: 'Nhiều học sinh có thói quen dùng điện thoại đến khuya để lướt mạng xã hội hoặc chơi trò chơi. Hậu quả là sáng hôm sau các bạn mệt mỏi, khó tập trung trong giờ học. Vì vậy, mỗi bạn cần biết đặt giờ ngủ hợp lí.', nx: 'Đã có biểu hiện, hậu quả và giải pháp; còn thiếu nguyên nhân và hình ảnh cụ thể.' },
+      { muc: 'Giỏi', doan: 'Mười một giờ đêm, màn hình điện thoại vẫn sáng dưới lớp chăn của không ít học sinh. Các bạn chỉ định xem “một chút” nhưng video này nối tiếp video khác, và giờ ngủ cứ thế lùi dần. Cái giá phải trả hiện rõ vào sáng hôm sau: đôi mắt mệt mỏi, những cái ngáp dài trong tiết học đầu tiên.', nx: 'Mô tả bằng hình ảnh, có chi tiết gợi nguyên nhân (nội dung nối tiếp) và hậu quả, giọng văn sinh động.' },
+      { muc: 'Nâng cao', doan: 'Mười một giờ đêm, màn hình điện thoại vẫn sáng dưới lớp chăn của không ít học sinh. Điều đáng nghĩ không phải là chiếc điện thoại, vốn có thể là công cụ học tập hữu ích, mà là việc người dùng dần đánh mất quyền quyết định khi nào dừng lại. Khi thói quen thay ta chọn giờ ngủ, đó là lúc ta cần giành lại quyền làm chủ thời gian của chính mình.', nx: 'Vừa mô tả vừa chuyển sang đánh giá bản chất vấn đề (quyền tự chủ), có phản đề ngầm về vai trò của điện thoại; đoạn văn mở ra hướng giải pháp ở tầm nhận thức.' }],
+    chude: [
+      ['Giáo dục, học tập (tự học, học thêm, áp lực điểm số, gian lận…)', 'Thực trạng → nguyên nhân → tác động → phản đề → giải pháp → liên hệ', 'Phân biệt rõ trách nhiệm của học sinh, gia đình, nhà trường.'],
+      ['Môi trường (rác thải, tiết kiệm điện nước, trồng cây…)', 'Như trên', 'Dẫn chứng là điều em quan sát ở trường, khu phố; không bịa số liệu ô nhiễm.'],
+      ['Công nghệ và mạng xã hội (tin giả, nghiện mạng, bắt nạt trên mạng…)', 'Như trên, phản đề thường là lợi ích của công nghệ', 'Nhấn mạnh cách dùng, không phủ nhận công nghệ.'],
+      ['Hiện tượng tích cực (thiện nguyện, phong trào đọc sách, sống xanh…)', 'Mô tả → ý nghĩa → hạn chế cần tránh (làm vì phong trào, phô trương) → cách lan toả', 'Với hiện tượng tốt, phần “tác động” là ý nghĩa; phản đề là những biến tướng.'],
+      ['Vấn đề xã hội đương đại', 'Chọn khung theo bản chất: là quan niệm thì dùng khung tư tưởng, là hiện tượng thì dùng khung này', 'Chỉ dùng thông tin đã được kiểm chứng; ghi nguồn nếu nêu sự kiện cụ thể.']],
+    baitap: ['Lập bảng nguyên nhân – giải pháp cho hiện tượng “học sinh xả rác trong sân trường”.', 'Viết đoạn mô tả thực trạng (khoảng 100 chữ) hiện tượng “nghe nhạc khi đang học bài”, không dùng số liệu.', 'Viết đoạn phản đề cho đề “Bàn về việc học sinh dùng mạng xã hội”.', 'Viết bài văn hoàn chỉnh: “Hiện tượng chia sẻ thông tin chưa kiểm chứng trên mạng”.']
+  });
+
+  G('tusu', 'Kể lại một trải nghiệm', VB, {
+    khainiem: 'Văn kể chuyện (tự sự) kể lại một câu chuyện có nhân vật, sự việc, diễn biến. Với kiểu bài kể lại trải nghiệm, người viết thường dùng ngôi thứ nhất, kể một chuyện có thật của mình và rút ra điều đáng nhớ.',
+    yeucau: ['Có sự việc chính rõ ràng, không kể lan man nhiều chuyện.', 'Diễn biến có trình tự (thời gian hoặc nguyên nhân – kết quả).', 'Kết hợp miêu tả và biểu cảm để câu chuyện sống động.', 'Kết thúc nêu được ý nghĩa của trải nghiệm.'],
+    caucuc: ['Mở bài: giới thiệu trải nghiệm (khi nào, ở đâu, với ai) và cảm xúc chung.', 'Thân bài: kể theo trình tự – mở đầu sự việc → diễn biến → đỉnh điểm (lúc đáng nhớ nhất) → kết thúc sự việc.', 'Kết bài: cảm nghĩ và điều em rút ra.'],
+    buoc: ['Chọn một trải nghiệm thật, có một khoảnh khắc đáng nhớ.', 'Ghi nhanh các mốc: trước – trong – sau sự việc.', 'Xác định khoảnh khắc đỉnh điểm để kể kĩ nhất.', 'Chọn chi tiết miêu tả (âm thanh, hình ảnh, nét mặt) và câu bộc lộ cảm xúc.', 'Viết, rồi đọc lại xem có đoạn nào kể quá dài mà không có cảm xúc.'],
+    phuongphap: ['Dùng ngôi thứ nhất (“tôi”, “em”) thống nhất từ đầu đến cuối.', 'Kể kĩ khoảnh khắc quan trọng, lướt nhanh phần chuẩn bị.', 'Xen lời thoại ngắn khi cần, đặt trong ngoặc kép hoặc sau dấu gạch ngang.', 'Câu biểu cảm đặt ngay sau chi tiết gây xúc động, không dồn hết xuống kết bài.'],
+    loi: [['Kể như liệt kê: “Đầu tiên… sau đó… rồi…”, không có cảm xúc.', 'Chọn một khoảnh khắc để miêu tả kĩ và bày tỏ cảm xúc ngay tại đó.'], ['Đổi ngôi kể giữa chừng.', 'Quyết định ngôi kể trước khi viết và soát lại đại từ khi đọc bài.'], ['Kết bài rút bài học gượng ép, không gắn với câu chuyện.', 'Bài học phải đến từ chính sự việc vừa kể.']],
+    mau: { de: 'Kể lại lần đầu tiên em tự đi chợ giúp mẹ.', bai: [
+      'Năm học lớp sáu, có một buổi sáng mẹ bị cảm, không dậy nấu cơm được. Mẹ đưa tôi tờ giấy ghi mấy món cần mua cùng ít tiền và dặn: “Con mua đủ là được, đừng ngại hỏi.” Đó là lần đầu tiên tôi đi chợ một mình.',
+      'Chợ sáng đông hơn tôi tưởng. Tiếng rao, tiếng xe, tiếng người mặc cả trộn vào nhau khiến tôi đứng sững ở đầu dãy hàng rau. Tôi lẩm nhẩm tờ giấy trong tay: một bó rau ngót, ba quả trứng, một miếng đậu. Nghe thì đơn giản, nhưng tôi chẳng biết nên vào hàng nào.',
+      'Tôi đánh liều đến một sạp rau có bà cụ tóc bạc. Giọng tôi nhỏ đến mức bà phải hỏi lại hai lần. Bà cười hiền, chọn cho tôi bó rau tươi nhất rồi bảo: “Cháu đi chợ cho mẹ à? Giỏi quá.” Chỉ một câu ấy thôi mà tôi thấy mình bớt run hẳn.',
+      'Mua xong, tôi đếm lại tiền thừa và phát hiện mình bị đưa thiếu ở hàng trứng. Tôi đứng phân vân mất một lúc rồi quay lại, lễ phép nói với cô bán hàng. Cô xin lỗi, trả lại tiền và còn khen tôi cẩn thận. Bước ra khỏi chợ, tôi thấy lòng nhẹ tênh như vừa làm xong một bài kiểm tra khó.',
+      'Bữa cơm hôm đó chỉ có canh rau và đậu rán, nhưng mẹ ăn rất ngon miệng. Từ lần đi chợ ấy, tôi hiểu rằng việc nhà nào cũng cần sự chú ý và một chút can đảm, và tôi biết mình đã lớn thêm một chút.'],
+      phantich: 'Câu chuyện có một sự việc chính, kể theo trình tự thời gian, có khoảnh khắc đỉnh điểm (phát hiện thiếu tiền và quay lại), xen miêu tả âm thanh, nét mặt và lời thoại ngắn, cảm xúc đặt ngay sau chi tiết, kết bài rút ra ý nghĩa gắn với chuyện vừa kể.' },
+    baitap: ['Ghi ba mốc trước – trong – sau cho trải nghiệm “lần đầu em đứng trước lớp phát biểu”.', 'Viết đoạn kể khoảnh khắc đỉnh điểm (khoảng 120 chữ) có xen một câu biểu cảm.', 'Viết bài văn hoàn chỉnh kể lại một trải nghiệm giúp em hiểu thêm về một người thân.']
+  });
+
+  G('mieuta', 'Văn miêu tả', VB, {
+    khainiem: 'Văn miêu tả giúp người đọc hình dung rõ đặc điểm của người, cảnh vật, đồ vật hay một hoạt động. Điều quan trọng không phải là kể đủ mọi chi tiết mà là chọn chi tiết nổi bật và sắp xếp theo một trình tự hợp lí.',
+    yeucau: ['Có đối tượng miêu tả rõ ràng.', 'Chi tiết được quan sát bằng nhiều giác quan (nhìn, nghe, ngửi, chạm).', 'Trình tự miêu tả hợp lí (bao quát → cụ thể, xa → gần, theo thời gian…).', 'Có từ ngữ gợi tả, biện pháp so sánh, nhân hoá phù hợp và cảm xúc của người viết.'],
+    caucuc: ['Mở bài: giới thiệu đối tượng và ấn tượng chung.', 'Thân bài: tả bao quát → tả chi tiết các bộ phận hoặc các thời điểm → tả hoạt động, sự thay đổi.', 'Kết bài: cảm xúc, suy nghĩ về đối tượng.'],
+    buoc: ['Quan sát (hoặc nhớ lại) và ghi nhanh các đặc điểm theo từng giác quan.', 'Chọn 3 – 4 chi tiết nổi bật nhất, bỏ bớt chi tiết mờ nhạt.', 'Chọn trình tự miêu tả.', 'Tìm từ gợi tả và một vài hình ảnh so sánh.', 'Viết, sau đó thay những từ chung chung (“đẹp”, “nhiều”) bằng từ cụ thể hơn.'],
+    phuongphap: ['Dùng từ láy, tính từ chỉ màu sắc, âm thanh cụ thể.', 'So sánh với hình ảnh gần gũi để người đọc dễ hình dung.', 'Đặt cảm xúc xen trong lúc tả, không chỉ ở kết bài.', 'Mỗi đoạn thân bài tả một phần hoặc một thời điểm.'],
+    loi: [['Liệt kê chi tiết như danh sách, không có hình ảnh.', 'Mỗi chi tiết thêm một từ gợi tả hoặc một hình ảnh so sánh.'], ['Tả lẫn lộn, không theo trình tự.', 'Quyết định trình tự trước, ghi ra dàn ý rồi mới viết.'], ['Dùng quá nhiều so sánh khiến câu văn nặng nề.', 'Mỗi đoạn chỉ một hai hình ảnh so sánh thật sự đắt giá.']],
+    mau: { de: 'Tả cây bàng ở sân trường em.', bai: [
+      'Ở góc sân trường em có một cây bàng đã đứng đó từ trước khi chúng em vào lớp sáu. Với chúng em, cây bàng giống như một người bạn lớn, lặng lẽ nhìn từng lớp học trò ra vào.',
+      'Từ xa nhìn lại, cây bàng như một chiếc ô khổng lồ với những tầng cành xoè ngang. Thân cây to, sần sùi, vỏ xám nâu có những vết nứt như nếp nhăn trên bàn tay người già. Rễ cây nổi lên mặt đất, uốn lượn như những con trăn nhỏ đang nằm nghỉ.',
+      'Mỗi mùa, cây bàng lại khoác một tấm áo khác. Mùa xuân, những chồi non xanh mướt nhú lên như ngọn nến nhỏ. Mùa hè, tán lá xanh thẫm che kín một khoảng sân, trưa nắng mà dưới gốc vẫn mát rượi. Khi trời trở lạnh, lá bàng chuyển sang đỏ thẫm rồi rụng dần, để lại những cành khẳng khiu in lên nền trời xám.',
+      'Giờ ra chơi, gốc bàng là nơi nhộn nhịp nhất. Các bạn nữ ngồi đọc truyện, các bạn nam chơi đá cầu ngay bên cạnh. Tiếng cười nói lẫn với tiếng lá xào xạc mỗi khi có cơn gió thổi qua.',
+      'Rồi sẽ đến ngày em rời mái trường này, nhưng hình ảnh cây bàng thay lá qua bốn mùa sẽ còn ở lại trong em như một phần đẹp nhất của tuổi học trò.'],
+      phantich: 'Bài tả theo trình tự bao quát → chi tiết (thân, rễ) → sự thay đổi theo mùa → hoạt động quanh cây; dùng so sánh gần gũi (chiếc ô, nếp nhăn, con trăn), từ láy (sần sùi, xào xạc, khẳng khiu), cảm xúc xen trong bài và đọng lại ở kết.' },
+    baitap: ['Ghi các đặc điểm của lớp học em theo từng giác quan (nhìn, nghe, ngửi).', 'Viết đoạn văn (khoảng 120 chữ) tả bầu trời lúc sắp mưa, có ít nhất một hình ảnh so sánh.', 'Viết bài văn tả một người thân đang làm việc.']
+  });
+
+  G('bieucam', 'Văn biểu cảm', VB, {
+    khainiem: 'Văn biểu cảm bày tỏ tình cảm, cảm xúc, suy nghĩ của người viết về một người, một sự vật hay một sự việc. Cảm xúc phải chân thành và được gợi ra từ những chi tiết cụ thể, không chỉ là những lời khen chung chung.',
+    yeucau: ['Có đối tượng biểu cảm rõ ràng.', 'Cảm xúc chân thực, gắn với kỉ niệm hoặc chi tiết cụ thể.', 'Kết hợp kể, tả làm nền cho cảm xúc.', 'Cảm xúc có sự phát triển, không lặp một ý từ đầu đến cuối.'],
+    caucuc: ['Mở bài: giới thiệu đối tượng và cảm xúc chung.', 'Thân bài: từng đoạn gắn với một kỉ niệm hoặc một nét đặc điểm, mỗi đoạn một sắc thái cảm xúc (yêu quý, biết ơn, ân hận, tự hào…).', 'Kết bài: khẳng định tình cảm, mong ước hoặc lời hứa.'],
+    buoc: ['Chọn đối tượng mà em có tình cảm thật.', 'Nhớ lại 2 – 3 kỉ niệm hoặc chi tiết gắn với đối tượng.', 'Xác định cảm xúc chính của từng kỉ niệm.', 'Viết, dùng câu cảm, câu hỏi tu từ vừa phải.', 'Đọc lại và bỏ những câu cảm xúc sáo rỗng không gắn với chi tiết nào.'],
+    phuongphap: ['Cảm xúc trực tiếp: nói thẳng tình cảm (“em thương…”, “em ân hận…”).', 'Cảm xúc gián tiếp: gửi gắm qua hình ảnh, chi tiết (đôi bàn tay, chiếc áo cũ…).', 'Kết hợp cả hai để bài văn vừa rõ ràng vừa có chiều sâu.', 'Dùng từ ngữ biểu cảm chính xác, tránh lạm dụng “rất rất”, “vô cùng vô cùng”.'],
+    loi: [['Cảm xúc chung chung, đặt vào ai cũng đúng.', 'Gắn mỗi cảm xúc với một chi tiết chỉ đối tượng này mới có.'], ['Kể lể dài, cảm xúc chỉ có một câu ở cuối.', 'Rút gọn phần kể, thêm câu bộc lộ cảm xúc ngay sau mỗi chi tiết.'], ['Lạm dụng dấu chấm than và câu hỏi tu từ.', 'Mỗi đoạn chỉ dùng một hai câu cảm thật sự cần thiết.']],
+    mau: { de: 'Bày tỏ tình cảm của em với ông.', bai: [
+      'Mỗi lần ngửi thấy mùi thuốc lào thoang thoảng, em lại nhớ đến ông. Ông không nói nhiều, nhưng tình thương của ông có mặt trong từng việc nhỏ của tuổi thơ em.',
+      'Em nhớ nhất đôi bàn tay ông: khô ráp, chai sạn nhưng lúc nào cũng ấm. Ngày em tập đi xe đạp, chính đôi tay ấy giữ chặt yên xe, chạy theo em suốt con đường làng. Đến khi em tự đạp được, quay lại mới thấy ông đứng thở dốc ở xa, vẫn vẫy tay cười. Lúc ấy em chưa hiểu, giờ nghĩ lại mới thấy thương ông biết bao.',
+      'Ông còn là người dạy em biết quý từng hạt gạo. Những bữa cơm, ông nhặt từng hạt cơm rơi trên mâm và kể chuyện ngày xưa thiếu đói. Có lần em bỏ dở bát cơm vì kén ăn, ông không mắng, chỉ lặng lẽ ăn nốt phần của em. Ánh mắt buồn của ông khi ấy khiến em ân hận mãi.',
+      'Bây giờ ông đã yếu, tóc bạc trắng, đi lại chậm hơn. Mỗi lần về quê, em muốn kể thật nhiều chuyện ở trường để ông vui. Em hiểu rằng điều ông cần nhất không phải quà cáp mà là con cháu ở bên.',
+      'Em thương ông bằng tất cả tấm lòng của một đứa cháu. Em sẽ học thật tốt, sống thật tử tế, để mỗi lần ông nhìn em, ánh mắt ông luôn ánh lên niềm tự hào.'],
+      phantich: 'Mỗi đoạn gắn với một chi tiết riêng của ông (đôi bàn tay, chuyện hạt cơm, dáng ông bây giờ), cảm xúc phát triển từ nhớ thương → ân hận → thấu hiểu → lời hứa. Có cả cảm xúc trực tiếp và gián tiếp, không lạm dụng câu cảm.' },
+    baitap: ['Liệt kê ba chi tiết chỉ riêng một người thân của em mới có.', 'Viết đoạn văn (khoảng 120 chữ) bày tỏ cảm xúc gián tiếp qua một đồ vật gắn với kỉ niệm.', 'Viết bài văn biểu cảm về một thầy cô giáo mà em quý mến.']
+  });
+
+  G('thuyetminh', 'Văn thuyết minh', VB, {
+    khainiem: 'Văn thuyết minh cung cấp hiểu biết khách quan, chính xác về đặc điểm, cấu tạo, cách làm hay giá trị của một sự vật, hiện tượng. Người viết không bộc lộ cảm xúc chủ quan là chính, mà trình bày rõ ràng để người đọc hiểu và làm theo được.',
+    yeucau: ['Thông tin chính xác, có thể kiểm chứng; không chắc thì không viết hoặc ghi rõ nguồn.', 'Trình bày theo trình tự hợp lí (cấu tạo, quy trình, thời gian, từ khái quát đến cụ thể).', 'Ngôn ngữ rõ ràng, ngắn gọn, dùng đúng thuật ngữ.', 'Có thể dùng phương pháp: định nghĩa, liệt kê, nêu ví dụ, so sánh, phân loại.'],
+    caucuc: ['Mở bài: giới thiệu đối tượng và mục đích thuyết minh.', 'Thân bài: trình bày đặc điểm hoặc các bước theo trình tự đã chọn, mỗi đoạn một nội dung.', 'Kết bài: ý nghĩa, lợi ích hoặc lưu ý khi sử dụng, thực hiện.'],
+    buoc: ['Xác định đối tượng và người đọc (ai sẽ đọc, họ cần biết gì).', 'Thu thập thông tin từ nguồn đáng tin cậy hoặc từ trải nghiệm trực tiếp có thể kiểm tra.', 'Chọn trình tự trình bày.', 'Chọn phương pháp thuyết minh cho từng ý.', 'Viết, rồi kiểm tra lại từng thông tin đã đúng chưa.'],
+    phuongphap: ['Câu định nghĩa: “X là…”.', 'Liệt kê theo thứ tự và đánh số khi trình bày quy trình.', 'Dùng từ chỉ trình tự: đầu tiên, tiếp theo, sau đó, cuối cùng.', 'Có thể kèm hình vẽ, sơ đồ hoặc bảng để người đọc dễ theo dõi.'],
+    loi: [['Đưa thông tin không có căn cứ, ví dụ con số tự nghĩ ra.', 'Chỉ viết điều đã kiểm chứng; nêu nguồn khi dẫn thông tin từ tài liệu.'], ['Biến bài thuyết minh thành bài biểu cảm.', 'Giữ giọng khách quan; cảm xúc (nếu có) chỉ là một câu ở kết bài.'], ['Các bước bị đảo lộn, người đọc làm theo không được.', 'Thử làm theo đúng bài viết của mình một lần để phát hiện bước thiếu hoặc sai thứ tự.']],
+    mau: { de: 'Thuyết minh cách sắp xếp một góc học tập gọn gàng.', bai: [
+      'Góc học tập gọn gàng giúp người học tập trung hơn và tiết kiệm thời gian tìm kiếm đồ dùng. Chỉ cần một chiếc bàn, một chiếc ghế và vài hộp đựng, ai cũng có thể tự sắp xếp góc học tập của mình theo các bước dưới đây.',
+      'Đầu tiên, cần chọn vị trí đặt bàn. Nên ưu tiên nơi có đủ ánh sáng, ít tiếng ồn và xa chỗ đặt ti vi. Nếu bàn đặt gần cửa sổ, ánh sáng tự nhiên sẽ giúp mắt đỡ mỏi vào ban ngày; buổi tối cần thêm một chiếc đèn bàn.',
+      'Tiếp theo, dọn sạch mặt bàn và phân loại đồ dùng thành ba nhóm: đồ dùng hằng ngày (bút, thước, sách vở đang học), đồ dùng thỉnh thoảng mới cần (màu vẽ, giấy thủ công) và đồ không liên quan đến học tập. Nhóm thứ ba nên mang ra khỏi góc học tập.',
+      'Sau đó, sắp xếp từng nhóm vào chỗ phù hợp. Đồ dùng hằng ngày để trong tầm tay, có thể dùng ống cắm bút và kệ sách nhỏ. Đồ dùng thỉnh thoảng mới cần cất vào hộp có dán nhãn, đặt ở ngăn kéo hoặc kệ cao hơn. Sách vở nên xếp theo môn học để dễ lấy.',
+      'Cuối cùng, cần duy trì thói quen dọn dẹp. Mỗi tối, sau khi học xong, dành vài phút trả mọi đồ dùng về đúng chỗ. Cuối tuần, kiểm tra lại các hộp đựng và bỏ đi những thứ không còn dùng.',
+      'Một góc học tập ngăn nắp không đòi hỏi nhiều tiền bạc mà cần sự chăm chỉ mỗi ngày. Khi mọi thứ có chỗ của nó, việc học cũng trở nên nhẹ nhàng và hiệu quả hơn.'],
+      phantich: 'Bài trình bày theo trình tự quy trình với từ chỉ thứ tự rõ ràng (đầu tiên, tiếp theo, sau đó, cuối cùng), dùng phương pháp phân loại (ba nhóm đồ dùng) và nêu lí do cho từng bước; thông tin đều là kinh nghiệm thực hành có thể kiểm tra, không có số liệu tự nghĩ ra; giọng văn khách quan.' },
+    baitap: ['Lập sơ đồ các bước cho bài thuyết minh “cách giặt một chiếc áo đồng phục bằng tay”.', 'Viết đoạn định nghĩa (khoảng 80 chữ) về một đồ dùng học tập quen thuộc.', 'Viết bài văn thuyết minh về một trò chơi dân gian em đã từng chơi, chỉ dùng những luật chơi em đã kiểm chứng.']
+  });
+
+  // ===================== VIẾT TỪNG PHẦN =====================
+  NV.XUONG = [
+    { id: 'mb-tructiep', phan: 'Mở bài', ten: 'Mở bài trực tiếp',
+      cach: ['Đi thẳng vào vấn đề ngay câu đầu.', 'Nêu vấn đề nghị luận (hoặc tác giả, tác phẩm, đối tượng) và định hướng của bài.', 'Gọn trong 2 – 3 câu; phù hợp khi thời gian làm bài ngắn.'],
+      congthuc: 'Câu 1: nêu vấn đề. → Câu 2: nêu quan điểm hoặc phạm vi bàn luận.',
+      chuatot: 'Hôm nay em sẽ viết về lòng biết ơn. Lòng biết ơn là một vấn đề rất hay và rất quan trọng mà ai cũng biết.',
+      dasua: 'Lòng biết ơn là phẩm chất giúp mỗi người sống trọn vẹn với những gì mình nhận được. Với học sinh hôm nay, biết ơn không chỉ là lời cảm ơn mà còn phải trở thành hành động mỗi ngày.',
+      visao: 'Bản chưa tốt dùng lời dẫn thừa (“hôm nay em sẽ viết”) và nhận xét rỗng (“rất hay”, “ai cũng biết”). Bản sửa nêu đúng vấn đề và định hướng triển khai (từ lời nói đến hành động).',
+      baitap: ['Viết mở bài trực tiếp cho đề: “Bàn về tinh thần tự học của học sinh”.', 'Viết mở bài trực tiếp cho đề: “Suy nghĩ về hiện tượng xả rác nơi công cộng”.'] },
+    { id: 'mb-giantiep', phan: 'Mở bài', ten: 'Mở bài gián tiếp',
+      cach: ['Dẫn dắt từ một hình ảnh, một trải nghiệm, một câu hỏi hay một nhận xét chung có liên quan.', 'Thu hẹp dần đến vấn đề cần bàn.', 'Kết thúc mở bài bằng câu nêu vấn đề.'],
+      congthuc: 'Dẫn dắt (1 – 2 câu, liên quan trực tiếp) → chuyển ý → nêu vấn đề.',
+      chuatot: 'Từ xưa đến nay, con người luôn sống trên Trái Đất. Trái Đất có rất nhiều điều thú vị. Trong đó có lòng tự trọng.',
+      dasua: 'Có những bài kiểm tra mà điểm số chỉ mình ta biết là thật hay không. Chính trong những khoảnh khắc không ai nhìn thấy ấy, lòng tự trọng mới thật sự lên tiếng.',
+      visao: 'Bản chưa tốt dẫn dắt quá xa, không liên quan và chuyển ý gượng ép. Bản sửa mở từ một tình huống gần gũi với học sinh, dẫn tự nhiên đến vấn đề.',
+      baitap: ['Viết mở bài gián tiếp bắt đầu bằng một câu hỏi cho đề: “Bàn về ý nghĩa của sự kiên trì”.', 'Viết mở bài gián tiếp bắt đầu bằng một hình ảnh em quan sát được cho đề: “Hiện tượng học sinh thức khuya”.'] },
+    { id: 'tb-cauchude', phan: 'Thân bài', ten: 'Câu chủ đề và triển khai lí lẽ',
+      cach: ['Mỗi đoạn thân bài mở đầu bằng một câu chủ đề nêu rõ luận điểm của đoạn.', 'Các câu sau giải thích, đưa lí lẽ cho câu chủ đề.', 'Kết đoạn bằng câu chốt hoặc câu chuyển ý.'],
+      congthuc: 'Câu chủ đề (luận điểm) → lí lẽ 1 → lí lẽ 2 → câu chốt.',
+      chuatot: 'Bạn Lan lớp em rất chăm học. Bạn ấy hay lên thư viện. Bạn ấy được điểm cao. Em rất thích bạn ấy.',
+      dasua: 'Tinh thần tự học giúp người học chủ động làm chủ kiến thức. Khi tự tìm hiểu, ta buộc phải đặt câu hỏi và tự trả lời, nhờ đó kiến thức được ghi nhớ lâu hơn. Không chỉ vậy, người tự học còn biết tự phát hiện chỗ mình chưa hiểu để hỏi thầy cô. Vì thế, tự học không thay thế việc học trên lớp mà làm cho việc học trên lớp hiệu quả hơn.',
+      visao: 'Bản chưa tốt chỉ kể chuyện một người, không có luận điểm và lí lẽ. Bản sửa có câu chủ đề, hai lí lẽ nối bằng từ chuyển ý và câu chốt khẳng định.',
+      baitap: ['Viết câu chủ đề cho đoạn bàn về “ý nghĩa của việc đọc sách”.', 'Viết đoạn văn có câu chủ đề và hai lí lẽ cho luận điểm: “Trung thực giúp ta được tin tưởng”.'] },
+    { id: 'tb-danchung', phan: 'Thân bài', ten: 'Đưa và phân tích dẫn chứng',
+      cach: ['Nghị luận xã hội: dẫn chứng là người thật, việc thật em biết chắc chắn; nêu ai – làm gì – kết quả.', 'Nghị luận văn học: dẫn chứng là chi tiết, câu văn, câu thơ chép đúng từ SGK; chưa chắc thì diễn đạt lại ý thay vì trích sai.', 'Sau dẫn chứng luôn có câu phân tích: dẫn chứng này cho thấy điều gì.'],
+      congthuc: 'Nghị luận văn học: Luận điểm → Dẫn chứng → Phân tích nội dung → Phân tích nghệ thuật → Đánh giá ý nghĩa → Câu chuyển tiếp. Nghị luận xã hội: Luận điểm → Lí lẽ → Dẫn chứng → Câu phân tích dẫn chứng → Câu chốt.',
+      chuatot: 'Kiên trì rất quan trọng. Ví dụ như bạn Minh lớp em tập chạy mỗi sáng. Ví dụ như anh trai em học tiếng Anh mỗi ngày. Ví dụ như nhiều người khác cũng vậy.',
+      dasua: 'Kiên trì giúp những việc nhỏ tích luỹ thành kết quả lớn. Bạn Minh lớp em vốn chạy chậm nhất lớp, nhưng sáng nào cũng dậy sớm tập chạy quanh sân. Sau một học kì, bạn đã được chọn vào đội điền kinh của trường. Câu chuyện của Minh cho thấy kết quả không đến từ một lần cố gắng lớn mà từ nhiều lần cố gắng nhỏ không bỏ cuộc.',
+      visao: 'Bản chưa tốt liệt kê nhiều ví dụ sơ sài, không phân tích. Bản sửa chọn một dẫn chứng cụ thể (trước – quá trình – kết quả) và có câu phân tích nói rõ dẫn chứng chứng minh điều gì.',
+      baitap: ['Viết một đoạn có dẫn chứng từ trải nghiệm thật của em cho luận điểm: “Lời xin lỗi chân thành có thể hàn gắn tình bạn”.', 'Chọn một chi tiết trong một truyện em đã học (chép đúng theo SGK) và viết đoạn phân tích theo công thức nghị luận văn học.'] },
+    { id: 'tb-chuyendoan', phan: 'Thân bài', ten: 'Liên kết và chuyển đoạn',
+      cach: ['Câu đầu mỗi đoạn mới nên nối với đoạn trước bằng từ chuyển ý hoặc câu chuyển tiếp.', 'Từ chuyển ý thể hiện đúng quan hệ: bổ sung (bên cạnh đó, không chỉ vậy), đối lập (tuy nhiên, ngược lại), nhân quả (vì vậy, do đó), tổng kết (tóm lại).', 'Không dùng một từ nối lặp lại cho mọi đoạn.'],
+      congthuc: 'Câu chuyển đoạn = nhắc lại ý vừa nói + mở ra ý sắp nói. Ví dụ: “Không chỉ giúp ta học tốt hơn, tự học còn rèn cho ta tính tự lập.”',
+      chuatot: 'Đoạn 2: … Tự học giúp ta nhớ lâu.\nĐoạn 3: Tự học giúp ta tự lập.',
+      dasua: 'Đoạn 2: … Tự học giúp ta nhớ lâu.\nĐoạn 3: Không chỉ giúp kiến thức bền vững, tự học còn rèn cho ta tính tự lập – điều mà sau này bước vào cuộc sống, ai cũng cần đến.',
+      visao: 'Bản chưa tốt đặt hai đoạn cạnh nhau, người đọc không thấy quan hệ. Bản sửa dùng câu chuyển đoạn nhắc ý cũ và mở ý mới, cho thấy quan hệ tăng tiến.',
+      baitap: ['Viết câu chuyển đoạn từ luận điểm “biểu hiện của lòng biết ơn” sang “ý nghĩa của lòng biết ơn”.', 'Viết câu chuyển đoạn mang quan hệ đối lập để mở đầu đoạn phản đề.'] },
+    { id: 'ketbai', phan: 'Kết bài', ten: 'Kết bài',
+      cach: ['Khẳng định lại vấn đề bằng cách diễn đạt khác mở bài.', 'Với nghị luận văn học: đánh giá giá trị nội dung và nghệ thuật.', 'Nêu thông điệp hoặc suy nghĩ cá nhân phù hợp; không mở thêm luận điểm mới.'],
+      congthuc: 'Câu khẳng định lại vấn đề → câu đánh giá, mở rộng → câu thông điệp hoặc liên hệ.',
+      chuatot: 'Tóm lại, lòng biết ơn là một vấn đề rất hay và rất quan trọng. Em sẽ cố gắng.',
+      dasua: 'Biết ơn không làm ta mất đi điều gì, trái lại, nó khiến ta giàu có hơn về tâm hồn. Mỗi lời cảm ơn chân thành, mỗi việc làm đáp nghĩa dù nhỏ đều góp phần làm cuộc sống ấm áp hơn. Em muốn bắt đầu từ việc đơn giản nhất: nói lời cảm ơn với những người lặng lẽ giúp đỡ mình mỗi ngày.',
+      visao: 'Bản chưa tốt lặp lại ý chung chung và lời hứa mơ hồ. Bản sửa khẳng định vấn đề bằng cách diễn đạt mới, mở rộng ý nghĩa và kết bằng hành động cụ thể.',
+      baitap: ['Viết kết bài (3 – 4 câu) cho đề: “Bàn về tinh thần tự học”.', 'Sửa kết bài sau cho hay hơn: “Tóm lại, môi trường rất quan trọng. Mọi người phải bảo vệ môi trường.”'] }];
+  NV.xuongById = id => NV.XUONG.find(x => x.id === id);
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* NGỮ VĂN – Công cụ phân tích bài viết (thuần hàm, không phụ thuộc giao diện, kiểm thử được).
@@ -23632,6 +23947,23 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
   function jaccard(a, b) { const A = new Set(a), B = new Set(b); let i = 0; A.forEach(x => { if (B.has(x)) i++; }); return A.size + B.size ? i / (A.size + B.size - i) : 0; }
 
   // ---- Ghép bài ----
+  // ---- Bổ sung 17/12/2026: dấu hiệu lạc đề, luận điểm thiếu dẫn chứng, đoạn thiếu liên kết (chỉ là GỢI Ý để em tự xem lại) ----
+  // Từ khoá của đề = các âm tiết mang nội dung, bỏ lời dẫn của đề (viết, bài văn, suy nghĩ, khoảng … chữ…) và hư từ.
+  const DE_BO = new Set('viết bài văn đoạn khoảng chữ suy nghĩ em hãy trình bày ý kiến bàn về của mình nghị luận phân tích cảm nhận làm rõ nêu quan điểm thông qua hiện nay hôm nay đồng tình không có người cho rằng một số câu sau đây đề sau tác phẩm trong đó vấn đề hiện tượng'.split(' '));
+  T.deKeys = de => [...new Set(T.words(norm(de).toLowerCase()).filter(w => w.length > 1 && !STOP.has(w) && !DE_BO.has(w) && !/^\d+$/.test(w)))];
+  T.offTopic = function (de, text) {
+    const keys = T.deKeys(de), low = ' ' + T.words(norm(text).toLowerCase()).join(' ') + ' ';
+    if (!keys.length || T.wordCount(text) < 60) return { keys, co: [], thieu: [], ratio: 1, warn: false };
+    const co = keys.filter(k => low.includes(' ' + k + ' ')), thieu = keys.filter(k => !co.includes(k)), ratio = co.length / keys.length;
+    return { keys, co, thieu, ratio, warn: ratio < 0.5 };
+  };
+  // Dấu hiệu có dẫn chứng trong một đoạn nghị luận xã hội
+  const DC = /(ví dụ|chẳng hạn|thực tế|câu chuyện|trường hợp|tấm gương|như bạn|như anh|như chị|như cô|như thầy|lớp em|trường em|gia đình em|em từng|tôi từng|có lần|ngày nọ|bản thân em|[“"«]|\d)/i;
+  T.needEvidence = (tb) => (tb || []).map((p, i) => [i, norm(p)]).filter(([, p]) => T.wordCount(p) >= 45 && !DC.test(p)).map(([i]) => i);
+  // Đoạn thân bài (từ đoạn thứ hai) mở đầu mà không có từ chuyển ý trong khoảng 12 chữ đầu
+  const CHUYEN = NOI.concat(['bên cạnh', 'không chỉ', 'hơn nữa', 'đồng thời', 'ngoài', 'từ đó', 'như vậy', 'tuy', 'trái lại', 'điều đó', 'cũng', 'thêm vào đó', 'quan trọng hơn', 'trước tiên', 'tiếp theo', 'sau cùng', 'nếu như', 'mặc dù', 'thế nhưng', 'song', 'chính vì']);
+  T.paraLinks = (tb) => { const L = (tb || []).map(x => norm(x).trim()).filter(x => T.wordCount(x)); return L.map((p, i) => [i, T.words(p.toLowerCase()).slice(0, 12).join(' ')]).filter(([i, h]) => i > 0 && !CHUYEN.some(c => (' ' + h + ' ').includes(' ' + c + ' '))).map(([i]) => i); };
+
   T.join = d => [d.mo, ...(d.tb || []), d.ket].map(x => norm(x).trim()).filter(Boolean).join('\n\n');
 
   // ---- So sánh hai phiên bản (LCS theo từ) ----
@@ -23665,9 +23997,10 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
   const LD = root.LD = root.LD || {};
   const NV = root.LD_NV, T = NV.tool;
   const KEY = 'nguvan.v1';
+  let lastHash = null; // sang trang khác trong Ngữ văn thì về đầu trang; vẽ lại cùng trang thì giữ vị trí
   let C = null; // ngữ cảnh từ giao diện chính: { app, shell, phead, esc, toast }
   const esc = s => String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const NAV = [['home', 'Tổng quan'], ['hd', 'Hướng dẫn viết'], ['qt', 'Quy trình 8 bước'], ['tg', 'Tác giả – tác phẩm'], ['bm', 'Bài văn mẫu'], ['de', 'Kho đề'], ['viet', 'Luyện viết'], ['rubric', 'Rubric']];
+  const NAV = [['home', 'Tổng quan'], ['hd', 'Hướng dẫn viết'], ['xuong', 'Viết từng phần'], ['qt', 'Quy trình 8 bước'], ['tg', 'Tác giả – tác phẩm'], ['bm', 'Bài văn mẫu'], ['de', 'Kho đề'], ['viet', 'Luyện viết'], ['rubric', 'Rubric']];
   const link = (v, p) => '#nguvan?v=' + v + (p ? Object.keys(p).filter(k => p[k] !== undefined && p[k] !== '').map(k => '&' + k + '=' + encodeURIComponent(p[k])).join('') : '');
   const qs = () => new URLSearchParams((location.hash.split('?')[1]) || '');
 
@@ -23710,6 +24043,7 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
         <div class="row"><a class="btn" href="${link('viet', { tao: 1 })}">Bắt đầu viết bài</a>${last ? `<a class="btn ghost" href="${link('viet', { id: last.id })}">Viết tiếp bài gần nhất</a>` : ''}</div></div>${ART}</section>
       <div class="nv-grid">
         ${card('hd', 'Hướng dẫn viết', 'Cách viết từng dạng bài: cấu trúc, các bước, lỗi thường gặp, bài mẫu.', NV.HD.length + ' dạng')}
+        ${card('xuong', 'Viết từng phần', 'Mở bài, câu chủ đề, dẫn chứng, chuyển đoạn, kết bài: công thức, ví dụ chưa tốt → đã sửa, bài tập.', NV.XUONG ? NV.XUONG.length + ' kĩ năng' : '')}
         ${card('qt', 'Quy trình 8 bước', 'Từ đọc đề đến sửa bài, mỗi bước có ví dụ.', '8 bước')}
         ${card('tg', 'Tác giả – tác phẩm', 'Phong cách tác giả, thông tin tác phẩm, cách viết về tác giả.', NV.TG.length + ' tác giả')}
         ${card('bm', 'Bài văn mẫu', 'Sắp theo tác giả → tác phẩm → dạng bài, có dàn ý.', NV.BM.length + ' bài')}
@@ -23726,14 +24060,32 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
       const groups = [...new Set(NV.HD.map(x => x.nhom))];
       return page('hd', head('Hướng dẫn viết', 'Chọn dạng bài để xem cách viết.') + groups.map(g => `<h2 class="nv-gh">${esc(g)}</h2><div class="nv-grid">${NV.HD.filter(x => x.nhom === g).map(x => `<a class="nv-card" href="${link('hd', { id: x.id })}"><h3>${esc(x.ten)}</h3><p>${esc(x.khainiem.split('. ')[0])}.</p></a>`).join('')}</div>`).join(''));
     }
-    const toc = ['Khái niệm, yêu cầu', 'Cấu trúc', 'Các bước', 'Phương pháp', 'Lỗi thường gặp', 'Cách khắc phục', 'Bài mẫu', 'Bài tập'];
+    const toc = ['Khái niệm, yêu cầu', 'Cấu trúc', 'Các bước', 'Phương pháp', 'Lỗi thường gặp', 'Cách khắc phục', 'Bài mẫu', 'Bài tập'].concat(h.chude ? ['Chủ đề thường gặp'] : [], h.mauMuc ? ['Một ý, bốn mức viết'] : []);
+    let nx = 8; const extra = (h.chude ? sec((++nx) + '. Chủ đề thường gặp và khung triển khai', `<div class="nv-tbl"><table><thead><tr><th>Nhóm chủ đề</th><th>Khung triển khai</th><th>Lưu ý</th></tr></thead><tbody>${h.chude.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div><p class="small muted">Không dùng một dàn ý cho mọi đề: chọn khung theo bản chất vấn đề.</p>`, 'nvs' + (nx - 1)) : '') +
+      (h.mauMuc ? sec((++nx) + '. Một ý, bốn mức viết', `<p class="small muted">Cùng một ý được viết ở bốn mức để em thấy bài viết “lên mức” nhờ điều gì. Đây là ví dụ tham khảo, không phải đáp án duy nhất.</p>${h.mauMuc.map(m => `<div class="nv-level"><h3>${esc(m.muc)}</h3><div class="nv-essay"><p>${esc(m.doan)}</p></div><p class="nv-note"><b>Nhận xét:</b> ${esc(m.nx)}</p></div>`).join('')}`, 'nvs' + (nx - 1)) : '');
     page('hd', `<p class="small"><a href="${link('hd')}">← Hướng dẫn viết</a></p>` + head(esc(h.ten), esc(h.nhom)) +
       `<nav class="nv-toc">${toc.map((t, i) => `<a href="#nguvan?v=hd&id=${h.id}" data-nv="jump" data-to="nvs${i}">${i + 1}. ${t}</a>`).join('')}</nav>` +
       sec('1. Khái niệm và yêu cầu', `<p>${esc(h.khainiem)}</p><h3>Yêu cầu</h3>${ul(h.yeucau)}`, 'nvs0') +
       sec('2. Cấu trúc', ul(h.caucuc), 'nvs1') + sec('3. Các bước thực hiện', ol(h.buoc), 'nvs2') + sec('4. Phương pháp viết', ul(h.phuongphap), 'nvs3') +
       sec('5. Lỗi thường gặp', ol(h.loi.map(x => x[0])), 'nvs4') + sec('6. Cách khắc phục', `<ol>${h.loi.map(x => `<li><span class="muted">${esc(x[0])}</span><br>→ ${esc(x[1])}</li>`).join('')}</ol>`, 'nvs5') +
       sec('7. Bài mẫu', `<p><b>Đề:</b> ${esc(h.mau.de)}</p><div class="nv-essay">${h.mau.bai.map(p => `<p>${esc(p)}</p>`).join('')}</div><p class="nv-note"><b>Vì sao bài này đạt:</b> ${esc(h.mau.phantich)}</p>`, 'nvs6') +
-      sec('8. Bài tập', `<ol class="nv-ex">${h.baitap.map((b, i) => `<li><span>${esc(b)}</span> <button class="btn sm" data-nv="new" data-hd="${h.id}" data-ex="${i}">Luyện viết</button></li>`).join('')}</ol>`, 'nvs7'));
+      sec('8. Bài tập', `<ol class="nv-ex">${h.baitap.map((b, i) => `<li><span>${esc(b)}</span> <button class="btn sm" data-nv="new" data-hd="${h.id}" data-ex="${i}">Luyện viết</button></li>`).join('')}</ol>`, 'nvs7') + extra);
+  }
+
+  // ---------- Viết từng phần ----------
+  function vXuong(id) {
+    const X = NV.XUONG || []; const x = id && NV.xuongById(id);
+    if (!x) {
+      const parts = [...new Set(X.map(k => k.phan))];
+      return page('xuong', head('Viết từng phần', 'Luyện riêng từng phần của bài văn: cách viết, công thức tham khảo, ví dụ chưa tốt và đã sửa, bài tập.') + parts.map(pn => `<h2 class="nv-gh">${esc(pn)}</h2><div class="nv-grid">${X.filter(k => k.phan === pn).map(k => `<a class="nv-card" href="${link('xuong', { id: k.id })}"><h3>${esc(k.ten)}</h3><p>${esc(k.cach[0])}</p><span class="nv-n">${k.baitap.length} bài tập</span></a>`).join('')}</div>`).join(''));
+    }
+    const i = X.indexOf(x), prev = X[i - 1], next = X[i + 1];
+    const paras = t => t.split('\n').map(p => `<p>${esc(p)}</p>`).join('');
+    page('xuong', `<p class="small"><a href="${link('xuong')}">← Viết từng phần</a></p>` + head(esc(x.ten), esc(x.phan)) +
+      sec('Cách viết', ul(x.cach)) + sec('Công thức tham khảo', `<p class="nv-formula">${esc(x.congthuc)}</p><p class="small muted">Công thức giúp em bắt đầu; khi đã quen, hãy linh hoạt thay đổi.</p>`) +
+      sec('Ví dụ: chưa tốt → đã sửa', `<div class="nv-cmp"><div><h3>Chưa tốt</h3><div class="nv-essay nv-bad">${paras(x.chuatot)}</div></div><div><h3>Đã sửa</h3><div class="nv-essay nv-good">${paras(x.dasua)}</div></div></div><p class="nv-note"><b>Vì sao bản sửa tốt hơn:</b> ${esc(x.visao)}</p>`) +
+      sec('Bài tập', `<ol class="nv-ex">${x.baitap.map((b, j) => `<li><span>${esc(b)}</span> <button class="btn sm" data-nv="new" data-xg="${x.id}" data-ex="${j}">Luyện viết</button></li>`).join('')}</ol><p class="small muted">Bấm “Luyện viết” để mở trình soạn thảo với đề bài này; bài được tự lưu và kiểm tra như một bài văn.</p>`) +
+      `<p class="row">${prev ? `<a class="btn ghost" href="${link('xuong', { id: prev.id })}">← ${esc(prev.ten)}</a>` : ''}${next ? `<a class="btn ghost" href="${link('xuong', { id: next.id })}">${esc(next.ten)} →</a>` : ''}</p>`);
   }
 
   // ---------- Quy trình 8 bước ----------
@@ -23896,15 +24248,23 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
     if (!d.snaps.length) { d.snaps.push({ t: Date.now(), nhan: 'Bản viết đầu (tự lưu khi bắt đầu sửa)', text: txt }); save(); }
     const sp = T.spell(txt), sty = T.style(txt), stru = T.structure(d, w && w.w, w && w.a);
     const pcs = d.tb.map((p, i) => [i, T.paraCheck(p, w && w.w)]).filter(x => x[1].length && T.wordCount(d.tb[x[0]]));
+    const ot = T.offTopic(d.de, txt), tbs = d.tb.filter(x => T.wordCount(x)), nd = (!w || /^nlxh/.test(d.hd || '')) ? T.needEvidence(tbs) : [], lk = T.paraLinks(tbs);
+    const ndi = [];
+    if (!d.de) ndi.push(['h-goiy', 'Chưa nhập đề bài nên chưa kiểm tra được bài có bám đề không (bước 1).']);
+    else if (ot.warn) ndi.push(['h-loi', `Có thể lạc đề: bài mới nhắc tới ${ot.co.length}/${ot.keys.length} từ khoá của đề. Từ khoá chưa thấy: ${ot.thieu.slice(0, 8).join(', ')}. Đọc lại đề, xem các luận điểm đã bàn đúng vấn đề chưa.`]);
+    else if (ot.keys.length && T.wordCount(txt) >= 60) ndi.push(['h-ok', `Bài có nhắc tới ${ot.co.length}/${ot.keys.length} từ khoá của đề.`]);
+    nd.forEach(i => ndi.push(['h-goiy', `Đoạn thân bài ${i + 1}: chưa thấy dẫn chứng (ví dụ, câu chuyện, trải nghiệm cụ thể). Luận điểm có lí lẽ nhưng thiếu dẫn chứng sẽ kém thuyết phục.`]));
+    lk.forEach(i => ndi.push(['h-goiy', `Đoạn thân bài ${i + 1}: câu mở đoạn chưa có từ hoặc câu chuyển ý nối với đoạn trước (bên cạnh đó, không chỉ vậy, tuy nhiên…).`]));
     const opt = sel => `<option value="cur" ${sel === 'cur' ? 'selected' : ''}>Bản hiện tại</option>` + d.snaps.map((s, i) => `<option value="${i}" ${String(sel) === String(i) ? 'selected' : ''}>${esc(s.nhan)} – ${ngay(s.t)}</option>`).join('');
     return `<h3>Bố cục</h3><ul class="nv-check">${stru.map(x => `<li class="${x.ok ? 'ok' : 'no'}">${esc(x.msg)}</li>`).join('')}</ul>
+      <h3>Bám đề, dẫn chứng, liên kết</h3>${ndi.length ? `<ul class="nv-hints">${ndi.map(x => `<li class="${x[0]}">${esc(x[1])}</li>`).join('')}</ul>` : '<p class="small nv-ok">Chưa thấy dấu hiệu cần xem lại.</p>'}<p class="small muted">Máy chỉ so từ khoá và tìm dấu hiệu hình thức; em cần tự đánh giá nội dung.</p>
       ${pcs.length ? `<h3>Từng đoạn thân bài</h3><ul class="nv-hints">${pcs.map(([i, a]) => a.map(x => `<li class="h-goiy">Đoạn ${i + 1}: ${esc(x)}</li>`).join('')).join('')}</ul>` : ''}
       <h3>Chính tả và dấu câu <span class="muted small">(${sp.length} dấu hiệu)</span></h3><div class="nv-essay nv-marked">${markup(txt, sp)}</div>
       ${sp.length ? `<details><summary>Danh sách dấu hiệu</summary><ul class="nv-hints">${sp.map(x => `<li class="h-loi">“${esc(x.text)}”: ${esc(x.msg)}</li>`).join('')}</ul></details>` : ''}
       <p class="small muted">Máy chỉ kiểm tra theo quy tắc chính tả chắc chắn và danh sách lỗi hay gặp; em vẫn cần tự đọc lại.</p>
       <h3>Diễn đạt</h3>${sty.length ? `<ul class="nv-hints">${sty.map(x => `<li class="h-dien">${esc(x.msg)}${x.kind === 'nguphap' || x.kind === 'caudai' ? `<br><span class="muted">“${esc(x.text)}”</span>` : ''}</li>`).join('')}</ul>` : '<p class="small nv-ok">Chưa thấy dấu hiệu cần sửa.</p>'}
       <h3>Ghép bài</h3><div class="nv-essay">${T.paras(txt).map(p => `<p>${esc(p)}</p>`).join('')}</div>
-      <p class="row"><button class="btn sm ghost" data-nv="copy">Sao chép bài</button><button class="btn sm ghost" data-nv="dl">Tải bài về (.txt)</button></p>
+      <p class="row"><button class="btn sm ghost" data-nv="copy">Sao chép bài</button><button class="btn sm ghost" data-nv="dl">Tải bài về (.txt)</button><button class="btn sm ghost" data-nv="doc">Tải bản Word (.doc)</button><button class="btn sm ghost" data-nv="pdf">In / lưu PDF</button></p>
       <h3>So sánh bản gốc và bản sửa</h3><p class="row"><label>Lưu bản hiện tại với tên <input id="nv-snapname" value="Bản sửa ${d.snaps.length}" maxlength="60"></label><button class="btn sm" data-nv="snap">Lưu phiên bản</button></p>
       <p class="row"><label>Bản cũ <select id="nv-cmpA">${opt(0)}</select></label><label>Bản mới <select id="nv-cmpB">${opt('cur')}</select></label><button class="btn sm" data-nv="cmp">So sánh</button></p><div id="nv-diff"></div>
       <h3>Tự đánh giá theo rubric</h3>${rubForm(d)}`;
@@ -23939,9 +24299,11 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
   // ---------- Điều phối ----------
   function render(ctx) {
     C = ctx; const p = qs(); const v = p.get('v') || 'home';
+    if (location.hash !== lastHash) { const first = lastHash === null; lastHash = location.hash; if (!first) window.scrollTo({ top: 0, behavior: 'instant' }); }
     try {
       if (v === 'hd') vHD(p.get('id'));
       else if (v === 'qt') vQT();
+      else if (v === 'xuong') vXuong(p.get('id'));
       else if (v === 'tg') vTG(p.get('id'), p.get('gd') || '', p.get('the') || '');
       else if (v === 'tp') vTP(p.get('id'));
       else if (v === 'bm') vBM(p.get('id'), p.get('dang') || '');
@@ -23965,6 +24327,10 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
       const box = document.getElementById('nv-live-' + f.replace(':', '-')); if (box) box.innerHTML = liveFor(val, w && w.w, f.startsWith('tb:'));
       const side = document.querySelector('.nv-side'); if (side) side.innerHTML = sidePanel(d); const sc = document.getElementById('nv-score'); if (sc && f === 'nx') { /* nhận xét không đổi điểm */ } }, 700);
   }
+  // Bài văn dạng HTML đơn giản: Word mở được tệp .doc này; bản in dùng hộp thoại in của trình duyệt (chọn "Lưu dưới dạng PDF").
+  function essayHtml(d) { const paras = T.paras(T.join(d)); return `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Bài văn</title><style>body{font-family:'Times New Roman',serif;font-size:14pt;line-height:1.5;margin:2cm}h1{font-size:15pt}p{text-indent:1cm;text-align:justify;margin:0 0 8pt}.de{text-indent:0;font-style:italic}.meta{text-indent:0;color:#555;font-size:11pt}</style></head><body><h1>Bài văn</h1>${d.de ? `<p class="de"><b>Đề:</b> ${esc(d.de)}</p>` : ''}<p class="meta">Số chữ: ${T.wordCount(T.join(d))} · Xuất ngày ${new Date().toLocaleDateString('vi-VN')}</p>${paras.map(p => `<p>${esc(p)}</p>`).join('')}</body></html>`; }
+  function downloadBlob(name, type, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  function printHtml(html) { const f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f); const w = f.contentWindow; w.document.open(); w.document.write(html); w.document.close(); setTimeout(() => { try { w.focus(); w.print(); } catch (e) { C.toast('Trình duyệt không cho in; hãy dùng “Tải bản Word”.'); } setTimeout(() => f.remove(), 1500); }, 250); }
   function download(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
   function install(doc) {
     doc.addEventListener('input', e => { const t = e.target;
@@ -23982,6 +24348,7 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
       else if (a === 'new') {
         let o = {};
         if (b.dataset.de) { const x = NV.deById(b.dataset.de); if (x) o = { de: x.de, deId: x.id, dung: x.dung, tp: x.tp || '', hd: x.hd || '' }; }
+        else if (b.dataset.xg) { const x = NV.xuongById(b.dataset.xg); if (x) o = { de: x.baitap[+b.dataset.ex], hd: 'bocuc' }; }
         else if (b.dataset.ex !== undefined) { const h = NV.hdById(b.dataset.hd); if (h) o = { de: h.baitap[+b.dataset.ex], hd: h.id }; }
         else if (b.dataset.from) { const el = doc.getElementById(b.dataset.from); const v = el ? el.value.trim() : ''; if (!v) { C.toast('Hãy nhập đề bài trước.'); if (el) el.focus(); return; } o = { de: v }; }
         else { o = { de: b.dataset.deText || '', tp: b.dataset.tp || '', hd: b.dataset.hd || '' }; if (!o.de && o.tp) { const r = NV.tpById(o.tp); o.de = 'Phân tích tác phẩm “' + r.w.ten.split(' (')[0] + '” của ' + r.a.ten + '.'; o.hd = r.w.the.startsWith('Thơ') ? 'tho' : 'truyen'; } }
@@ -23997,6 +24364,7 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
         const df = T.diff(A, B), stt = T.diffStat(df); const box = doc.getElementById('nv-diff');
         box.innerHTML = `<p class="small">Thêm <b class="nv-ins">${stt.ins}</b> chữ · bỏ <b class="nv-del">${stt.del}</b> chữ</p><div class="nv-essay nv-diff">${df.map(x => x.t === 'eq' ? esc(x.s) : `<${x.t}>${esc(x.s)}</${x.t}>`).join('').replace(/\n+/g, '<br><br>')}</div>`; }
       else if (a === 'copy') { const t = (d.de ? 'Đề: ' + d.de + '\n\n' : '') + T.join(d); if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => C.toast('Đã sao chép.'), () => C.toast('Trình duyệt không cho sao chép; hãy chọn văn bản và sao chép thủ công.')); else C.toast('Trình duyệt không hỗ trợ sao chép tự động.'); }
+      else if (a === 'doc' || a === 'pdf') { const html = essayHtml(d); if (a === 'doc') downloadBlob('bai-van-' + new Date().toISOString().slice(0, 10) + '.doc', 'application/msword', '\ufeff' + html); else printHtml(html); }
       else if (a === 'dl') download('bai-van-' + new Date().toISOString().slice(0, 10) + '.txt', (d.de ? 'Đề: ' + d.de + '\n\n' : '') + T.join(d) + '\n');
     });
   }
@@ -24008,8 +24376,9 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
     NV.TG.forEach(a => { ['tieusu', 'phongcach', 'ngonngu', 'detai', 'dacsac', 'tp', 'hd'].forEach(k => { if (!a[k]) err.push('TG ' + a.id + ' thiếu ' + k); }); a.tp.forEach(w => ['hoancanh', 'noidung', 'chude', 'nghethuat', 'chiTiet', 'vande'].forEach(k => { if (!w[k]) err.push('TP ' + w.id + ' thiếu ' + k); })); });
     NV.BM.forEach(b => { const r = NV.tpById(b.tp); if (!r || r.a.id !== b.tg) err.push('BM ' + b.id + ' sai tác giả/tác phẩm'); if (b.tp2 && !NV.tpById(b.tp2)) err.push('BM ' + b.id + ' tp2'); if (!NV.DANG[b.dang]) err.push('BM ' + b.id + ' dạng'); if (!b.danY.length || b.bai.length < 3) err.push('BM ' + b.id + ' ngắn'); });
     NV.DE.forEach(d => { if (d.tp && !NV.tpById(d.tp)) err.push('DE ' + d.id + ' tp'); if (d.hd && !NV.hdById(d.hd)) err.push('DE ' + d.id + ' hd'); if (!NV.MUC[d.muc] || !NV.LOAI[d.loai]) err.push('DE ' + d.id + ' loại/mức'); if ('options' in d || 'dapan' in d || 'answer' in d) err.push('DE ' + d.id + ' có đáp án'); });
+    (NV.XUONG || []).forEach(x => ['phan', 'ten', 'cach', 'congthuc', 'chuatot', 'dasua', 'visao', 'baitap'].forEach(k => { if (!x[k] || (Array.isArray(x[k]) && !x[k].length)) err.push('XUONG ' + x.id + ' thiếu ' + k); }));
     const ids = [...NV.TG.flatMap(a => a.tp.map(w => w.id)), ...NV.BM.map(b => b.id), ...NV.DE.map(d => d.id), ...NV.HD.map(h => h.id)]; if (new Set(ids).size !== ids.length) err.push('Trùng id');
-    return { ok: !err.length, err, n: { hd: NV.HD.length, tg: NV.TG.length, tp: NV.TG.reduce((s, a) => s + a.tp.length, 0), bm: NV.BM.length, de: NV.DE.length } };
+    return { ok: !err.length, err, n: { xuong: (NV.XUONG || []).length, hd: NV.HD.length, tg: NV.TG.length, tp: NV.TG.reduce((s, a) => s + a.tp.length, 0), bm: NV.BM.length, de: NV.DE.length } };
   }
 
   LD.nguvan = { render, selfTest, data: NV, KEY, _state: S };
