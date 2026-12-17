@@ -744,8 +744,8 @@ table.stbl tfoot td{border-top:2px solid var(--line2)}
 /* Tổng quan */
 .tq-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:center;padding:30px;border-radius:30px;color:#fff;
   background:linear-gradient(135deg,#1B2A6B 0%,#24388F 50%,#2F55C8 100%);box-shadow:0 24px 48px -28px rgba(30,58,138,.75)}
-.tq-tag{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.02em;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#DDE6FF;margin-bottom:12px}
-.tq-hero h1{color:#fff;font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.08;margin:0 0 10px}
+.tq-hero h1{color:#fff;font-size:clamp(2rem,4vw,3.1rem);line-height:1.16;letter-spacing:-.02em;font-weight:800;margin:0 0 22px}
+.tq-hl{display:block;color:#FFD66B}
 .tq-hero p{color:#D6E0FF;margin:0 0 16px;font-size:1.06rem}
 .tq-lv,.kh-lv{display:inline-flex;gap:6px;padding:4px;border-radius:999px;background:rgba(255,255,255,.12);margin-bottom:18px}
 .tq-lv button,.kh-lv button{border:0;border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer;background:transparent;color:#E6ECFF;font-family:var(--display)}
@@ -788,12 +788,12 @@ table.stbl tfoot td{border-top:2px solid var(--line2)}
 .kh-hero .chip{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
 .kh-hero .chip.on{background:#fff;color:#0E4F79!important;border-color:#fff}
 .kh-search input{width:100%;margin-top:14px;padding:12px 16px;border-radius:14px;border:0;font-size:1rem;background:#fff;color:#172036;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-.subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:18px 0}
+.subgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:18px 0}
 .subcard{display:flex;flex-direction:column;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;transition:transform .18s,box-shadow .18s}
 .subcard:hover{transform:translateY(-3px)}
 .subcard.on{border-color:var(--sc);box-shadow:0 0 0 2px var(--sc),var(--shadow)}
 .sc-art{background:linear-gradient(135deg,var(--sct),color-mix(in srgb,var(--sct) 60%,var(--card)));display:grid;place-items:center;padding:10px}
-.sc-art .sart{width:150px;height:auto}
+.sc-art .sart{width:128px;height:auto}
 .sc-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .sc-b h3{margin:0;display:flex;align-items:center;color:var(--scd)}[data-theme=dark] .sc-b h3{color:var(--sc)}
 .sc-b p{margin:0}.sc-meta{font-size:.88rem;font-weight:600;color:var(--ink)}
@@ -843,6 +843,7 @@ header.top #searchbtn{display:inline-grid;place-items:center;color:var(--ink)}
 @media (max-width:980px){.tq-hero{grid-template-columns:1fr}.tq-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.bai-head{grid-template-columns:1fr}.bai-back{justify-self:start}}
 @media (max-width:640px){
   .tq-hero,.kh-hero{padding:20px 18px;border-radius:22px}
+  .tq-lv button{white-space:nowrap}.tq-lv button small{display:none}
   .hubgrid{grid-template-columns:1fr}.hub{flex-direction:column;align-items:flex-start}.hub-art{width:120px}
   .tq-tools{grid-template-columns:1fr 1fr}
   header.top #searchbtn{order:3;margin-left:0}header.top #themebtn{order:4}
@@ -22504,6 +22505,245 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
   }, ck: p => p.t === 0 ? round(p.E2 / p.E1 * 100, 1) : Math.round([p.h1, p.h2].reduce((e, h) => e * h / 100, p.E1)) });
 })(typeof window !== 'undefined' ? window : globalThis);
 
+/* Bộ sinh bài tập (đợt 11, tiền tố g11-): bổ sung dạng sinh số liệu cho các bài Toán, Vật lí, KHTN đang có ít câu và chưa có dạng nào.
+   Mỗi dạng do người soạn tự viết (không chép từ sách hay tài liệu khác). Câu sinh ra là BIẾN THỂ (đổi số liệu), không tính vào chỉ tiêu câu gốc.
+   Mỗi dạng có ck(p): tính lại đáp án bằng một cách KHÁC (toạ độ, duyệt toàn bộ, cộng vectơ, giải phương trình) – tools/test_stem.html đối chiếu. */
+(function (root) {
+  const LD = root.LD; if (!LD || !LD.generators || !LD.util) return;
+  const R = String.raw; const { round, fmt, tex, pick, rint } = LD.util;
+  function def(o) { if (LD.genById[o.id]) return; LD.generators.push(o); LD.genById[o.id] = o; }
+  const C2 = n => n * (n - 1) / 2;
+  const nb = v => tex(v, 4); // số trong công thức, dấu phẩy thập phân theo quy ước của trang
+
+  // ======================= TOÁN 6 =======================
+  // Bài 2. Cách ghi số tự nhiên – đọc số La Mã (từ 1 đến 30)
+  const ROM = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+  const toRoman = v => { let s = ''; ROM.forEach(([k, c]) => { while (v >= k) { s += c; v -= k; } }); return s; };
+  const RV = { I: 1, V: 5, X: 10 };
+  def({ id: 'g11-t6-lama', ref: 'toan-6-b2', level: 'B', title: 'Đọc số La Mã', make(r) {
+    const v = r() < 0.6 ? pick(r, [4, 9, 14, 19, 24, 29]) : rint(r, 4, 30), s = toRoman(v); // ưu tiên số có cách ghi "trừ"
+    const add = s.split('').reduce((a, c) => a + RV[c], 0);
+    return { stem: R`Số La Mã $\mathrm{${s}}$ có giá trị bằng bao nhiêu?`, value: v, dec: 0,
+      solution: R`Tách $\mathrm{${s}}$ thành các nhóm: ${s.match(/IX|IV|X|V|I/g).map(g => R`$\mathrm{${g}}=${{ IX: 9, IV: 4, X: 10, V: 5, I: 1 }[g]}$`).join(', ')}. Cộng lại được $${v}$.`,
+      mistake: 'Cộng tất cả các chữ số (đọc IV thành 6, IX thành 11) mà không trừ khi chữ số nhỏ đứng trước chữ số lớn.', wrong: [[add !== v ? add : v + 2, 'K'], [v + 1, 'T'], [v - 1, 'T']], p: { s } };
+  }, ck: p => { let t = 0; const a = p.s.split('').map(c => RV[c]); a.forEach((x, i) => { t += x < (a[i + 1] || 0) ? -x : x; }); return t; } });
+
+  // Bài 3. Thứ tự trong tập hợp các số tự nhiên – số lớn nhất / nhỏ nhất có các chữ số khác nhau
+  def({ id: 'g11-t6-sokhacnhau', ref: 'toan-6-b3', level: 'H', title: 'Số lớn nhất, nhỏ nhất có các chữ số khác nhau', make(r) {
+    const k = rint(r, 3, 5), d = rint(r, 0, 9), big = r() < 0.5;
+    let digs;
+    if (big) { const rest = [9, 8, 7, 6, 5, 4, 3, 2, 1, 0].filter(x => x !== d).slice(0, k - 1); digs = rest.concat([d]); }
+    else { const pool = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter(x => x !== d); const first = pool.find(x => x > 0); const rest = pool.filter(x => x !== first).slice(0, k - 2); digs = [first].concat(rest, [d]); }
+    const v = +digs.join(''); if (String(v).length !== k) return null;
+    const sw = digs.slice(); [sw[k - 3], sw[k - 2]] = [sw[k - 2], sw[k - 3]]; const vSw = +sw.join('');
+    const noDist = big ? +('9'.repeat(k - 1) + d) : +('1' + '0'.repeat(k - 2) + d);
+    return { stem: R`Tìm số tự nhiên ${big ? 'lớn nhất' : 'nhỏ nhất'} có $${k}$ chữ số, các chữ số đôi một khác nhau và chữ số hàng đơn vị là $${d}$.`, value: v, dec: 0,
+      solution: big ? R`Hàng đơn vị đã là $${d}$. Để số lớn nhất, các hàng từ cao xuống thấp lần lượt nhận chữ số lớn nhất còn lại (khác $${d}$ và khác nhau): $${digs.slice(0, k - 1).join(';\ ')}$. Số cần tìm là $${v}$.`
+        : R`Hàng đơn vị đã là $${d}$. Chữ số hàng cao nhất phải khác $0$ nên chọn chữ số nhỏ nhất khác $0$ và khác $${d}$ là $${digs[0]}$; các hàng tiếp theo nhận chữ số nhỏ nhất còn lại: $${digs.slice(1, k - 1).join(';\ ')}$. Số cần tìm là $${v}$.`,
+      mistake: big ? 'Quên điều kiện các chữ số khác nhau, hoặc xếp các chữ số không theo thứ tự giảm dần.' : 'Đặt chữ số 0 ở hàng cao nhất, hoặc quên điều kiện các chữ số khác nhau.',
+      wrong: [[noDist, 'D'], [vSw !== v ? vSw : v + 9, 'T'], [big ? v - 10 : v + 10, 'T']], p: { k, d, big } };
+  }, ck: p => { const ok = x => { const s = String(x); return s.length === p.k && new Set(s).size === p.k && x % 10 === p.d; };
+    if (p.big) { for (let x = 10 ** p.k - 1; x >= 10 ** (p.k - 1); x--) if (ok(x)) return x; } else { for (let x = 10 ** (p.k - 1); x < 10 ** p.k; x++) if (ok(x)) return x; } return NaN; } });
+
+  // Bài 18. Hình tam giác đều. Hình vuông. Hình lục giác đều – lục giác đều ghép từ sáu tam giác đều
+  def({ id: 'g11-t6-lucgiac', ref: 'toan-6-b18', level: 'H', title: 'Lục giác đều và sáu tam giác đều', make(r) {
+    const a = rint(r, 3, 15), t = rint(r, 0, 2);
+    const ask = ['chu vi của lục giác đều ABCDEF', 'độ dài đường chéo chính AD', 'tổng độ dài ba đường chéo chính AD, BE, CF'][t];
+    const v = [6 * a, 2 * a, 6 * a][t];
+    return { stem: R`Lục giác đều $ABCDEF$ có tâm $O$ được chia thành sáu tam giác đều chung đỉnh $O$. Biết $OA=${a}$ cm. Tính ${ask} (cm).`, value: v, dec: 0,
+      solution: R`Sáu tam giác $OAB,\ OBC,\ \ldots$ đều nên mọi cạnh của chúng bằng $OA=${a}$ cm; do đó cạnh lục giác bằng $${a}$ cm. ${t === 0 ? R`Chu vi lục giác: $6\cdot ${a}=${v}$ cm.` : t === 1 ? R`$A,\ O,\ D$ thẳng hàng và $AD=OA+OD=${a}+${a}=${v}$ cm.` : R`Mỗi đường chéo chính dài $2\cdot ${a}=${2 * a}$ cm nên tổng là $3\cdot ${2 * a}=${v}$ cm.`}`,
+      mistake: 'Nhầm đường chéo chính với cạnh lục giác (đường chéo chính gấp đôi cạnh).', wrong: [[t === 1 ? a : 3 * a, 'K'], [t === 1 ? 3 * a : 12 * a, 'T'], [t === 0 ? 4 * a : a * 4, 'P']], p: { a, t } };
+  }, ck: p => { const P = [0, 1, 2, 3, 4, 5].map(i => [p.a * Math.cos(i * Math.PI / 3), p.a * Math.sin(i * Math.PI / 3)]); const d = (u, w) => Math.hypot(u[0] - w[0], u[1] - w[1]);
+    const per = P.reduce((s, u, i) => s + d(u, P[(i + 1) % 6]), 0); return round([per, d(P[0], P[3]), d(P[0], P[3]) + d(P[1], P[4]) + d(P[2], P[5])][p.t], 6); } });
+
+  // Bài 32. Điểm và đường thẳng – đếm số đường thẳng qua các cặp điểm
+  def({ id: 'g11-t6-demduongthang', ref: 'toan-6-b32', level: 'H', title: 'Đếm số đường thẳng đi qua các cặp điểm', make(r) {
+    const n = rint(r, 5, 12), m = r() < 0.5 ? 0 : rint(r, 3, Math.min(5, n - 2));
+    const v = m ? C2(n) - C2(m) + 1 : C2(n);
+    return { stem: m ? R`Cho $${n}$ điểm phân biệt, trong đó có đúng $${m}$ điểm thẳng hàng, ngoài ra không có ba điểm nào khác thẳng hàng. Vẽ các đường thẳng đi qua từng cặp điểm. Vẽ được tất cả bao nhiêu đường thẳng?`
+        : R`Cho $${n}$ điểm phân biệt, không có ba điểm nào thẳng hàng. Vẽ các đường thẳng đi qua từng cặp điểm. Vẽ được tất cả bao nhiêu đường thẳng?`, value: v, dec: 0,
+      solution: m ? R`Nếu không có ba điểm nào thẳng hàng thì có $\dfrac{${n}\cdot ${n - 1}}{2}=${C2(n)}$ đường thẳng. $${m}$ điểm thẳng hàng lẽ ra tạo $\dfrac{${m}\cdot ${m - 1}}{2}=${C2(m)}$ đường thẳng nhưng thực tế chỉ là $1$ đường. Số đường thẳng: $${C2(n)}-${C2(m)}+1=${v}$.`
+        : R`Mỗi điểm nối với $${n - 1}$ điểm còn lại được $${n - 1}$ đường thẳng; $${n}$ điểm cho $${n}\cdot ${n - 1}$ đường nhưng mỗi đường được đếm hai lần. Số đường thẳng: $\dfrac{${n}\cdot ${n - 1}}{2}=${v}$.`,
+      mistake: m ? 'Quên trừ các đường thẳng bị trùng nhau của các điểm thẳng hàng, hoặc trừ mà quên cộng lại 1 đường.' : 'Quên chia 2 (mỗi đường thẳng bị đếm hai lần).',
+      wrong: m ? [[C2(n), 'D'], [C2(n) - C2(m), 'T'], [n * (n - 1), 'P']] : [[n * (n - 1), 'P'], [C2(n) + n, 'T'], [C2(n - 1), 'T']], p: { n, m } };
+  }, ck: p => { // dựng toạ độ thật: m điểm trên trục hoành (hoành độ âm), các điểm còn lại trên parabol y = x² (hoành độ dương) – không có ba điểm thẳng hàng ngoài ý muốn
+    const pts = []; for (let i = 1; i <= p.m; i++) pts.push([-i, 0]); for (let i = 1; pts.length < p.n; i++) pts.push([i, i * i]);
+    const g = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; }; const L = new Set();
+    for (let i = 0; i < p.n; i++) for (let j = i + 1; j < p.n; j++) { let A = pts[j][1] - pts[i][1], B = pts[i][0] - pts[j][0], Cc = -(A * pts[i][0] + B * pts[i][1]); const k = g(g(A, B), Cc) || 1; A /= k; B /= k; Cc /= k; if (A < 0 || (A === 0 && B < 0)) { A = -A; B = -B; Cc = -Cc; } L.add(A + ',' + B + ',' + Cc); }
+    return L.size; } });
+
+  // Bài 33. Điểm nằm giữa hai điểm. Tia – đếm tia và cặp tia đối nhau
+  def({ id: 'g11-t6-demtia', ref: 'toan-6-b33', level: 'B', title: 'Đếm tia trên một đường thẳng', make(r) {
+    const n = rint(r, 3, 9), t = r() < 0.5 ? 0 : 1, v = t ? n : 2 * n;
+    return { stem: t ? R`Trên đường thẳng $xy$ lấy $${n}$ điểm phân biệt. Có bao nhiêu cặp tia đối nhau có gốc là một trong các điểm đã lấy?`
+        : R`Trên đường thẳng $xy$ lấy $${n}$ điểm phân biệt. Có bao nhiêu tia nằm trên đường thẳng $xy$ và có gốc là một trong các điểm đã lấy?`, value: v, dec: 0,
+      solution: t ? R`Mỗi điểm là gốc chung của đúng một cặp tia đối nhau (hai tia đi về hai phía của điểm đó). Có $${n}$ điểm nên có $${v}$ cặp tia đối nhau.`
+        : R`Mỗi điểm là gốc của đúng hai tia nằm trên $xy$ (hai tia đối nhau). Các tia có gốc khác nhau là khác nhau. Số tia: $2\cdot ${n}=${v}$.`,
+      mistake: t ? 'Đếm nhầm thành số tia (gấp đôi số cặp).' : 'Chỉ đếm một tia cho mỗi điểm, hoặc đếm số đoạn thẳng thay cho số tia.', wrong: t ? [[2 * n, 'K'], [n - 1, 'T'], [C2(n), 'P']] : [[n, 'K'], [C2(n), 'P'], [2 * n - 2, 'T']], p: { n, t } };
+  }, ck: p => { const S = new Set(); for (let i = 0; i < p.n; i++) { S.add(i + '+'); S.add(i + '-'); } return p.t ? S.size / 2 : S.size; } });
+
+  // Bài 36. Góc – số góc tạo bởi các tia chung gốc
+  def({ id: 'g11-t6-demgoc', ref: 'toan-6-b36', level: 'H', title: 'Đếm số góc tạo bởi các tia chung gốc', make(r) {
+    const n = rint(r, 3, 12), t = r() < 0.6 ? 0 : 1, k = C2(n), v = t ? n : k;
+    return { stem: t ? R`Vẽ một số tia chung gốc $O$, không có hai tia nào nằm trên cùng một đường thẳng. Đếm được tất cả $${k}$ góc có đỉnh $O$ tạo bởi hai trong các tia đó. Hỏi đã vẽ bao nhiêu tia?`
+        : R`Vẽ $${n}$ tia chung gốc $O$, không có hai tia nào nằm trên cùng một đường thẳng. Có tất cả bao nhiêu góc có đỉnh $O$ tạo bởi hai trong các tia đó?`, value: v, dec: 0,
+      solution: t ? R`Với $n$ tia có $\dfrac{n(n-1)}{2}$ góc. Giải $\dfrac{n(n-1)}{2}=${k}$, tức $n(n-1)=${2 * k}=${n}\cdot ${n - 1}$, được $n=${n}$.`
+        : R`Mỗi tia tạo với $${n - 1}$ tia còn lại $${n - 1}$ góc; $${n}$ tia cho $${n}\cdot ${n - 1}$ góc nhưng mỗi góc được đếm hai lần. Số góc: $\dfrac{${n}\cdot ${n - 1}}{2}=${v}$.`,
+      mistake: 'Quên chia 2 vì mỗi góc được tạo bởi một cặp tia và bị đếm hai lần.', wrong: t ? [[n + 1, 'T'], [n - 1, 'T'], [2 * n, 'P']] : [[n * (n - 1), 'P'], [n, 'K'], [C2(n + 1), 'T']], p: { n, t, k } };
+  }, ck: p => { if (p.t) { for (let n = 2; n < 100; n++) { let c = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) c++; if (c === p.k) return n; } return NaN; } let c = 0; for (let i = 0; i < p.n; i++) for (let j = 0; j < p.n; j++) if (i < j) c++; return c; } });
+
+  // Bài 39. Bảng thống kê và biểu đồ tranh – đọc biểu đồ tranh có nửa biểu tượng
+  const DAYS = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu'];
+  def({ id: 'g11-t6-bieudotranh', ref: 'toan-6-b39', level: 'H', title: 'Đọc biểu đồ tranh', make(r) {
+    const k = pick(r, [2, 4, 6, 10, 20]), half = Array.from({ length: 5 }, () => rint(r, 2, 9)); // số nửa biểu tượng
+    const t = rint(r, 0, 2), i = rint(r, 0, 4); let j = rint(r, 0, 4); if (j === i) j = (i + 2) % 5;
+    const val = h => h * k / 2, tot = half.reduce((s, h) => s + val(h), 0);
+    const v = [val(half[i]), tot, Math.abs(val(half[i]) - val(half[j]))][t];
+    const rows = DAYS.map((d, x) => `${d}: $${Math.floor(half[x] / 2)}$ biểu tượng${half[x] % 2 ? ' và nửa biểu tượng' : ''}`).join('; ');
+    const ask = [R`số quyển sách thư viện cho mượn vào ${DAYS[i]}`, 'tổng số quyển sách thư viện cho mượn trong năm ngày', R`${DAYS[i]} và ${DAYS[j]} chênh lệch nhau bao nhiêu quyển sách`][t];
+    return { stem: R`Biểu đồ tranh về số sách một thư viện cho mượn trong tuần (mỗi biểu tượng ứng với $${k}$ quyển, nửa biểu tượng ứng với $${k / 2}$ quyển): ${rows}. ${t === 2 ? 'Số sách cho mượn vào ' + ask + '?' : 'Tính ' + ask + '.'}`, value: v, dec: 0,
+      solution: t === 0 ? R`${DAYS[i]} có $${half[i] / 2}$ biểu tượng nên số sách là $${nb(half[i] / 2)}\cdot ${k}=${v}$ quyển.`
+        : t === 1 ? R`Tổng số biểu tượng: $${nb(half.reduce((s, h) => s + h, 0) / 2)}$. Tổng số sách: $${nb(half.reduce((s, h) => s + h, 0) / 2)}\cdot ${k}=${v}$ quyển.`
+        : R`${DAYS[i]}: $${val(half[i])}$ quyển; ${DAYS[j]}: $${val(half[j])}$ quyển. Chênh lệch: $${v}$ quyển.`,
+      mistake: 'Tính nửa biểu tượng như một biểu tượng đầy đủ, hoặc quên nhân với số quyển ứng với mỗi biểu tượng.',
+      wrong: t === 0 ? [[Math.ceil(half[i] / 2) * k, 'D'], [half[i] / 2, 'K'], [half[i] * k, 'T']] : t === 1 ? [[half.reduce((s, h) => s + Math.ceil(h / 2), 0) * k, 'D'], [tot / k, 'K'], [tot + k, 'T']] : [[val(half[i]) + val(half[j]), 'P'], [Math.abs(half[i] - half[j]) / 2, 'K'], [v + k, 'T']], p: { k, half, t, i, j } };
+  }, ck: p => { const q = p.half.map(h => (Math.floor(h / 2) + (h % 2) * 0.5) * p.k); return [q[p.i], q.reduce((s, x) => s + x, 0), Math.abs(q[p.i] - q[p.j])][p.t]; } });
+
+  // ======================= TOÁN 8 =======================
+  // Bài 8. Tổng và hiệu hai lập phương
+  def({ id: 'g11-t8-lapphuong', ref: 'toan-8-b8', level: 'V', title: 'Tính tổng, hiệu hai lập phương khi biết tổng (hiệu) và tích', make(r) {
+    let a = rint(r, 1, 9), b = rint(r, -6, 8); if (b >= 0) b++; if (b === a) b = a === 9 ? 8 : a + 1; if (a + b === 0) b = b > 0 ? b + 1 : b - 1; const t = r() < 0.5 ? 0 : 1;
+    if (t === 1 && a < b) [a, b] = [b, a];
+    const s = t ? a - b : a + b, p = a * b, v = t ? a ** 3 - b ** 3 : a ** 3 + b ** 3;
+    return { stem: t ? R`Cho $x-y=${s}$ và $xy=${p}$. Tính giá trị của $x^3-y^3$.` : R`Cho $x+y=${s}$ và $xy=${p}$. Tính giá trị của $x^3+y^3$.`, value: v, dec: 0, tol: 1e-4,
+      solution: t ? R`$x^3-y^3=(x-y)^3+3xy(x-y)=${nb(s)}^3+3\cdot ${p < 0 ? '(' + p + ')' : p}\cdot ${s}=${s ** 3}${3 * p * s < 0 ? '' : '+'}${3 * p * s}=${v}$.`
+        : R`$x^3+y^3=(x+y)^3-3xy(x+y)=${s < 0 ? '(' + s + ')' : s}^3-3\cdot ${p < 0 ? '(' + p + ')' : p}\cdot ${s < 0 ? '(' + s + ')' : s}=${s ** 3}${-3 * p * s < 0 ? '' : '+'}${-3 * p * s}=${v}$.`,
+      mistake: t ? 'Viết nhầm $(x-y)^3=x^3-y^3$ hoặc sai dấu của $3xy(x-y)$.' : 'Viết nhầm $(x+y)^3=x^3+y^3$ hoặc sai dấu của $3xy(x+y)$.',
+      wrong: t ? [[s ** 3, 'P'], [s ** 3 - 3 * p * s, 'T'], [s ** 3 + p * s, 'P']] : [[s ** 3, 'P'], [s ** 3 + 3 * p * s, 'T'], [s ** 3 - p * s, 'P']], p: { s, p, t } };
+  }, ck: q => { // giải phương trình bậc hai tìm x, y rồi tính trực tiếp
+    // t=0: x, y là nghiệm của z² − s·z + p = 0; t=1: x − y = s, xy = p ⇒ x² − s·x − p = 0, y = x − s
+    const D = q.t ? q.s * q.s + 4 * q.p : q.s * q.s - 4 * q.p, x = (q.s + Math.sqrt(D)) / 2, y = q.t ? x - q.s : q.s - x;
+    return q.t ? x ** 3 - y ** 3 : x ** 3 + y ** 3; } });
+
+  // Bài 32. Mối liên hệ giữa xác suất thực nghiệm với xác suất và ứng dụng
+  def({ id: 'g11-t8-xstn', ref: 'toan-8-b32', level: 'H', title: 'Ước lượng số lượng bằng xác suất thực nghiệm', make(r) {
+    const n = pick(r, [50, 80, 100, 120, 200, 250, 400]), N = pick(r, [1000, 2000, 5000, 10000]); let g = n, h = N; while (h) [g, h] = [h, g % h]; const st = n / g; // m là bội của n/ƯCLN(n, N) để kết quả nguyên
+    const m = st * rint(r, 1, Math.max(1, Math.floor(n * 0.3 / st))); const v = N * m / n;
+    return { stem: R`Kiểm tra ngẫu nhiên $${n}$ sản phẩm của một dây chuyền thấy có $${m}$ sản phẩm bị lỗi. Hãy ước lượng số sản phẩm bị lỗi trong $${fmt(N, 0)}$ sản phẩm của dây chuyền đó.`, value: v, dec: 0,
+      solution: R`Xác suất thực nghiệm của biến cố "sản phẩm bị lỗi" là $\dfrac{${m}}{${n}}$. Số sản phẩm lỗi ước lượng: $${fmt(N, 0)}\cdot \dfrac{${m}}{${n}}=${fmt(v, 0)}$.`,
+      mistake: 'Lấy nhầm tỉ số $\\dfrac{n}{m}$ hoặc trừ số sản phẩm thay vì lập tỉ lệ.', wrong: [[Math.round(N * (n - m) / n), 'K'], [v * 2, 'T'], [Math.round(N * m / (n + m)), 'P']], p: { n, m, N } };
+  }, ck: p => p.N / p.n * p.m }); // cách khác: số nhóm n sản phẩm trong N, mỗi nhóm m lỗi
+
+  // Bài 33. Hai tam giác đồng dạng – cạnh tương ứng
+  def({ id: 'g11-t8-dongdang', ref: 'toan-8-b33', level: 'H', title: 'Tính cạnh của tam giác đồng dạng', make(r) {
+    const a = rint(r, 3, 12), b = rint(r, 3, 12), c = rint(r, Math.abs(a - b) + 1, Math.min(a + b - 1, 15));
+    const half = rint(r, 3, 7), k = half / 2; const t = r() < 0.5 ? 0 : 1;
+    const A1 = a * k, v = t ? (a + b + c) * k : b * k;
+    return { stem: R`Cho $\triangle A'B'C' \backsim \triangle ABC$ với $AB=${a}$ cm, $BC=${b}$ cm, $CA=${c}$ cm và $A'B'=${nb(A1)}$ cm. Tính ${t ? R`chu vi tam giác $A'B'C'$` : R`độ dài $B'C'$`} (cm).`, value: round(v, 1), dec: 1,
+      solution: R`Tỉ số đồng dạng $k=\dfrac{A'B'}{AB}=\dfrac{${nb(A1)}}{${a}}=${nb(k)}$. ${t ? R`Chu vi $\triangle ABC$ là $${a + b + c}$ cm nên chu vi $\triangle A'B'C'$ là $${a + b + c}\cdot ${nb(k)}=${nb(v)}$ cm.` : R`$B'C'=k\cdot BC=${nb(k)}\cdot ${b}=${nb(v)}$ cm.`}`,
+      mistake: 'Lập tỉ số ngược (chia cho k thay vì nhân), hoặc ghép nhầm cặp cạnh tương ứng.', wrong: [[round((t ? a + b + c : b) / k, 1), 'P'], [round(t ? (a + b + c) * k * k : c * k, 1), 'K'], [round(t ? (a + b + c) + A1 - a : b + A1 - a, 1), 'P']], p: { a, b, c, A1, t } };
+  }, ck: p => { // toạ độ: dựng tam giác ABC, phóng to theo k quanh gốc rồi đo
+    const k = p.A1 / p.a, x = (p.a * p.a + p.c * p.c - p.b * p.b) / (2 * p.a), y = Math.sqrt(p.c * p.c - x * x); const A = [0, 0], B = [p.a, 0], Cc = [x, y]; const s = P => P.map(z => z * k); const d = (u, w) => Math.hypot(u[0] - w[0], u[1] - w[1]);
+    const A2 = s(A), B2 = s(B), C3 = s(Cc); return round(p.t ? d(A2, B2) + d(B2, C3) + d(C3, A2) : d(B2, C3), 1); } });
+
+  // Bài 37. Hình đồng dạng – phóng to, thu nhỏ ảnh
+  def({ id: 'g11-t8-phongto', ref: 'toan-8-b37', level: 'H', title: 'Phóng to, thu nhỏ một hình chữ nhật', make(r) {
+    const w = rint(r, 4, 15), h = rint(r, 4, 15), mul = pick(r, [0.5, 1.5, 2, 2.5, 3]), W = w * mul, t = r() < 0.5 ? 0 : 1;
+    const v = t ? w * h * mul * mul : h * mul;
+    return { stem: R`Một bức ảnh hình chữ nhật kích thước $${w}\ \text{cm}\times ${h}$ cm được ${mul > 1 ? 'phóng to' : 'thu nhỏ'} thành một hình đồng dạng với nó có chiều rộng (cạnh ứng với cạnh $${w}$ cm) là $${nb(W)}$ cm. Tính ${t ? R`diện tích bức ảnh mới ($\text{cm}^2$)` : 'cạnh còn lại của bức ảnh mới (cm)'}.`, value: round(v, 2), dec: 2,
+      solution: R`Tỉ số đồng dạng $k=\dfrac{${nb(W)}}{${w}}=${nb(mul)}$. ${t ? R`Diện tích mới $=k^2\cdot ${w}\cdot ${h}=${nb(mul * mul)}\cdot ${w * h}=${nb(v)}\ \text{cm}^2$.` : R`Cạnh còn lại $=k\cdot ${h}=${nb(v)}$ cm.`}`,
+      mistake: t ? 'Nhân diện tích với k thay vì k² (diện tích thay đổi theo bình phương tỉ số đồng dạng).' : 'Cộng thêm cùng một số đo thay vì nhân với tỉ số đồng dạng.',
+      wrong: t ? [[round(w * h * mul, 2), 'P'], [round(W * h, 2), 'K'], [round(v * 2, 2), 'T']] : [[round(h + W - w, 2), 'P'], [round(h / mul, 2), 'P'], [round(W, 2), 'D']], p: { w, h, W, t } };
+  }, ck: p => { const area = (p.W / p.w) ** 2 * p.w * p.h; return round(p.t ? area : area / p.W, 2); } }); // đi qua diện tích (tỉ số k²)
+
+  // ======================= TOÁN 11 =======================
+  // Bài 14. Phép chiếu song song – bảo toàn tỉ số độ dài trên một đường thẳng
+  def({ id: 'g11-t11-chieusongsong', ref: 'toan-11-b14', level: 'H', title: 'Phép chiếu song song giữ tỉ số hai đoạn thẳng cùng phương', make(r) {
+    const num = rint(r, 1, 4), den = num + rint(r, 1, 4), L = rint(r, 2, 12) * den; const v = L * num / den;
+    return { stem: R`Qua phép chiếu song song lên mặt phẳng $(P)$, đoạn thẳng $AB$ có hình chiếu là đoạn $A'B'$ dài $${L}$ cm. Điểm $M$ thuộc đoạn $AB$ thoả mãn $\dfrac{AM}{AB}=\dfrac{${num}}{${den}}$ có hình chiếu là $M'$. Tính $A'M'$ (cm).`, value: v, dec: 0,
+      solution: R`Phép chiếu song song giữ nguyên tỉ số độ dài của hai đoạn thẳng nằm trên cùng một đường thẳng nên $\dfrac{A'M'}{A'B'}=\dfrac{AM}{AB}=\dfrac{${num}}{${den}}$. Vậy $A'M'=${L}\cdot \dfrac{${num}}{${den}}=${v}$ cm.`,
+      mistake: 'Cho rằng phép chiếu song song giữ nguyên độ dài (lấy AM) hoặc lấy nhầm tỉ số MB/AB.', wrong: [[L * (den - num) / den, 'K'], [L - num, 'P'], [round(L * den / num, 2), 'P']], p: { num, den, L, s: rint(r, 1, 1e6) } };
+  }, ck: p => { // dựng toạ độ không gian, chiếu theo một phương lên mặt z = 0, rồi đo tỉ số
+    const g = LD.util.mulberry32(p.s), rv = () => Math.round(g() * 20 - 10); let A = [rv(), rv(), rv() + 15], B = [rv(), rv(), rv() + 15]; if (A.every((x, i) => x === B[i])) B = [B[0] + 3, B[1] + 1, B[2] + 2];
+    const dir = [rv() / 10, rv() / 10, 1]; const pr = P => [P[0] - P[2] / dir[2] * dir[0], P[1] - P[2] / dir[2] * dir[1]];
+    const M = A.map((x, i) => x + (B[i] - x) * p.num / p.den); const A2 = pr(A), B2 = pr(B), M2 = pr(M); const d = (u, w) => Math.hypot(u[0] - w[0], u[1] - w[1]);
+    if (d(A2, B2) < 1e-9) return p.L * p.num / p.den; return round(d(A2, M2) / d(A2, B2) * p.L, 6); } });
+
+  // ======================= VẬT LÍ 10 =======================
+  // Bài 14. Định luật 1 Newton – điều kiện cân bằng của ba lực
+  def({ id: 'g11-l10-canbang3luc', ref: 'li-10-b14', level: 'H', title: 'Lực thứ ba giữ vật cân bằng', make(r) {
+    const F1 = rint(r, 3, 20), F2 = rint(r, 3, 20), al = pick(r, [60, 90, 120]);
+    const v = round(Math.sqrt(F1 * F1 + F2 * F2 + 2 * F1 * F2 * Math.cos(al * Math.PI / 180)), 2);
+    return { stem: R`Một vật đang đứng yên dưới tác dụng của ba lực đồng phẳng. Hai lực $\vec F_1$, $\vec F_2$ có độ lớn $${F1}$ N và $${F2}$ N, hợp với nhau góc $${al}^\circ$. Theo định luật 1 Newton, lực thứ ba $\vec F_3$ có độ lớn bằng bao nhiêu (N)?`, value: v, dec: 2,
+      solution: R`Vật đứng yên nên hợp lực bằng $\vec 0$: $\vec F_3=-(\vec F_1+\vec F_2)$. Độ lớn $F_3=\sqrt{F_1^2+F_2^2+2F_1F_2\cos ${al}^\circ}=\sqrt{${F1 * F1}+${F2 * F2}${al === 90 ? '' : (al === 60 ? '+' : '-') + F1 * F2}}\approx ${nb(v)}$ N.`,
+      mistake: 'Cộng (hoặc trừ) độ lớn hai lực như số đại số, hoặc sai dấu của số hạng chứa cos.', wrong: [[F1 + F2, 'P'], [round(Math.sqrt(F1 * F1 + F2 * F2 - 2 * F1 * F2 * Math.cos(al * Math.PI / 180)), 2), 'T'], [Math.abs(F1 - F2) || F1, 'P']], p: { F1, F2, al } };
+  }, ck: p => { const a = p.al * Math.PI / 180; const x = p.F1 + p.F2 * Math.cos(a), y = p.F2 * Math.sin(a); return round(Math.hypot(-x, -y), 2); } });
+
+  // Bài 16. Định luật 3 Newton – hai vật đẩy nhau
+  def({ id: 'g11-l10-newton3', ref: 'li-10-b16', level: 'H', title: 'Hai vật tương tác: lực và phản lực', make(r) {
+    const m1 = rint(r, 40, 75); let m2 = rint(r, 30, 89); if (m2 >= m1) m2++; const t = r() < 0.5 ? 0 : 1;
+    if (t === 0) { const a1 = rint(r, 2, 12) / 10, v = round(m1 * a1 / m2, 3);
+      return { stem: R`Hai bạn đứng trên sân trượt băng rồi đẩy nhau. Bạn thứ nhất khối lượng $${m1}$ kg thu gia tốc $${nb(a1)}\ \text{m/s}^2$. Bạn thứ hai khối lượng $${m2}$ kg thu gia tốc bằng bao nhiêu ($\text{m/s}^2$)? Bỏ qua ma sát.`, value: v, dec: 3,
+        solution: R`Theo định luật 3 Newton, hai lực mà hai bạn tác dụng lên nhau có cùng độ lớn: $F=m_1a_1=${m1}\cdot ${nb(a1)}=${nb(m1 * a1)}$ N. Gia tốc bạn thứ hai: $a_2=\dfrac{F}{m_2}=\dfrac{${nb(m1 * a1)}}{${m2}}\approx ${nb(v)}\ \text{m/s}^2$.`,
+        mistake: 'Cho rằng hai bạn có cùng gia tốc, hoặc lập tỉ số khối lượng ngược.', wrong: [[a1, 'K'], [round(m2 * a1 / m1, 3), 'P'], [round(a1 * (m1 + m2) / m2, 3), 'P']], p: { m1, m2, t, a1 } }; }
+    const v1 = rint(r, 5, 25) / 10, v = round(m1 * v1 / m2, 2);
+    return { stem: R`Hai bạn đứng yên trên sân trượt băng rồi đẩy nhau. Ngay sau khi rời nhau, bạn khối lượng $${m1}$ kg chuyển động với tốc độ $${nb(v1)}$ m/s. Tính tốc độ của bạn khối lượng $${m2}$ kg (m/s). Bỏ qua ma sát.`, value: v, dec: 2,
+      solution: R`Hai lực tương tác có cùng độ lớn và tác dụng trong cùng một khoảng thời gian $\Delta t$ nên $m_1v_1=F\Delta t=m_2v_2$. Do đó $v_2=\dfrac{m_1v_1}{m_2}=\dfrac{${m1}\cdot ${nb(v1)}}{${m2}}\approx ${nb(v)}$ m/s.`,
+      mistake: 'Cho rằng hai bạn có cùng tốc độ, hoặc lập tỉ số khối lượng ngược.', wrong: [[v1, 'K'], [round(m2 * v1 / m1, 2), 'P'], [round(v1 * m2 / (m1 + m2), 2), 'P']], p: { m1, m2, t, v1 } };
+  }, ck: p => { if (p.t === 0) { const F = p.m1 * p.a1; return round(F / p.m2, 3); } // động lượng: tổng ban đầu bằng 0
+    return round(Math.abs(0 - p.m1 * p.v1) / p.m2, 2); } });
+
+  // Bài 19. Lực cản và lực nâng
+  def({ id: 'g11-l10-cannang', ref: 'li-10-b19', level: 'B', title: 'Lực cản khi rơi đều, lực nâng của nước', make(r) {
+    const t = r() < 0.5 ? 0 : 1, g = 9.8;
+    if (t === 0) { const m = rint(r, 2, 120) / 10 * (r() < 0.3 ? 10 : 1), v = round(m * g, 2);
+      return { stem: R`Một vật khối lượng $${nb(m)}$ kg rơi trong không khí với tốc độ không đổi. Lấy $g=9{,}8\ \text{m/s}^2$. Lực cản của không khí tác dụng lên vật có độ lớn bằng bao nhiêu (N)?`, value: v, dec: 2,
+        solution: R`Vật chuyển động thẳng đều nên hợp lực bằng $0$: lực cản cân bằng với trọng lực. $F_c=P=mg=${nb(m)}\cdot 9{,}8=${nb(v)}$ N.`,
+        mistake: 'Cho rằng lực cản bằng 0 khi vật rơi đều, hoặc quên nhân với g.', wrong: [[m, 'K'], [round(m * 10, 2) === v ? round(v * 2, 2) : round(m * 10, 2), 'D'], [round(v / 2, 2), 'T']], p: { t, m } }; }
+    const V = rint(r, 2, 40) * 10, v = round(1000 * g * V * 1e-6, 4);
+    return { stem: R`Một vật được nhúng chìm hoàn toàn trong nước. Thể tích của vật là $${V}\ \text{cm}^3$, khối lượng riêng của nước $1000\ \text{kg/m}^3$, lấy $g=9{,}8\ \text{m/s}^2$. Lực nâng (lực đẩy) của nước tác dụng lên vật bằng bao nhiêu (N)?`, value: v, dec: 4,
+      solution: R`Đổi $V=${V}\ \text{cm}^3=${nb(V * 1e-6)}\ \text{m}^3$. Lực nâng $F=\rho gV=1000\cdot 9{,}8\cdot ${nb(V * 1e-6)}=${nb(v)}$ N.`,
+      mistake: 'Quên đổi cm³ sang m³ (1 cm³ = 10⁻⁶ m³).', wrong: [[round(v * 1000, 4), 'D'], [round(v * 100, 4), 'D'], [round(1000 * V * 1e-6, 4), 'P']], p: { t, V } };
+  }, ck: p => p.t === 0 ? round(p.m * 9.8, 2) : round(p.V / 1e6 * 1000 * 9.8, 4) });
+
+  // ======================= KHTN 7 =======================
+  // Bài 12. Sóng âm – thời gian truyền âm, tiếng sấm
+  def({ id: 'g11-k7-truyenam', ref: 'khtn-7-b12', level: 'H', title: 'Thời gian và quãng đường truyền âm', make(r) {
+    const t = rint(r, 0, 2);
+    if (t === 0) { const s = rint(r, 2, 12), v = 340 * s;
+      return { stem: R`Nhìn thấy tia chớp, sau $${s}$ s mới nghe thấy tiếng sấm. Coi ánh sáng truyền tới mắt gần như tức thời, tốc độ âm trong không khí là $340$ m/s. Chỗ có sét cách người quan sát bao nhiêu mét?`, value: v, dec: 0,
+        solution: R`Âm truyền từ chỗ có sét tới tai mất $${s}$ s nên quãng đường $s=v\cdot t=340\cdot ${s}=${fmt(v, 0)}$ m.`, mistake: 'Chia đôi kết quả như bài tiếng vang (âm ở đây chỉ đi một chiều).', wrong: [[170 * s, 'K'], [round(340 / s, 0), 'P'], [3400 * s, 'D']], p: { t, s } }; }
+    if (t === 1) { const d = rint(r, 2, 30) * 100, med = pick(r, [['nước', 1500], ['thép', 6000], ['không khí', 340]]), v = round(d / med[1], 3);
+      return { stem: R`Âm truyền trong ${med[0]} với tốc độ khoảng $${fmt(med[1], 0)}$ m/s. Thời gian để âm truyền hết quãng đường $${fmt(d, 0)}$ m trong ${med[0]} là bao nhiêu giây?`, value: v, dec: 3,
+        solution: R`$t=\dfrac{s}{v}=\dfrac{${fmt(d, 0)}}{${fmt(med[1], 0)}}\approx ${nb(v)}$ s.`, mistake: 'Lấy tốc độ nhân quãng đường, hoặc dùng nhầm tốc độ âm trong không khí.', wrong: [[round(d / 340, 3) === v ? round(v * 2, 3) : round(d / 340, 3), 'D'], [round(med[1] / d, 3), 'P'], [round(v * 10, 3), 'T']], p: { t, d, c: med[1] } }; }
+    const d = rint(r, 5, 40) * 34; const dt = round(d / 340 - d / 6000, 3);
+    return { stem: R`Một bạn áp tai vào đường ray thép, bạn khác ở cách đó $${fmt(d, 0)}$ m gõ mạnh vào ray. Tốc độ âm trong thép khoảng $6000$ m/s, trong không khí $340$ m/s. Âm truyền qua thép tới sớm hơn âm truyền qua không khí bao nhiêu giây?`, value: dt, dec: 3,
+      solution: R`$t_{\text{khí}}=\dfrac{${fmt(d, 0)}}{340}\approx ${nb(round(d / 340, 4))}$ s; $t_{\text{thép}}=\dfrac{${fmt(d, 0)}}{6000}\approx ${nb(round(d / 6000, 4))}$ s. Chênh lệch $\Delta t\approx ${nb(dt)}$ s.`,
+      mistake: 'Chỉ tính thời gian truyền trong không khí, hoặc lấy hiệu hai tốc độ rồi chia quãng đường.', wrong: [[round(d / 340, 3), 'D'], [round(d / (6000 - 340), 3), 'P'], [round(d / 340 + d / 6000, 3), 'P']], p: { t, d } };
+  }, ck: p => p.t === 0 ? p.s * 340 : p.t === 1 ? round(p.d / p.c, 3) : round(p.d * (6000 - 340) / (340 * 6000), 3) }); // cách khác: quy đồng một phân số
+
+  // Bài 15. Năng lượng ánh sáng. Tia sáng, vùng tối – bóng của đĩa chắn sáng
+  def({ id: 'g11-k7-vungtoi', ref: 'khtn-7-b15', level: 'V', title: 'Kích thước vùng tối trên màn chắn', make(r) {
+    const a = rint(r, 2, 10) * 2, d1 = rint(r, 2, 8) * 10, d2 = d1 + rint(r, 1, 10) * 10; const v = round(a * d2 / d1, 2);
+    return { stem: R`Một bóng đèn nhỏ (coi như nguồn sáng điểm) đặt trên trục của một đĩa tròn chắn sáng đường kính $${a}$ cm, cách đĩa $${d1}$ cm. Màn chắn đặt song song với đĩa, cách bóng đèn $${d2}$ cm. Tính đường kính vùng tối trên màn (cm).`, value: v, dec: 2,
+      solution: R`Các tia sáng đi sát mép đĩa tạo thành hình nón đỉnh ở bóng đèn. Theo tỉ lệ của hai tam giác đồng dạng: $\dfrac{D}{${a}}=\dfrac{${d2}}{${d1}}$ nên $D=${a}\cdot \dfrac{${d2}}{${d1}}\approx ${nb(v)}$ cm.`,
+      mistake: 'Dùng khoảng cách từ đĩa tới màn thay cho khoảng cách từ đèn tới màn.', wrong: [[round(a * (d2 - d1) / d1, 2), 'P'], [a, 'K'], [round(a * d1 / d2, 2), 'P']], p: { a, d1, d2 } };
+  }, ck: p => { // giao điểm của tia đi qua mép đĩa với màn: S(0,0), mép (d1, a/2), màn x = d2
+    const y = (p.a / 2) / p.d1 * p.d2; return round(2 * y, 2); } });
+
+  // ======================= KHTN 9 =======================
+  // Bài 46. Đột biến nhiễm sắc thể – số nhiễm sắc thể của thể đột biến
+  def({ id: 'g11-k9-dbnst', ref: 'khtn-9-b46', level: 'H', title: 'Số nhiễm sắc thể trong tế bào thể đột biến số lượng', make(r) {
+    const n = rint(r, 4, 24), dn = 2 * n, k = rint(r, 0, 3), lab = ['thể ba', 'thể một', 'thể tam bội', 'thể tứ bội'][k], f = ['2n+1', '2n-1', '3n', '4n'][k];
+    const v = [dn + 1, dn - 1, 3 * n, 4 * n][k], x = r() < 0.5 ? 0 : rint(r, 1, 3), tot = v * 2 ** x;
+    return { stem: x ? R`Một loài có bộ nhiễm sắc thể lưỡng bội $2n=${dn}$. Một tế bào sinh dưỡng của ${lab} thuộc loài này nguyên phân liên tiếp $${x}$ lần. Tính tổng số nhiễm sắc thể trong các tế bào con tạo thành.`
+        : R`Một loài có bộ nhiễm sắc thể lưỡng bội $2n=${dn}$. Tế bào sinh dưỡng của ${lab} thuộc loài này có bao nhiêu nhiễm sắc thể?`, value: x ? tot : v, dec: 0,
+      solution: R`$n=${n}$. ${lab[0].toUpperCase() + lab.slice(1)} có bộ nhiễm sắc thể $${f}=${v}$.${x ? R` Sau $${x}$ lần nguyên phân tạo $2^{${x}}=${2 ** x}$ tế bào, mỗi tế bào có $${v}$ nhiễm sắc thể: $${2 ** x}\cdot ${v}=${tot}$.` : ''}`,
+      mistake: 'Nhầm thể ba (2n + 1) với thể tam bội (3n), hoặc nhầm thể một (2n − 1) với bộ đơn bội n.',
+      wrong: x ? [[dn * 2 ** x, 'K'], [v * x * 2, 'P'], [v * (2 ** x - 1), 'P']] : [[[3 * n, n, dn + 1, dn + 2][k], 'K'], [[dn + 2, dn - 2, 3 * dn, 2 * dn + 2][k], 'K'], [dn, 'D']], p: { n, k, x } };
+  }, ck: p => { const per = { 0: 2 * p.n + 1, 1: 2 * p.n - 1, 2: p.n + p.n + p.n, 3: p.n * 4 }[p.k]; let cells = 1; for (let i = 0; i < p.x; i++) cells += cells; return per * cells; } });
+})(typeof window !== 'undefined' ? window : globalThis);
+
 </script>
 <!-- STEM:END -->
 <!-- NGUVAN:BEGIN (sinh bởi tools/inject_khxh.py – sửa trong thư mục nguvan/) -->
@@ -24690,7 +24930,7 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
       <ellipse cx="270" cy="292" rx="230" ry="10" fill="#7C5CC4" opacity=".18"/>
       <g class="tq-float1"><circle cx="178" cy="96" r="13" fill="#fff" opacity=".9"/><circle cx="158" cy="128" r="9" fill="#fff" opacity=".8"/><circle cx="170" cy="160" r="6" fill="#fff" opacity=".75"/></g>
       <rect x="150" y="176" width="34" height="112" rx="15" fill="url(#tqTube)"/><rect x="146" y="172" width="42" height="12" rx="6" fill="#6366F1"/><rect x="154" y="226" width="26" height="58" rx="12" fill="#6366F1" opacity=".55"/>
-      <g class="tq-float2"><circle cx="98" cy="206" r="44" fill="url(#tqBulb)"/><path d="M80 246 h36 v10 h-36z M82 258 h32 v8 h-32z M86 268 h24 v8 h-24z" fill="#9CA3AF"/><path d="M90 214 q8 -14 16 0" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/><ellipse cx="84" cy="190" rx="9" ry="13" fill="#fff" opacity=".55"/></g>
+      <g class="tq-float2"><circle cx="98" cy="206" r="44" fill="url(#tqBulb)"/><path d="M80 246 h36 v10 h-36z M82 258 h32 v8 h-32z M86 268 h24 v8 h-24z" fill="#9CA3AF"/><path d="M86 222 l6 -12 l6 12 l6 -12 l6 12" fill="none" stroke="#D97706" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="84" cy="190" rx="9" ry="13" fill="#fff" opacity=".55"/></g>
       <path d="M214 92 q0 -26 26 -26 h96 v222 h-122z" fill="url(#tqPaper)"/><path d="M214 92 q0 -26 26 -26 q-20 8 -12 34 q-6 -10 -14 -8z" fill="#EBC3AE"/>
       <g fill="#8B7CF6"><rect x="236" y="168" width="84" height="12" rx="6"/><rect x="236" y="198" width="84" height="12" rx="6"/><rect x="236" y="228" width="84" height="12" rx="6"/><rect x="236" y="258" width="60" height="12" rx="6" opacity=".7"/></g>
       <g class="tq-float1"><text x="300" y="150" font-family="Be Vietnam Pro,system-ui,sans-serif" font-size="104" font-weight="900" fill="url(#tqA)" stroke="#DB2777" stroke-width="2">A</text>
@@ -24729,9 +24969,8 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
     const card = (cls, art, title, sub, meta, btns) => `<article class="hub ${cls}"><div class="hub-art">${art}</div><div class="hub-b"><h3>${title}</h3><p class="hub-sub">${sub}</p>${meta ? `<p class="hub-meta">${meta}</p>` : ''}<div class="hub-act">${btns}</div></div></article>`;
     shell(`
     <section class="tq-hero">
-      <div class="tq-txt"><span class="tq-tag">Học tập thông minh · Lớp 6 – 12</span>
-        <h1>Chinh phục tri thức – Bứt phá điểm số</h1>
-        <p>Học theo bài · Luyện theo dạng · Làm đề có lời giải chi tiết.</p>
+      <div class="tq-txt">
+        <h1>Chinh phục tri thức<span class="sr"> – </span><span class="tq-hl">Bứt phá điểm số</span></h1>
         <div class="tq-lv" role="group" aria-label="Cấp học">${Object.keys(LEVELS).map(k => `<button data-lv="${k}" class="${lv === k ? 'on' : ''}" aria-pressed="${lv === k}">${LEVELS[k].name} <small>${LEVELS[k].range}</small></button>`).join('')}</div>
         <div class="tq-btns"><a class="btn light" href="#khtn">Bắt đầu học</a><a class="btn glass" href="#home">Luyện đề ngay</a></div></div>
       <div class="tq-art">${HUBART.hero}</div>
@@ -24810,7 +25049,7 @@ b) Tính nồng độ phần trăm của acetic acid trong giấm.`,
     const byForm = f => x.items.filter(q => q.form === f).length + ((f === 'mcq' || f === 'short') ? x.gens.length : 0);
     const byLv = l => x.items.filter(q => q.level === l).length + x.gens.filter(q => q.level === l).length;
     const FORMS = [['mcq', 'Chọn một đáp án đúng trong bốn phương án.'], ['tf', 'Mỗi câu có bốn ý, xét đúng hay sai từng ý.'], ['short', 'Tính và ghi đáp số.'], ['essay', 'Trình bày lời giải, tự đối chiếu với đáp án.']];
-    const formCards = FORMS.map(([f, t]) => { const k = byForm(f); return `<div class="fcard ${k ? '' : 'off'}"><b>${LD.FORM[f]}</b><span class="small muted">${t}</span><span class="fc-n">${k ? ((f === 'mcq' || f === 'short') && x.gens.length ? k + ' câu, dạng' : k + ' câu') : 'Chưa có câu'}</span>${k ? `<button class="btn sm" data-act="bpr" data-f="${f}">Luyện</button>` : ''}</div>`; }).join('');
+    const formCards = FORMS.map(([f, t]) => { const k = byForm(f); return `<div class="fcard ${k ? '' : 'off'}"><b>${LD.FORM[f]}</b><span class="small muted">${t}</span><span class="fc-n">${k ? [k - ((f === 'mcq' || f === 'short') ? x.gens.length : 0)].map(ni => [ni ? ni + ' câu gốc' : '', (f === 'mcq' || f === 'short') && x.gens.length ? x.gens.length + ' dạng biến thể (đổi số liệu)' : ''].filter(Boolean).join(' · '))[0] : 'Chưa có câu'}</span>${k ? `<button class="btn sm" data-act="bpr" data-f="${f}">Luyện</button>` : ''}</div>`; }).join('');
     const lvChips = ['B', 'H', 'V'].map(l => { const k = byLv(l); return k ? `<button class="chip" data-act="bpr" data-l="${l}">${LD.LV[l]} <small>${k}</small></button>` : `<span class="chip dis" aria-disabled="true">${LD.LV[l]} <small>0</small></span>`; }).join('');
     const s0 = lessonStat(book, n); const wr = Object.keys(st.wrong).filter(id => { const q = st.wrong[id].q; return q && q.book === book && q.lesson === n; });
     const total = x.items.length + x.gens.length;
